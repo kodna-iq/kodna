@@ -7,15 +7,14 @@
 
 <!-- ══ SECURITY ══ -->
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(),microphone=(),geolocation=(),payment=()">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'sameorigin';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self';">
 
 <!-- ══ SEO ══ -->
-<title>Kodna – Smart Apps &amp; Digital Tools · Free</title>
-<meta name="description" content="Kodna builds free, practical software for everyone. Download UrDown and our growing suite of apps — 100% free, no registration.">
-<meta name="keywords" content="Kodna,free software,UrDown,video downloader,free apps,open source,digital tools">
+<title>Kodna – حجزلي، برامج احترافية وأدوات رقمية | Business Systems &amp; Pro Software</title>
+<meta name="description" content="كودنا تبني أنظمة وبرامج عملية: حجزلي لحجز المواعيد وتذكير الزبائن على الواتساب، برامج احترافية، ألعاب وأدوات أونلاين مجانية. Kodna builds Hjizli booking system, pro software and free online tools.">
+<meta name="keywords" content="كودنا,حجزلي,نظام حجز مواعيد,تذكير واتساب,برنامج عيادة,Kodna,Hjizli,booking system,UrCheck,UrPlay,Burji,2FA,password generator">
 <meta name="author" content="Kodna / Dhia Darem">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kodna.org/">
@@ -23,8 +22,8 @@
 <!-- ══ Open Graph ══ -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kodna.org/">
-<meta property="og:title" content="Kodna – Smart Apps &amp; Digital Tools · Free">
-<meta property="og:description" content="Kodna builds free, practical software for everyone. Download UrDown and our growing suite of apps.">
+<meta property="og:title" content="Kodna – Hjizli Booking, Pro Software &amp; Digital Tools">
+<meta property="og:description" content="حجزلي: نظام حجز وإدارة لمحلك مع تذكير واتساب من رقمك. وبرامج احترافية وأدوات مجانية من كودنا.">
 <meta property="og:image" content="https://kodna.org/og-kodna.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,8 +31,8 @@
 
 <!-- ══ Twitter ══ -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kodna – Free Software Suite">
-<meta name="twitter:description" content="Free practical software for everyone. UrDown and more.">
+<meta name="twitter:title" content="Kodna – Hjizli Booking &amp; Pro Software">
+<meta name="twitter:description" content="Hjizli booking system with WhatsApp reminders, pro software and free tools from Kodna.">
 <meta name="twitter:image" content="https://kodna.org/og-kodna.png">
 <meta name="twitter:site" content="@kodna_iq">
 
@@ -44,7 +43,7 @@
   "@type":"Organization",
   "name":"Kodna",
   "url":"https://kodna.org",
-  "description":"Kodna builds free, practical software and digital tools for everyone.",
+  "description":"Kodna builds practical business systems (Hjizli booking), professional software and free digital tools.",
   "contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://t.me/kodna_iq"},
   "sameAs":["https://t.me/kodna_iq","https://github.com/kodna-iq"]
 }
@@ -145,7 +144,7 @@ nav{
 .lang-btn .chev{font-size:.6rem;transition:transform .2s}
 .lang-btn.open .chev{transform:rotate(180deg)}
 .lang-menu{
-  position:absolute;top:calc(100%+8px);right:0;
+  position:absolute;top:calc(100% + 8px);right:0;
   background:var(--card);border:1px solid var(--border2);
   border-radius:var(--r);padding:6px;min-width:162px;
   box-shadow:0 20px 50px rgba(0,0,0,.6);
@@ -451,6 +450,95 @@ html[dir=ltr] .about-item-text h4{text-align:left}
 html[dir=ltr] .cta-inner{direction:ltr}
 
 
+
+/* ═══════════════════════════════════════════
+   CARD ICONS / SMALL HELPERS
+═══════════════════════════════════════════ */
+.prog-icon-wrap.img{background:none;border:none;padding:0;overflow:hidden}
+.prog-icon-wrap.img img{display:block;width:50px;height:50px;border-radius:12px}
+.prog-icon-wrap.emoji{font-size:26px;background:var(--surface);border:1px solid var(--border)}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.about-title{margin-top:12px}
+.about-desc{color:var(--muted);font-size:.88rem;line-height:1.8;margin-top:12px}
+.about-item-icon.i1{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.2)}
+.about-item-icon.i2{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2)}
+.about-item-icon.i3{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)}
+.cta-actions .fa-telegram{font-size:1.1rem}
+.mobile-nav a.mob-cta{color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   HJIZLI SPOTLIGHT
+═══════════════════════════════════════════ */
+.hj-spot{padding:80px 5%}
+.hj-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(0,229,255,.05));
+  border:1px solid rgba(0,229,255,.22);border-radius:28px;padding:52px 48px;
+  box-shadow:0 0 70px rgba(0,229,255,.08);position:relative;overflow:hidden;
+}
+.hj-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,rgba(0,229,255,.08),transparent 60%);pointer-events:none}
+.hj-text,.hj-visual{position:relative}
+.hj-title{margin-top:4px}
+.hj-desc{color:var(--muted);font-size:.95rem;line-height:1.9;margin-top:14px;max-width:560px}
+.hj-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.hj-feat{display:flex;gap:12px;align-items:flex-start;background:rgba(7,9,13,.45);border:1px solid var(--border);border-radius:14px;padding:14px}
+.hj-feat-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.18)}
+.hj-feat h4{font-size:.88rem;font-weight:700;margin-bottom:4px}
+.hj-feat p{color:var(--muted);font-size:.78rem;line-height:1.6}
+.hj-price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:26px}
+.hj-price strong{font-size:1.7rem;font-weight:900;color:var(--accent)}
+.hj-price span{color:var(--muted);font-size:.9rem}
+.hj-price-note{font-size:.78rem;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);padding:4px 12px;border-radius:100px}
+.hj-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* Phone mockup (WhatsApp-style chat) */
+.hj-visual{display:flex;justify-content:center}
+.phone{
+  width:100%;max-width:320px;border-radius:34px;overflow:hidden;
+  background:#0b141a;border:8px solid #1c2230;
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);
+  direction:rtl;
+}
+html[dir=ltr] .phone{direction:ltr}
+.phone-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1f2c34}
+.phone-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:16px}
+.phone-name{font-weight:700;font-size:.88rem;color:#e9edef}
+.phone-body{padding:16px 12px 20px;display:flex;flex-direction:column;gap:8px;min-height:330px;
+  background:#0b141a radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/14px 14px}
+.bubble{max-width:86%;padding:8px 10px 18px;border-radius:10px;font-size:.8rem;line-height:1.6;color:#e9edef;position:relative}
+.bubble p{margin:0}
+.bubble.in{background:#202c33;align-self:flex-start;border-start-start-radius:2px}
+.bubble.out{background:#005c4b;align-self:flex-end;border-start-end-radius:2px}
+.bubble-time{position:absolute;bottom:3px;inset-inline-end:8px;font-size:.6rem;color:rgba(233,237,239,.55)}
+.bubble-btn{align-self:flex-start;width:86%;text-align:center;background:#202c33;color:#53bdeb;font-size:.78rem;font-weight:600;padding:8px;border-radius:10px}
+
+@media(max-width:1024px){
+  .hj-inner{grid-template-columns:1fr;padding:40px 32px}
+  .hj-visual{order:-1}
+}
+@media(max-width:768px){
+  .hj-spot{padding:60px 5%}
+}
+@media(max-width:520px){
+  .hj-spot{padding:48px 4%}
+  .hj-inner{padding:26px 16px;gap:30px;border-radius:22px}
+  .hj-features{grid-template-columns:1fr}
+  .hj-actions{flex-direction:column}
+  .hj-actions .btn-hero-main,.hj-actions .btn-hero-ghost{width:100%}
+}
+button.btn-hero-main{border:none;cursor:pointer;font-family:inherit}
+button.btn-hero-ghost{cursor:pointer;font-family:inherit}
+/* Fixes: Arabic/Kurdish typography and direction-safe blocks */
+.brand-text{direction:ltr;unicode-bidi:isolate}
+.about-visual{direction:ltr;text-align:left}
+body.lang-ar .hero-eyebrow,body.lang-ku .hero-eyebrow,
+body.lang-ar .sec-tag,body.lang-ku .sec-tag{letter-spacing:0;text-transform:none;font-family:'Cairo',sans-serif;font-size:.78rem}
+body.lang-ar .prog-name,body.lang-ku .prog-name,
+body.lang-ar .plan-name,body.lang-ku .plan-name,
+body.lang-ar .badge,body.lang-ku .badge{font-family:'Cairo',sans-serif}
+@media(max-width:520px){
+  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:18px 12px}
+}
 </style>
 </head>
 
@@ -466,9 +554,9 @@ html[dir=ltr] .cta-inner{direction:ltr}
     <span class="brand-text">Kodna<span>.</span></span>
   </a>
   <ul class="nav-center" aria-label="Site sections">
-    <li><a href="#games" data-i18n="nav_games">ألعاب</a></li>
-    <li><a href="#programs" data-i18n="nav_programs">البرامج</a></li>
+    <li><a href="#hjizli" data-i18n="nav_hjizli">حجزلي</a></li>
     <li><a href="#pro" data-i18n="nav_pro">احترافي</a></li>
+    <li><a href="#games" data-i18n="nav_games">ألعاب</a></li>
     <li><a href="#online" data-i18n="nav_online">خدمات أون لاين</a></li>
     <li><a href="#services" data-i18n="srv_nav">خدماتنا</a></li>
     <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
@@ -476,7 +564,7 @@ html[dir=ltr] .cta-inner{direction:ltr}
   </ul>
   <div class="nav-actions">
     <div class="lang-sw" id="langSw">
-      <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Change language" aria-haspopup="true">
+      <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Change language" aria-haspopup="true" aria-expanded="false">
         <span id="langFlag">🇮🇶</span>
         <span id="langCode">AR</span>
         <i class="fa-solid fa-chevron-down chev" id="langChev"></i>
@@ -490,8 +578,7 @@ html[dir=ltr] .cta-inner{direction:ltr}
         <button class="lang-item" onclick="setLang('ru')" data-lang="ru" role="menuitem">🇷🇺 Русский</button>
       </div>
     </div>
-    <a class="btn-nav ghost" href="#programs" data-i18n="nav_explore">استكشف البرامج</a>
-    <a class="btn-nav fill" href="urdown.html">UrDown ↗</a>
+    <a class="btn-nav fill" href="hjizli.html" data-i18n="nav_cta">حجزلي ↗</a>
   </div>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -499,14 +586,14 @@ html[dir=ltr] .cta-inner{direction:ltr}
 </nav>
 
 <div class="mobile-nav" id="mobileNav" role="navigation">
-  <a href="#games" onclick="toggleMenu()" data-i18n="mobile_games">🎮 ألعاب</a>
-  <a href="#programs" onclick="toggleMenu()" data-i18n="mobile_programs">📦 البرامج</a>
+  <a href="#hjizli" onclick="toggleMenu()" data-i18n="mobile_hjizli">📅 حجزلي</a>
   <a href="#pro" onclick="toggleMenu()" data-i18n="mobile_pro">⭐ احترافي</a>
+  <a href="#games" onclick="toggleMenu()" data-i18n="mobile_games">🎮 ألعاب</a>
   <a href="#online" onclick="toggleMenu()" data-i18n="mobile_online">🛠 خدمات أون لاين</a>
   <a href="#services" onclick="toggleMenu()" data-i18n="srv_mnav">💼 خدماتنا</a>
   <a href="#about" onclick="toggleMenu()" data-i18n="mobile_about">👥 من نحن</a>
   <a href="#contact" onclick="toggleMenu()" data-i18n="mobile_contact">📬 تواصل</a>
-  <a href="urdown.html">⬇ UrDown</a>
+  <a class="mob-cta" href="hjizli.html" data-i18n="mobile_cta">📅 جرّب حجزلي</a>
   <div class="mob-lang-row">
     <button class="mob-lang-btn" onclick="setLang('ar');toggleMenu()">🇮🇶 AR</button>
     <button class="mob-lang-btn" onclick="setLang('en');toggleMenu()">🇬🇧 EN</button>
@@ -517,23 +604,113 @@ html[dir=ltr] .cta-inner{direction:ltr}
   </div>
 </div>
 
+<main>
 <!-- ═══ HERO ═══ -->
 <section class="hero" aria-label="Hero">
   <div class="hero-eyebrow"><div class="eyebrow-dot" aria-hidden="true"></div><span data-i18n="hero_eyebrow">مرحباً بك في كودنا</span></div>
   <h1 class="hero-title">
     <span class="k">Kodna</span>
-    <span class="line2" data-i18n="hero_line2">برامج ذكية · أدوات عملية · تصميم احترافي</span>
+    <span class="line2" data-i18n="hero_line2">حلول ذكية للأعمال · برامج احترافية · أدوات مجانية</span>
   </h1>
-  <p class="hero-desc" data-i18n-html="hero_desc">نبني برامج تُسهّل حياتك الرقمية.<br>من تحميل الفيديوهات إلى أدوات التصميم —<br><strong>كل شيء في مكان واحد.</strong></p>
+  <p class="hero-desc" data-i18n-html="hero_desc">نبني أنظمة وبرامج تشتغل عنك.<br>من حجز المواعيد وتذكير الزبائن إلى أدوات احترافية —<br><strong>كلها من كودنا.</strong></p>
   <div class="hero-cta">
-    <a class="btn-hero-main" href="#programs" data-i18n="btn_explore">🚀 استكشف البرامج</a>
-    <a class="btn-hero-ghost" href="#about" data-i18n="btn_about">تعرّف علينا ←</a>
+    <a class="btn-hero-main" href="#hjizli" data-i18n="btn_hjizli">📅 تعرّف على حجزلي</a>
+    <a class="btn-hero-ghost" href="#pro" data-i18n="btn_products">منتجاتنا ←</a>
   </div>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">+<span>10</span></div><div class="stat-label" data-i18n="stat_programs">برنامج ومشروع</div></div>
-    <div class="stat"><div class="stat-num"><span>50</span>+</div><div class="stat-label" data-i18n="stat_platforms">منصة مدعومة</div></div>
-    <div class="stat"><div class="stat-num"><span>100</span>%</div><div class="stat-label" data-i18n="stat_free">مجاني</div></div>
-    <div class="stat"><div class="stat-num"><span>∞</span></div><div class="stat-label" data-i18n="stat_updates">تحديثات</div></div>
+    <div class="stat"><div class="stat-num"><span>8</span></div><div class="stat-label" data-i18n="stat_products">منتجات وخدمات</div></div>
+    <div class="stat"><div class="stat-num"><span>6</span></div><div class="stat-label" data-i18n="stat_langs">لغات</div></div>
+    <div class="stat"><div class="stat-num"><span>15</span>K</div><div class="stat-label" data-i18n="stat_price">دينار شهرياً لحجزلي</div></div>
+    <div class="stat"><div class="stat-num"><span>24</span>/7</div><div class="stat-label" data-i18n="stat_online">حجز أونلاين</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ HJIZLI SPOTLIGHT ═══ -->
+<section class="hj-spot rev" id="hjizli" aria-label="Hjizli">
+  <div class="hj-inner">
+    <div class="hj-text">
+      <div class="sec-tag" data-i18n="hj_tag">جديد من كودنا</div>
+      <h2 class="sec-title hj-title" data-i18n="hj_title">حجزلي — نظام الحجز والإدارة لمحلك</h2>
+      <p class="hj-desc" data-i18n="hj_desc">للعيادات، البيطرة، الحلاقين، الصالونات، الملاعب وكل مكان يشتغل بالمواعيد. زبائنك يحجزون أونلاين، والتذكير يوصلهم على الواتساب من رقمك أنت.</p>
+      <div class="hj-features">
+        <div class="hj-feat"><div class="hj-feat-icon" aria-hidden="true">🗓️</div><div><h4 data-i18n="hj_f1_t">حجز أونلاين 24/7</h4><p data-i18n="hj_f1_d">رابط خاص بمحلك يحجز منه الزبون بدون اتصال.</p></div></div>
+        <div class="hj-feat"><div class="hj-feat-icon" aria-hidden="true">💬</div><div><h4 data-i18n="hj_f2_t">تذكير واتساب تلقائي</h4><p data-i18n="hj_f2_d">من رقم محلك نفسه، قبل الموعد بيوم وبساعتين.</p></div></div>
+        <div class="hj-feat"><div class="hj-feat-icon" aria-hidden="true">📊</div><div><h4 data-i18n="hj_f3_t">لوحة إدارة كاملة</h4><p data-i18n="hj_f3_d">المواعيد، الزبائن، الخدمات، الحسابات بمكان واحد.</p></div></div>
+        <div class="hj-feat"><div class="hj-feat-icon" aria-hidden="true">🛠️</div><div><h4 data-i18n="hj_f4_t">التجهيز علينا</h4><p data-i18n="hj_f4_d">نربط واتسابك وندخل خدماتك بزيارة وحدة.</p></div></div>
+      </div>
+      <div class="hj-price-row">
+        <div class="hj-price"><strong data-i18n="hj_price">15,000 دينار</strong> <span data-i18n="hj_price_unit">/ شهرياً</span></div>
+        <div class="hj-price-note" data-i18n="hj_price_note">أول شهر مجاني · بدون عقود</div>
+      </div>
+      <div class="hj-actions">
+        <a class="btn-hero-main" href="hjizli.html" data-i18n="hj_btn_details">التفاصيل والأسعار</a>
+        <a class="btn-hero-ghost" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="hj_btn_trial">اطلب تجربة مجانية</a>
+      </div>
+    </div>
+
+    <div class="hj-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-head">
+          <div class="phone-avatar">🩺</div>
+          <div class="phone-name" data-i18n="hj_chat_name">عيادة د. أحمد</div>
+        </div>
+        <div class="phone-body">
+          <div class="bubble in">
+            <p data-i18n="hj_chat_msg">هلا علي 👋 نذكّرك بموعدك باچر الساعة 4:00 العصر عند د. أحمد.</p>
+            <span class="bubble-time">6:00</span>
+          </div>
+          <div class="bubble-btn" data-i18n="hj_chat_yes">✅ أكيد جاي</div>
+          <div class="bubble-btn" data-i18n="hj_chat_no">إلغاء الموعد</div>
+          <div class="bubble out"><p data-i18n="hj_chat_yes">✅ أكيد جاي</p><span class="bubble-time">6:02 ✓✓</span></div>
+          <div class="bubble in"><p data-i18n="hj_chat_ok">تم تأكيد حضورك، نشوفك باچر 🌟</p><span class="bubble-time">6:02</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ KODNA PRO (PAID) ═══ -->
+<section class="programs rev" id="pro" aria-label="Kodna Pro">
+  <div class="sec-header">
+    <div class="sec-tag" data-i18n="sec_pro">الإصدار الاحترافي</div>
+    <h2 class="sec-title" data-i18n="pro_title">برامج احترافية مدفوعة</h2>
+    <p class="sec-desc" data-i18n="pro_desc">أدوات متقدمة باشتراك مدفوع، مع دعم وتحديثات مستمرة.</p>
+  </div>
+  <div class="programs-grid">
+    <!-- UrCheck (paid) -->
+    <a class="prog-card featured pro" href="urcheck.html" aria-label="UrCheck - X Account Checker">
+      <div class="prog-card-top">
+        <div class="prog-icon-wrap img"><img src="urcheck_icon_512.png" alt="UrCheck" width="50" height="50" loading="lazy"></div>
+        <div class="prog-card-badges"><span class="badge pro" data-i18n="badge_pro">مدفوع</span></div>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-name">UrCheck</div>
+        <div class="prog-desc" data-i18n="urcheck_desc">فاحص حالة حسابات X (تويتر): نشط، موقوف، محذوف، محمي — مع المتابعين والتغريدات وتصدير النتائج.</div>
+      </div>
+      <div class="prog-card-footer">
+        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">X / Twitter</span></div>
+        <span class="prog-arrow">←</span>
+      </div>
+    </a>
+    <!-- UrPlay (paid) -->
+    <a class="prog-card featured pro" href="urplay.html" aria-label="UrPlay - Broadcast Radio Playout">
+      <div class="prog-card-top">
+        <div class="prog-icon-wrap img"><img src="urplay_icon_512.png" alt="UrPlay" width="50" height="50" loading="lazy"></div>
+        <div class="prog-card-badges"><span class="badge pro" data-i18n="badge_pro">مدفوع</span></div>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-name">UrPlay</div>
+        <div class="prog-desc" data-i18n="urplay_desc">مشغّل بث إذاعي احترافي بمحرك VLC حقيقي: Equalizer 10 نطاقات، Crossfade، تطبيع صوت، ومؤقت توقف ذكي.</div>
+      </div>
+      <div class="prog-card-footer">
+        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">Radio</span></div>
+        <span class="prog-arrow">←</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -547,12 +724,9 @@ html[dir=ltr] .cta-inner{direction:ltr}
     <p class="sec-desc" data-i18n="games_desc">ألعاب خفيفة وممتعة تلعبها على هاتفك أو في المتصفح مباشرة.</p>
   </div>
   <div class="programs-grid">
-    <!-- Burji (free game) -->
     <a class="prog-card featured" href="burji/" aria-label="Burji - Stack to the Sky">
       <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <img src="burji/img/icon-192.png" alt="Burji" width="50" height="50" style="display:block;border-radius:12px" loading="lazy">
-        </div>
+        <div class="prog-icon-wrap img"><img src="burji/img/icon-192.png" alt="Burji" width="50" height="50" loading="lazy"></div>
         <div class="prog-card-badges">
           <span class="badge new" data-i18n="badge_new">جديد</span>
           <span class="badge free" data-i18n="badge_free">مجاني</span>
@@ -572,167 +746,6 @@ html[dir=ltr] .cta-inner{direction:ltr}
 
 <div class="divider"></div>
 
-<!-- ═══ PROGRAMS ═══ -->
-<section class="programs rev" id="programs" aria-label="Programs">
-  <div class="sec-header">
-    <div class="sec-tag" data-i18n="sec_programs">برامجنا</div>
-    <h2 class="sec-title" data-i18n="programs_title">أدواتنا لك — مجاناً</h2>
-    <p class="sec-desc" data-i18n="programs_desc">مجموعة متكاملة من البرامج العملية نطوّرها باستمرار.</p>
-  </div>
-  <div class="programs-grid">
-    <!-- UrDown -->
-    <a class="prog-card featured" href="urdown.html" aria-label="UrDown – Video Downloader">
-      <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none" width="50" height="50" style="display:block;border-radius:12px" loading="lazy">
-            <rect width="1024" height="1024" rx="210" fill="#00E5FF"/>
-            <rect x="262" y="740" width="500" height="80" rx="40" fill="#07090d"/>
-            <rect x="477" y="190" width="70" height="450" rx="35" fill="#07090d"/>
-            <path d="M330 450 L512 632 L694 450" stroke="#07090d" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge free" data-i18n="badge_free">مجاني</span>
-        </div>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-name">UrDown</div>
-        <div class="prog-desc" data-i18n="urdown_desc">محمّل فيديو احترافي لـ Windows و Mac و Android من أكثر من 1000 موقع.</div>
-      </div>
-      <div class="prog-card-footer">
-        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">Mac</span><span class="prog-tag">Android</span></div>
-        <span class="prog-arrow">←</span>
-      </div>
-    </a>
-    <!-- PixelKit -->
-    <div class="prog-card dim" aria-label="PixelKit – Coming Soon">
-      <div class="prog-card-top"><div class="prog-icon-wrap" style="background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(167,139,250,.1));border:1px solid rgba(124,58,237,.2)">🎨</div><div class="prog-card-badges"><span class="badge soon" data-i18n="badge_soon">قريباً</span></div></div>
-      <div class="prog-card-body"><div class="prog-name">PixelKit</div><div class="prog-desc" data-i18n="pixelkit_desc">أداة تصميم وتعديل صور سريعة وبسيطة دون الحاجة لبرامج ضخمة.</div></div>
-      <div class="prog-card-footer"><div class="prog-tags"><span class="prog-tag" data-i18n="tag_design">تصميم</span></div><span class="prog-arrow">🔒</span></div>
-    </div>
-    <!-- FileFlow -->
-    <div class="prog-card dim" aria-label="FileFlow – Coming Soon">
-      <div class="prog-card-top"><div class="prog-icon-wrap" style="background:linear-gradient(135deg,rgba(74,222,128,.15),rgba(52,211,153,.1));border:1px solid rgba(74,222,128,.2)">📁</div><div class="prog-card-badges"><span class="badge soon" data-i18n="badge_soon">قريباً</span></div></div>
-      <div class="prog-card-body"><div class="prog-name">FileFlow</div><div class="prog-desc" data-i18n="fileflow_desc">مدير ملفات ذكي يُنظّم مجلداتك تلقائياً ويساعدك على إيجاد أي ملف بسرعة.</div></div>
-      <div class="prog-card-footer"><div class="prog-tags"><span class="prog-tag" data-i18n="tag_files">ملفات</span></div><span class="prog-arrow">🔒</span></div>
-    </div>
-    <!-- SpeedBoost -->
-    <div class="prog-card dim">
-      <div class="prog-card-top"><div class="prog-icon-wrap" style="background:linear-gradient(135deg,rgba(251,146,60,.15),rgba(251,191,36,.1));border:1px solid rgba(251,146,60,.2)">⚡</div><div class="prog-card-badges"><span class="badge beta" data-i18n="badge_beta">قيد التطوير</span></div></div>
-      <div class="prog-card-body"><div class="prog-name">SpeedBoost</div><div class="prog-desc" data-i18n="speedboost_desc">أداة لتحسين أداء جهازك وتنظيفه من الملفات المؤقتة.</div></div>
-      <div class="prog-card-footer"><div class="prog-tags"><span class="prog-tag" data-i18n="tag_perf">أداء</span></div><span class="prog-arrow">🔒</span></div>
-    </div>
-    <!-- SafeLock -->
-    <div class="prog-card dim">
-      <div class="prog-card-top"><div class="prog-icon-wrap" style="background:linear-gradient(135deg,rgba(244,114,182,.15),rgba(236,72,153,.1));border:1px solid rgba(244,114,182,.2)">🔒</div><div class="prog-card-badges"><span class="badge soon" data-i18n="badge_soon">قريباً</span></div></div>
-      <div class="prog-card-body"><div class="prog-name">SafeLock</div><div class="prog-desc" data-i18n="safelock_desc">حماية ملفاتك بتشفير قوي وكلمة مرور آمنة.</div></div>
-      <div class="prog-card-footer"><div class="prog-tags"><span class="prog-tag" data-i18n="tag_security">أمان</span></div><span class="prog-arrow">🔒</span></div>
-    </div>
-    <!-- NoteStack -->
-    <div class="prog-card dim">
-      <div class="prog-card-top"><div class="prog-icon-wrap" style="background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.1));border:1px solid rgba(99,102,241,.2)">📝</div><div class="prog-card-badges"><span class="badge soon" data-i18n="badge_soon">قريباً</span></div></div>
-      <div class="prog-card-body"><div class="prog-name">NoteStack</div><div class="prog-desc" data-i18n="notestack_desc">تطبيق ملاحظات خفيف يحفظ أفكارك ويزامنها عبر أجهزتك.</div></div>
-      <div class="prog-card-footer"><div class="prog-tags"><span class="prog-tag" data-i18n="tag_notes">ملاحظات</span></div><span class="prog-arrow">🔒</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ═══ KODNA PRO (PAID) ═══ -->
-<section class="programs rev" id="pro" aria-label="Kodna Pro">
-  <div class="sec-header">
-    <div class="sec-tag" data-i18n="sec_pro">الإصدار الاحترافي</div>
-    <h2 class="sec-title" data-i18n="pro_title">برامج احترافية مدفوعة</h2>
-    <p class="sec-desc" data-i18n="pro_desc">أدوات متقدمة باشتراك مدفوع، مع دعم وتحديثات مستمرة.</p>
-  </div>
-  <div class="programs-grid">
-    <!-- UrCheck (paid) -->
-    <a class="prog-card featured pro" href="urcheck.html" aria-label="UrCheck - X Account Checker">
-      <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <img src="urcheck_icon_512.png" alt="UrCheck" width="50" height="50" style="display:block">
-        </div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge pro" data-i18n="badge_pro">مدفوع</span>
-        </div>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-name">UrCheck</div>
-        <div class="prog-desc" data-i18n="urcheck_desc">فاحص حالة حسابات X (تويتر): نشط، موقوف، محذوف، محمي — مع المتابعين والتغريدات وتصدير النتائج.</div>
-      </div>
-      <div class="prog-card-footer">
-        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">X / Twitter</span></div>
-        <span class="prog-arrow">←</span>
-      </div>
-    </a>
-    <!-- UrPlay (paid) -->
-    <a class="prog-card featured pro" href="urplay.html" aria-label="UrPlay - Broadcast Radio Playout">
-      <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <img src="urplay_icon_512.png" alt="UrPlay" width="50" height="50" style="display:block;border-radius:12px">
-        </div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge pro" data-i18n="badge_pro">مدفوع</span>
-        </div>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-name">UrPlay</div>
-        <div class="prog-desc" data-i18n="urplay_desc">مشغّل بث إذاعي احترافي بمحرك VLC حقيقي: Equalizer 10 نطاقات، Crossfade، تطبيع صوت، ومؤقت توقف ذكي.</div>
-      </div>
-      <div class="prog-card-footer">
-        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">Radio</span></div>
-        <span class="prog-arrow">←</span>
-      </div>
-    </a>
-    <!-- Ur_X (paid) -->
-    <a class="prog-card featured pro" href="urx.html" aria-label="Ur_X - X Account Automation">
-      <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <img src="urx_icon_512.png" alt="Ur_X" width="50" height="50" style="display:block;border-radius:12px">
-        </div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge pro" data-i18n="badge_pro">مدفوع</span>
-        </div>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-name">Ur_X</div>
-        <div class="prog-desc" data-i18n="urx_desc">أتمتة ونشر احترافي لحسابات X (تويتر): نشر متعدد الحسابات، توليد بالذكاء الاصطناعي، وحماية Health Score.</div>
-      </div>
-      <div class="prog-card-footer">
-        <div class="prog-tags"><span class="prog-tag">Android</span><span class="prog-tag">X / Twitter</span></div>
-        <span class="prog-arrow">←</span>
-      </div>
-    </a>
-    <!-- UrLogin (paid) -->
-    <a class="prog-card featured pro" href="urlogin.html" aria-label="UrLogin - Bulk X Login Automation">
-      <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="background:none;border:none;padding:0;width:50px;height:50px;overflow:hidden">
-          <img src="urlogin_icon_512.png" alt="UrLogin" width="50" height="50" style="display:block;border-radius:12px">
-        </div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge pro" data-i18n="badge_pro">مدفوع</span>
-        </div>
-      </div>
-      <div class="prog-card-body">
-        <div class="prog-name">UrLogin</div>
-        <div class="prog-desc" data-i18n="urlogin_desc">أتمتة تسجيل الدخول الجماعي لحسابات X عبر ADB: عدة أجهزة متزامنة، فحص عبر API، وتعبئة 2FA تلقائية.</div>
-      </div>
-      <div class="prog-card-footer">
-        <div class="prog-tags"><span class="prog-tag">Windows</span><span class="prog-tag">X / Twitter</span></div>
-        <span class="prog-arrow">←</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <!-- ═══ ONLINE SERVICES ═══ -->
 <section class="programs rev" id="online" aria-label="Online Services">
   <div class="sec-header">
@@ -743,11 +756,8 @@ html[dir=ltr] .cta-inner{direction:ltr}
   <div class="programs-grid">
     <a class="prog-card featured" href="2fa.html" aria-label="2FA Authenticator">
       <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="display:flex;align-items:center;justify-content:center;font-size:26px;width:50px;height:50px">🔐</div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge free" data-i18n="badge_free">مجاني</span>
-        </div>
+        <div class="prog-icon-wrap emoji" aria-hidden="true">🔐</div>
+        <div class="prog-card-badges"><span class="badge free" data-i18n="badge_free">مجاني</span></div>
       </div>
       <div class="prog-card-body">
         <div class="prog-name" data-i18n="twofa_name">مولّد رمز 2FA</div>
@@ -760,11 +770,8 @@ html[dir=ltr] .cta-inner{direction:ltr}
     </a>
     <a class="prog-card featured" href="password.html" aria-label="Password Generator">
       <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="display:flex;align-items:center;justify-content:center;font-size:26px;width:50px;height:50px">🔑</div>
-        <div class="prog-card-badges">
-          <span class="badge new" data-i18n="badge_new">جديد</span>
-          <span class="badge free" data-i18n="badge_free">مجاني</span>
-        </div>
+        <div class="prog-icon-wrap emoji" aria-hidden="true">🔑</div>
+        <div class="prog-card-badges"><span class="badge free" data-i18n="badge_free">مجاني</span></div>
       </div>
       <div class="prog-card-body">
         <div class="prog-name" data-i18n="pwgen_name">مولّد كلمات المرور</div>
@@ -788,9 +795,9 @@ html[dir=ltr] .cta-inner{direction:ltr}
     <p class="sec-desc" data-i18n="srv_desc">إضافة لبرامجنا، نشتغل وياك على حضورك الرقمي ومشاريعك.</p>
   </div>
   <div class="programs-grid">
-    <div class="prog-card featured">
+    <a class="prog-card featured" href="social.html" aria-label="Social Media Management">
       <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="display:flex;align-items:center;justify-content:center;font-size:26px;width:50px;height:50px">📣</div>
+        <div class="prog-icon-wrap emoji" aria-hidden="true">📣</div>
         <div class="prog-card-badges"><span class="badge new" data-i18n="srv_badge">خدمة</span></div>
       </div>
       <div class="prog-card-body">
@@ -799,12 +806,12 @@ html[dir=ltr] .cta-inner{direction:ltr}
       </div>
       <div class="prog-card-footer">
         <div class="prog-tags"><span class="prog-tag" data-i18n="srv1_tag">سوشل ميديا</span></div>
-        <a class="btn-nav fill" href="social.html" data-i18n="srv_btn">التفاصيل ←</a>
+        <span class="prog-arrow">←</span>
       </div>
-    </div>
-    <div class="prog-card featured">
+    </a>
+    <a class="prog-card featured" href="dev.html" aria-label="Web and App Development">
       <div class="prog-card-top">
-        <div class="prog-icon-wrap" style="display:flex;align-items:center;justify-content:center;font-size:26px;width:50px;height:50px">💻</div>
+        <div class="prog-icon-wrap emoji" aria-hidden="true">💻</div>
         <div class="prog-card-badges"><span class="badge new" data-i18n="srv_badge">خدمة</span></div>
       </div>
       <div class="prog-card-body">
@@ -813,11 +820,13 @@ html[dir=ltr] .cta-inner{direction:ltr}
       </div>
       <div class="prog-card-footer">
         <div class="prog-tags"><span class="prog-tag" data-i18n="srv2_tag">تطوير</span></div>
-        <a class="btn-nav fill" href="dev.html" data-i18n="srv_btn">التفاصيل ←</a>
+        <span class="prog-arrow">←</span>
       </div>
-    </div>
+    </a>
   </div>
 </section>
+
+<div class="divider"></div>
 
 <!-- ═══ ABOUT ═══ -->
 <section class="about rev" id="about" aria-label="About Kodna">
@@ -829,29 +838,29 @@ html[dir=ltr] .cta-inner{direction:ltr}
         <div class="code-line"><span class="code-num">3</span><span><span class="c-kw">const</span> <span class="c-fn">kodna</span> = {</span></div>
         <div class="code-line"><span class="code-num">4</span><span>&nbsp;&nbsp;<span class="c-fn">mission</span>: <span class="c-str" data-i18n="code_mission">"تبسيط التقنية"</span>,</span></div>
         <div class="code-line"><span class="code-num">5</span><span>&nbsp;&nbsp;<span class="c-fn">values</span>: [</span></div>
-        <div class="code-line"><span class="code-num">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str" data-i18n="code_v1">"مجاني دائماً"</span>,</span></div>
+        <div class="code-line"><span class="code-num">6</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str" data-i18n="code_v1">"حلول عملية"</span>,</span></div>
         <div class="code-line"><span class="code-num">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str" data-i18n="code_v2">"بسيط وفعّال"</span>,</span></div>
         <div class="code-line"><span class="code-num">8</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str" data-i18n="code_v3">"تحديثات مستمرة"</span></span></div>
         <div class="code-line"><span class="code-num">9</span><span>&nbsp;&nbsp;],</span></div>
-        <div class="code-line"><span class="code-num">10</span><span>&nbsp;&nbsp;<span class="c-fn">programs</span>: <span class="c-num">10</span><span class="c-op">+</span></span></div>
+        <div class="code-line"><span class="code-num">10</span><span>&nbsp;&nbsp;<span class="c-fn">products</span>: <span class="c-num">8</span></span></div>
         <div class="code-line"><span class="code-num">11</span><span>};<span class="cursor"></span></span></div>
       </div>
     </div>
     <div>
       <div class="sec-tag" data-i18n="sec_about">من نحن</div>
-      <h2 class="sec-title" style="margin-top:12px" data-i18n-html="about_title">نبني أدوات<br>تُحدث فرقاً</h2>
-      <p style="color:var(--muted);font-size:.88rem;line-height:1.8;margin-top:12px" data-i18n="about_desc">كودنا مشروع متخصص في بناء برامج عملية مجانية تُسهّل حياة المستخدم.</p>
+      <h2 class="sec-title about-title" data-i18n-html="about_title">نبني أنظمة<br>تشتغل عنك</h2>
+      <p class="about-desc" data-i18n="about_desc">كودنا تبني أنظمة وبرامج عملية للأعمال والأفراد، مع دعم مباشر وتحديثات مستمرة.</p>
       <div class="about-list">
         <div class="about-item">
-          <div class="about-item-icon" style="background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.2)">⚡</div>
+          <div class="about-item-icon i1" aria-hidden="true">⚡</div>
           <div class="about-item-text"><h4 data-i18n="about_i1_title">سرعة وكفاءة</h4><p data-i18n="about_i1_desc">برامجنا خفيفة لا تُثقل جهازك وتؤدي وظيفتها بأقل موارد.</p></div>
         </div>
         <div class="about-item">
-          <div class="about-item-icon" style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2)">🎯</div>
+          <div class="about-item-icon i2" aria-hidden="true">🎯</div>
           <div class="about-item-text"><h4 data-i18n="about_i2_title">موجّه للمستخدم</h4><p data-i18n="about_i2_desc">نُصمّم كل تفصيلة مع مراعاة تجربة المستخدم.</p></div>
         </div>
         <div class="about-item">
-          <div class="about-item-icon" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)">🔄</div>
+          <div class="about-item-icon i3" aria-hidden="true">🔄</div>
           <div class="about-item-text"><h4 data-i18n="about_i3_title">تطوير مستمر</h4><p data-i18n="about_i3_desc">نُصدر تحديثات دورية ونضيف برامج جديدة باستمرار.</p></div>
         </div>
       </div>
@@ -862,41 +871,43 @@ html[dir=ltr] .cta-inner{direction:ltr}
 <!-- ═══ CTA ═══ -->
 <section class="cta-section rev" id="contact" aria-label="Contact">
   <div class="cta-inner">
-    <h2 class="cta-title" data-i18n-html="cta_title">هل لديك اقتراح<br>لبرنامج جديد؟</h2>
-    <p class="cta-desc" data-i18n="cta_desc">نحن نسمعك! أخبرنا بما تحتاجه وسنعمل على بنائه ضمن مجموعة كودنا.</p>
+    <h2 class="cta-title" data-i18n-html="cta_title">عندك عيادة أو محل<br>يشتغل بالمواعيد؟</h2>
+    <p class="cta-desc" data-i18n="cta_desc">جرّب حجزلي شهر كامل مجاناً، والتجهيز علينا. أو راسلنا لأي برنامج أو خدمة تحتاجها.</p>
     <div class="cta-actions">
-      <a class="btn-hero-main" href="urdown.html" data-i18n="cta_btn">⬇ جرّب UrDown الآن</a>
-      <button class="btn-hero-ghost" onclick="openTgModal()">
-        <i class="fa-brands fa-telegram" style="font-size:1.1rem" aria-hidden="true"></i>
+      <a class="btn-hero-main" href="hjizli.html" data-i18n="cta_btn">📅 جرّب حجزلي مجاناً</a>
+      <button class="btn-hero-ghost" type="button" onclick="openTgModal()">
+        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
         <span data-i18n="btn_contact">راسلنا</span>
       </button>
     </div>
   </div>
 </section>
+</main>
 
 <!-- ═══ FOOTER ═══ -->
 <footer role="contentinfo">
   <div class="footer-top">
     <div class="footer-brand">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div class="footer-logo">
         <div class="brand-icon" aria-hidden="true">ك</div>
-        <span class="brand-text">كودنا<span>.</span></span>
+        <span class="brand-text">Kodna<span>.</span></span>
       </div>
-      <p data-i18n="footer_tagline">مشروع لبناء برامج وأدوات رقمية مجانية وعملية للمستخدم.</p>
+      <p data-i18n="footer_tagline">كودنا — أنظمة وبرامج وأدوات رقمية عملية للأعمال والأفراد.</p>
     </div>
     <div class="footer-col">
-      <h5 data-i18n="footer_programs">البرامج</h5>
+      <h5 data-i18n="footer_products">المنتجات</h5>
       <ul>
-        <li><a href="urdown.html">UrDown ✨</a></li>
-        <li><a href="#" data-i18n="pixelkit_soon">PixelKit (قريباً)</a></li>
-        <li><a href="#" data-i18n="fileflow_soon">FileFlow (قريباً)</a></li>
+        <li><a href="hjizli.html" data-i18n="nav_hjizli">حجزلي</a></li>
+        <li><a href="urcheck.html">UrCheck</a></li>
+        <li><a href="urplay.html">UrPlay</a></li>
+        <li><a href="burji/">Burji · برجي</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h5 data-i18n="footer_site">الموقع</h5>
       <ul>
         <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
-        <li><a href="#programs" data-i18n="nav_programs">البرامج</a></li>
+        <li><a href="#services" data-i18n="srv_nav">خدماتنا</a></li>
         <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
       </ul>
     </div>
@@ -904,15 +915,15 @@ html[dir=ltr] .cta-inner{direction:ltr}
       <h5 data-i18n="footer_support">دعم</h5>
       <ul>
         <li><a href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" data-i18n="support_bug">الإبلاغ عن مشكلة</a></li>
-        <li><a href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" data-i18n="support_suggest">اقتراح برنامج</a></li>
+        <li><a href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" data-i18n="support_suggest">طلب خدمة أو برنامج</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy" data-i18n="footer_copy">© 2025 كودنا — تطوير ضياء دارم</span>
+    <span class="footer-copy" data-i18n="footer_copy">© 2026 كودنا — تطوير ضياء دارم</span>
     <div class="footer-socials">
       <a class="social-btn" href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-      <a class="social-btn" href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel"><i class="fa-solid fa-paper-plane"></i></a>
+      <a class="social-btn" href="https://github.com/kodna-iq" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
     </div>
   </div>
 </footer>
@@ -920,7 +931,7 @@ html[dir=ltr] .cta-inner{direction:ltr}
 <!-- ═══ TELEGRAM MODAL ═══ -->
 <div class="modal-overlay" id="tgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeTgModal()" aria-label="Close">✕</button>
+    <button class="modal-close" type="button" onclick="closeTgModal()" aria-label="Close">✕</button>
     <div class="tg-icon-wrap" aria-hidden="true">✈️</div>
     <h3 class="modal-title" id="modalTitle" data-i18n="tg_title">تواصل معنا عبر تيليغرام</h3>
     <p class="modal-desc" data-i18n-html="tg_desc">فريق <span>كودنا</span> جاهز للرد على استفساراتك،<br>اقتراحاتك، وطلبات الدعم الفني.</p>
@@ -947,238 +958,16 @@ html[dir=ltr] .cta-inner{direction:ltr}
    TRANSLATIONS — shared key: kodna_lang
 ───────────────────────────────────────────── */
 const T = {
-ar:{dir:'rtl',flag:'🇮🇶',code:'AR',nav_games:'ألعاب',mobile_games:'🎮 ألعاب',sec_games:'ألعابنا',games_title:'ألعاب مجانية من كودنا',games_desc:'ألعاب خفيفة وممتعة تلعبها على هاتفك أو في المتصفح مباشرة.',burji_desc:'لعبة تكديس بلمسة واحدة: 19 عالماً بقواعد مختلفة، تحدٍّ يومي، ومباريات مباشرة مع أصدقائك.',tag_game:'لعبة',
- srv_nav:"خدماتنا",srv_mnav:"💼 خدماتنا",sec_srv:"خدماتنا",srv_title:"خدمات نقدمها لك",srv_desc:"إضافة لبرامجنا، نشتغل وياك على حضورك الرقمي ومشاريعك.",srv1_name:"دعم الصفحات وإدارة السوشل ميديا",srv1_desc:"زيادة متابعين، رفع تفاعل، إدارة حسابات، حملات وترندات X، تصميم وإنتاج فيديو، وإزالة الحسابات المنتحلة.",srv1_tag:"سوشل ميديا",srv2_name:"تطوير مواقع وتطبيقات",srv2_desc:"موقع أو تطبيق أندرويد من الصفر حسب طلبك — حجز دومين، استضافة، تصميم واجهات، برمجة، ولوحة تحكم ودعم.",srv2_tag:"تطوير",srv_badge:"خدمة",srv_btn:"التفاصيل ←",
- pwgen_name:'مولّد كلمات المرور',pwgen_desc:'أنشئ كلمات مرور عشوائية قوية بطول وخيارات قابلة للضبط — كلها داخل متصفحك.',
- nav_online:'خدمات أون لاين',mobile_online:'🛠 خدمات أون لاين',sec_online:'خدمات أون لاين',online_title:'خدمات وأدوات أون لاين مجانية',online_desc:'أدوات تعمل مباشرة في متصفحك بلا تثبيت ولا تسجيل.',twofa_name:'مولّد رمز 2FA',twofa_desc:'مولّد رمز المصادقة الثنائية (TOTP) — أدخل المفتاح واحصل على رمز يتغيّر كل 30 ثانية، داخل متصفحك.',tag_online:'أونلاين',
-  nav_pro:'احترافي',mobile_pro:'⭐ احترافي',sec_pro:'الإصدار الاحترافي',pro_title:'برامج احترافية مدفوعة',pro_desc:'أدوات متقدمة باشتراك مدفوع، مع دعم وتحديثات مستمرة.',badge_pro:'مدفوع',urcheck_desc:'فاحص حالة حسابات X (تويتر): نشط، موقوف، محذوف، محمي — مع المتابعين والتغريدات وتصدير النتائج.',urplay_desc:'مشغّل بث إذاعي احترافي بمحرك VLC حقيقي: Equalizer 10 نطاقات، Crossfade، تطبيع صوت، ومؤقت توقف ذكي.',urx_desc:'أتمتة ونشر احترافي لحسابات X (تويتر): نشر متعدد الحسابات، توليد بالذكاء الاصطناعي، وحماية Health Score.',urlogin_desc:'يفتح حسابات X التي تطلب تأكيد «أنا إنسان» (QR) تلقائياً من داخل تطبيق X الحقيقي على هاتف متصل عبر ADB.',
-  nav_programs:'البرامج',nav_about:'من نحن',nav_contact:'تواصل',nav_explore:'استكشف البرامج',
-  mobile_programs:'📦 البرامج',mobile_about:'👥 من نحن',mobile_contact:'📬 تواصل',
-  hero_eyebrow:'مرحباً بك في كودنا',
-  hero_line2:'برامج ذكية · أدوات عملية · تصميم احترافي',
-  hero_desc:'نبني برامج تُسهّل حياتك الرقمية.<br>من تحميل الفيديوهات إلى أدوات التصميم —<br><strong>كل شيء في مكان واحد.</strong>',
-  btn_explore:'🚀 استكشف البرامج',btn_about:'تعرّف علينا ←',btn_contact:'راسلنا',
-  stat_programs:'برنامج ومشروع',stat_platforms:'منصة مدعومة',stat_free:'مجاني',stat_updates:'تحديثات',
-  sec_programs:'برامجنا',programs_title:'أدواتنا لك — مجاناً',programs_desc:'مجموعة متكاملة من البرامج العملية نطوّرها باستمرار.',
-  badge_new:'جديد',badge_free:'مجاني',badge_soon:'قريباً',badge_beta:'قيد التطوير',
-  urdown_desc:'محمّل فيديو احترافي لـ Windows و Mac و Android من أكثر من 1000 موقع. دعم البث المباشر وقوائم التشغيل.',
-  pixelkit_desc:'أداة تصميم وتعديل صور سريعة وبسيطة دون الحاجة لبرامج ضخمة.',
-  fileflow_desc:'مدير ملفات ذكي يُنظّم مجلداتك تلقائياً ويساعدك على إيجاد أي ملف بسرعة.',
-  speedboost_desc:'أداة لتحسين أداء جهازك وتنظيفه من الملفات المؤقتة.',
-  safelock_desc:'حماية ملفاتك بتشفير قوي وكلمة مرور آمنة.',
-  notestack_desc:'تطبيق ملاحظات خفيف يحفظ أفكارك ويزامنها عبر أجهزتك.',
-  tag_design:'تصميم',tag_files:'ملفات',tag_perf:'أداء',tag_security:'أمان',tag_notes:'ملاحظات',
-  pixelkit_soon:'PixelKit (قريباً)',fileflow_soon:'FileFlow (قريباً)',
-  code_comment:'// كودنا – فلسفتنا',code_mission:'"تبسيط التقنية"',
-  code_v1:'"مجاني دائماً"',code_v2:'"بسيط وفعّال"',code_v3:'"تحديثات مستمرة"',
-  sec_about:'من نحن',about_title:'نبني أدوات<br>تُحدث فرقاً',
-  about_desc:'كودنا مشروع متخصص في بناء برامج عملية مجانية تُسهّل حياة المستخدم.',
-  about_i1_title:'سرعة وكفاءة',about_i1_desc:'برامجنا خفيفة لا تُثقل جهازك وتؤدي وظيفتها بأقل موارد.',
-  about_i2_title:'موجّه للمستخدم',about_i2_desc:'نُصمّم كل تفصيلة مع مراعاة تجربة المستخدم.',
-  about_i3_title:'تطوير مستمر',about_i3_desc:'نُصدر تحديثات دورية ونضيف برامج جديدة باستمرار.',
-  cta_title:'هل لديك اقتراح<br>لبرنامج جديد؟',cta_btn:'⬇ جرّب UrDown الآن',
-  cta_desc:'نحن نسمعك! أخبرنا بما تحتاجه وسنعمل على بنائه ضمن مجموعة كودنا.',
-  footer_programs:'البرامج',footer_site:'الموقع',footer_support:'دعم',footer_tagline:'مشروع لبناء برامج وأدوات رقمية مجانية وعملية للمستخدم.',
-  support_bug:'الإبلاغ عن مشكلة',support_suggest:'اقتراح برنامج',
-  footer_copy:'© 2025 كودنا — تطوير ضياء دارم',
-  tg_title:'تواصل معنا عبر تيليغرام',tg_desc:'فريق <span>كودنا</span> جاهز للرد على استفساراتك،<br>اقتراحاتك، وطلبات الدعم الفني.',
-  tg_open:'✈️\u00a0 فتح تيليغرام الآن',tg_note:'سيتم فتح تيليغرام مباشرة',
-  tg_or:'أو انضم لقناة كودنا',tg_channel:'📢\u00a0 قناة كودنا – أخبار وتحديثات',
-},
-en:{dir:'ltr',flag:'🇬🇧',code:'EN',nav_games:'Games',mobile_games:'🎮 Games',sec_games:'Our games',games_title:'Free games from Kodna',games_desc:'Light, fun games you can play on your phone or right in your browser.',burji_desc:'A one-tap stacking game: 19 worlds with different rules, a daily challenge and live matches with friends.',tag_game:'Game',
- srv_nav:"Services",srv_mnav:"💼 Services",sec_srv:"Our services",srv_title:"Services we offer you",srv_desc:"Beyond our software, we work with you on your digital presence and your projects.",srv1_name:"Social Media Growth & Management",srv1_desc:"Follower growth, engagement, account management, X campaigns, design and video production, and impersonation takedown.",srv1_tag:"Social media",srv2_name:"Web & App Development",srv2_desc:"A website or Android app built from scratch — domain, hosting, UI design, development, dashboard and support.",srv2_tag:"Development",srv_badge:"Service",srv_btn:"Details →",
- pwgen_name:'Password Generator',pwgen_desc:'Create strong random passwords with adjustable length and options — all in your browser.',
- nav_online:'Online Services',mobile_online:'🛠 Online Services',sec_online:'Online Services',online_title:'Free online tools & services',online_desc:'Tools that run right in your browser — no install, no signup.',twofa_name:'2FA Authenticator',twofa_desc:'2FA (TOTP) code generator — enter your secret and get a code that refreshes every 30s, in your browser.',tag_online:'Online',
-  nav_pro:'Pro',mobile_pro:'⭐ Pro',sec_pro:'Premium',pro_title:'Pro Paid Tools',pro_desc:'Advanced tools with a paid license, full support and continuous updates.',badge_pro:'Paid',urcheck_desc:'X (Twitter) account status checker: active, suspended, deleted, protected — with followers, tweets and result export.',urplay_desc:'A professional broadcast radio playout app with a real VLC engine: 10-band EQ, crossfade, loudness normalization and a smart sleep timer.',urx_desc:'Professional X (Twitter) account automation: multi-account posting, AI-generated content, and Health Score protection.',urlogin_desc:'Automatically passes X’s “confirm you’re human” QR check by opening accounts inside the real X app on a connected Android phone via ADB.',
-  nav_programs:'Programs',nav_about:'About',nav_contact:'Contact',nav_explore:'Explore Apps',
-  mobile_programs:'📦 Programs',mobile_about:'👥 About',mobile_contact:'📬 Contact',
-  hero_eyebrow:'Welcome to Kodna',
-  hero_line2:'Smart Apps · Practical Tools · Pro Design',
-  hero_desc:'We build software that simplifies your digital life.<br>From video downloading to design tools —<br><strong>everything in one place.</strong>',
-  btn_explore:'🚀 Explore Programs',btn_about:'About Us →',btn_contact:'Message Us',
-  stat_programs:'Apps & Projects',stat_platforms:'Platforms',stat_free:'Free',stat_updates:'Updates',
-  sec_programs:'Our Apps',programs_title:'Our Tools — Free',programs_desc:'A full suite of practical software we continuously develop.',
-  badge_new:'New',badge_free:'Free',badge_soon:'Soon',badge_beta:'In Dev',
-  urdown_desc:'Professional video downloader for Windows, Mac & Android from 1000+ sites. Live streams & playlists.',
-  pixelkit_desc:'Fast and simple image design and editing — no heavy software required.',
-  fileflow_desc:'Smart file manager that organizes your folders automatically.',
-  speedboost_desc:'Tool to boost your device performance and clean temp files.',
-  safelock_desc:'Protect your files with strong encryption and a secure password.',
-  notestack_desc:'Lightweight notes app that saves your ideas and syncs across devices.',
-  tag_design:'Design',tag_files:'Files',tag_perf:'Performance',tag_security:'Security',tag_notes:'Notes',
-  pixelkit_soon:'PixelKit (Coming Soon)',fileflow_soon:'FileFlow (Coming Soon)',
-  code_comment:'// Kodna – our philosophy',code_mission:'"simplify technology"',
-  code_v1:'"always free"',code_v2:'"simple & effective"',code_v3:'"continuous updates"',
-  sec_about:'About',about_title:'We Build Tools<br>That Make a Difference',
-  about_desc:'Kodna is a project dedicated to building free, practical software for everyone.',
-  about_i1_title:'Speed & Efficiency',about_i1_desc:'Our apps are lightweight and work with minimal resources.',
-  about_i2_title:'User-Focused',about_i2_desc:'We design every detail with the user experience in mind.',
-  about_i3_title:'Continuous Dev',about_i3_desc:'We release regular updates and continuously add new software.',
-  cta_title:'Have a Suggestion<br>for New Software?',cta_btn:'⬇ Try UrDown Now',
-  cta_desc:"We're listening! Tell us what you need and we'll build it within the Kodna suite.",
-  footer_programs:'Programs',footer_site:'Site',footer_support:'Support',footer_tagline:'A project building free digital tools for everyone.',
-  support_bug:'Report a Bug',support_suggest:'Suggest an App',
-  footer_copy:'© 2025 Kodna — Developed by Dhia Darem',
-  tg_title:'Contact Us on Telegram',tg_desc:'The <span>Kodna</span> team is ready to answer your questions,<br>suggestions, and support requests.',
-  tg_open:'✈️\u00a0 Open Telegram Now',tg_note:'Telegram will open directly',
-  tg_or:'Or join the Kodna channel',tg_channel:'📢\u00a0 Kodna Channel – News & Updates',
-},
-ku:{dir:'rtl',flag:'🏔️',code:'KU',nav_games:'یاری',mobile_games:'🎮 یاری',sec_games:'یارییەکانمان',games_title:'یاریی بێبەرامبەر لە کۆدنا',games_desc:'یاریی سووک و خۆش کە لەسەر مۆبایلەکەت یان ڕاستەوخۆ لە وێبگەڕدا یاری دەکەیت.',burji_desc:'یارییەکی کەڵەکەکردن بە یەک لێدان: ١٩ جیهان بە یاسای جیاواز، ململانێی ڕۆژانە و یاریی ڕاستەوخۆ لەگەڵ هاوڕێکانت.',tag_game:'یاری',
- srv_nav:"خزمەتگوزارییەکانمان",srv_mnav:"💼 خزمەتگوزارییەکانمان",sec_srv:"خزمەتگوزارییەکانمان",srv_title:"خزمەتگوزاری کە پێشکەشت دەکەین",srv_desc:"جگە لە بەرنامەکانمان، لەگەڵت کار دەکەین لەسەر ئامادەبوونی دیجیتاڵی و پڕۆژەکانت.",srv1_name:"پشتگیری پەڕەکان و بەڕێوەبردنی سۆشیال میدیا",srv1_desc:"زیادکردنی فۆڵۆوەر، کارلێک، بەڕێوەبردنی هەژمار، کەمپینی X، دیزاین و ڤیدیۆ، و لابردنی ناوی ساختە.",srv1_tag:"سۆشیال میدیا",srv2_name:"دروستکردنی ماڵپەڕ و ئەپ",srv2_desc:"ماڵپەڕ یان ئەپی ئەندرۆید لە سفرەوە — دۆمەین، هۆستینگ، دیزاین، بەرنامەسازی و پشتگیری.",srv2_tag:"گەشەپێدان",srv_badge:"خزمەتگوزاری",srv_btn:"وردەکاری ←",
- pwgen_name:'دروستکەری وشەی نهێنی',pwgen_desc:'وشەی نهێنی بەهێز و هەڕەمەکی دروست بکە بە درێژی و هەڵبژاردنی گونجاو — هەمووی لە وێبگەڕەکەتدا.',
- nav_online:'خزمەتگوزاری ئۆنڵاین',mobile_online:'🛠 خزمەتگوزاری ئۆنڵاین',sec_online:'خزمەتگوزاری ئۆنڵاین',online_title:'ئامراز و خزمەتگوزاری ئۆنڵاینی بەخۆڕایی',online_desc:'ئامرازەکان ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکەن بەبێ دامەزراندن.',twofa_name:'دروستکەری کۆدی 2FA',twofa_desc:'دروستکەری کۆدی 2FA (TOTP) — کلیل بنووسە و کۆدێک وەربگرە کە هەر ٣٠ چرکە دەگۆڕێت.',tag_online:'ئۆنڵاین',
-  nav_pro:'پیشەیی',mobile_pro:'⭐ پیشەیی',sec_pro:'نوسخەی پیشەیی',pro_title:'بەرنامەی پیشەیی پارەدان',pro_desc:'ئامرازی پێشکەوتوو بە مۆڵەتی پارەدان، لەگەڵ پشتگیری و نوێکردنەوەی بەردەوام.',badge_pro:'پارەدان',urcheck_desc:'پشکنینی دۆخی هەژماری X (تویتەر): چالاک، ڕاگیراو، سڕاوەتەوە، پارێزراو — لەگەڵ شوێنکەوتووان و تویت و هەناردەکردنی ئەنجام.',urplay_desc:'بەرنامەیەکی پیشەیی بۆ لێدانی ڕادیۆی بەرنامەیی بە ماتۆڕی VLC ڕاستەقینە: Equalizer ١٠ بەند، Crossfade، یەکسانکردنی دەنگ، و مۆڵەتی خەوی زیرەک.',urx_desc:'ئۆتۆماتیکردنی پیشەیی بۆ هەژمارەکانی X (تویتەر): بڵاوکردنەوە بۆ چەند هەژمار، ناوەڕۆکی دروستکراو بە AI، و پاراستنی Health Score.',urlogin_desc:'هەژمارەکانی X کە داوای پشتڕاستکردنەوەی «من مرۆڤم» (QR) دەکەن بەخۆکار لەناو ئەپی ڕاستەقینەی X دەکاتەوە لەسەر مۆبایلێکی بەستراوەوە بە ADB.',
-  nav_programs:'بەرنامەکان',nav_about:'دەربارە',nav_contact:'پەیوەندی',nav_explore:'بەرنامەکان بپتکۆشە',
-  mobile_programs:'📦 بەرنامەکان',mobile_about:'👥 دەربارە',mobile_contact:'📬 پەیوەندی',
-  hero_eyebrow:'بەخێربێیت بۆ Kodna',
-  hero_line2:'بەرنامەی زیرەک · ئامرازی کارپێکراو · دیزاینی پیشەیی',
-  hero_desc:'بەرنامە دروست دەکەین کە ژیانی دیجیتاڵیت ئاسان دەکات.<br>لە داونلۆدی ڤیدیۆ تا ئامرازەکانی دیزاین —<br><strong>هەموو شتێک لە یەک شوێن.</strong>',
-  btn_explore:'🚀 بەرنامەکان بپتکۆشە',btn_about:'دەربارەمان ←',btn_contact:'پەیوەندیمان پێوەبکە',
-  stat_programs:'بەرنامە و پڕۆژە',stat_platforms:'پلاتفۆرمی پشتگیریکراو',stat_free:'خۆڕایی',stat_updates:'نوێکارییەکان',
-  sec_programs:'بەرنامەکانمان',programs_title:'ئامرازەکانمان بۆت — خۆڕایی',programs_desc:'کۆمەڵەیەکی تەواو لە بەرنامەی کارپێکراو.',
-  badge_new:'نوێ',badge_free:'خۆڕایی',badge_soon:'بەمزوانە',badge_beta:'لە پەرەپێدان',
-  urdown_desc:'داونلۆودەرێکی پیشەیی بۆ Windows و Mac و Android لە زیاتر لە ١٠٠٠ مالپەڕ.',
-  pixelkit_desc:'ئامرازێکی خێرا و سادە بۆ دیزاین و دەستکاریکردنی وێنە.',
-  fileflow_desc:'بەڕێوەبەرێکی فایلی زیرەک کە فۆڵدەرەکانت خۆکار ڕیزبەند دەکات.',
-  speedboost_desc:'ئامرازێک بۆ باشترکردنی کارکردنی ئامێرەکەت.',
-  safelock_desc:'فایلەکانت پارێزگاری بکە بە شیفرەکردنی بەهێز.',
-  notestack_desc:'ئەپی تێبینیی سووک کە ئەندیشەکانت پاشەکەوت دەکات.',
-  tag_design:'دیزاین',tag_files:'فایلەکان',tag_perf:'کارایی',tag_security:'ئەمنیت',tag_notes:'تێبینییەکان',
-  pixelkit_soon:'PixelKit (بەمزوانە)',fileflow_soon:'FileFlow (بەمزوانە)',
-  code_comment:'// Kodna – فەلسەفەمان',code_mission:'"ئاسانکردنی تەکنەلۆژیا"',
-  code_v1:'"هەمیشە خۆڕایی"',code_v2:'"سادە و کارا"',code_v3:'"نوێکاریی بەردەوام"',
-  sec_about:'دەربارە',about_title:'ئامراز دروست دەکەین<br>کە جیاوازی دروست دەکات',
-  about_desc:'Kodna پڕۆژەیەکە تایبەت بە دروستکردنی بەرنامەی خۆڕایی بۆ بەکارهێنەران.',
-  about_i1_title:'خێرایی و کارایی',about_i1_desc:'بەرنامەکانمان سووک و بە کەمترین سەرچاوە کار دەکەن.',
-  about_i2_title:'ئاراستەی بەکارهێنەر',about_i2_desc:'هەر وردەکارییەک لەگەڵ تەجربەی بەکارهێنەر دیزاین دەکەین.',
-  about_i3_title:'پەرەپێدانی بەردەوام',about_i3_desc:'نوێکارییە دەوری ئیشدەکەین و بەرنامەی نوێ زیاد دەکەین.',
-  cta_title:'پێشنیارت هەیە<br>بۆ بەرنامەیەکی نوێ؟',cta_btn:'⬇ UrDown تاقی بکەرەوە',
-  cta_desc:'گوێمان لێیە! پێمان بڵێ چیت پێویستە، دروستی دەکەین.',
-  footer_programs:'بەرنامەکان',footer_site:'مالپەڕ',footer_support:'پشتگیری',footer_tagline:'پڕۆژەیەک بۆ دروستکردنی ئامرازی دیجیتاڵی خۆڕایی بۆ هەموان.',
-  support_bug:'ڕاپۆرتکردنی کێشە',support_suggest:'پێشنیارکردنی بەرنامە',
-  footer_copy:'© 2025 Kodna — پەرەپێدانی ضیاء دارم',
-  tg_title:'پەیوەندیمان پێوەبکە لە تیلیگرام',tg_desc:'تیمی <span>Kodna</span> ئامادەیە وەڵامی پرسیارەکانت بداتەوە.',
-  tg_open:'✈️\u00a0 تیلیگرام ئێستا بکەرەوە',tg_note:'تیلیگرام ڕاستەوخۆ دەکرێتەوە',
-  tg_or:'یان بەشداربە لە کەناڵی Kodna',tg_channel:'📢\u00a0 کەناڵی Kodna – هەواڵ و نوێکارییەکان',
-},
-zh:{dir:'ltr',flag:'🇨🇳',code:'ZH',nav_games:'游戏',mobile_games:'🎮 游戏',sec_games:'我们的游戏',games_title:'Kodna 免费游戏',games_desc:'轻松有趣的游戏，可在手机上或直接在浏览器中畅玩。',burji_desc:'一键叠塔游戏：19 个规则各异的世界、每日挑战，以及与好友的实时对战。',tag_game:'游戏',
- srv_nav:"我们的服务",srv_mnav:"💼 我们的服务",sec_srv:"我们的服务",srv_title:"我们为你提供的服务",srv_desc:"除了软件，我们还与你一起打造数字影响力和项目。",srv1_name:"主页推广与社交媒体运营",srv1_desc:"涨粉、互动提升、账号运营、X 话题活动、设计与视频制作，以及仿冒清除。",srv1_tag:"社交媒体",srv2_name:"网站与应用开发",srv2_desc:"从零搭建网站或安卓应用——域名、主机、界面设计、开发、后台与支持。",srv2_tag:"开发",srv_badge:"服务",srv_btn:"了解详情 →",
- pwgen_name:'密码生成器',pwgen_desc:'生成长度与选项可调的强随机密码 — 全部在浏览器中完成。',
- nav_online:'在线服务',mobile_online:'🛠 在线服务',sec_online:'在线服务',online_title:'免费在线工具与服务',online_desc:'直接在浏览器中运行，无需安装或注册。',twofa_name:'2FA 验证器',twofa_desc:'2FA (TOTP) 验证码生成器 — 输入密钥即可获得每 30 秒更新的代码。',tag_online:'在线',
-  nav_pro:'专业版',mobile_pro:'⭐ 专业版',sec_pro:'高级版',pro_title:'专业付费工具',pro_desc:'高级付费工具，提供完整支持与持续更新。',badge_pro:'付费',urcheck_desc:'X（推特）账号状态检测：活跃、封禁、删除、私密 — 含粉丝数、推文数和结果导出。',urplay_desc:'专业广播电台播出软件，配备真实的 VLC 引擎：10段均衡器、交叉淡入淡出、响度归一化和智能睡眠定时器。',urx_desc:'专业的 X（推特）账号自动化工具：多账号批量发帖、AI 生成内容，以及 Health Score 健康保护。',urlogin_desc:'通过 ADB 连接的安卓手机，在真正的 X 应用内自动打开需要「确认真人」（扫码）验证的账号。',
-  nav_programs:'软件',nav_about:'关于',nav_contact:'联系',nav_explore:'浏览软件',
-  mobile_programs:'📦 软件',mobile_about:'👥 关于',mobile_contact:'📬 联系',
-  hero_eyebrow:'欢迎来到 Kodna',
-  hero_line2:'智能应用 · 实用工具 · 专业设计',
-  hero_desc:'我们构建简化您数字生活的软件。<br>从视频下载到设计工具 —<br><strong>一切都在一个地方。</strong>',
-  btn_explore:'🚀 浏览软件',btn_about:'了解我们 →',btn_contact:'联系我们',
-  stat_programs:'应用和项目',stat_platforms:'支持平台',stat_free:'免费',stat_updates:'更新',
-  sec_programs:'我们的软件',programs_title:'我们的工具 — 免费',programs_desc:'一整套我们持续开发的实用软件。',
-  badge_new:'新',badge_free:'免费',badge_soon:'即将推出',badge_beta:'开发中',
-  urdown_desc:'适用于 Windows、Mac 和 Android 的专业视频下载器，支持 1000+ 个网站。',
-  pixelkit_desc:'无需重型软件的快速简单图像设计和编辑工具。',
-  fileflow_desc:'自动整理文件夹的智能文件管理器。',
-  speedboost_desc:'提升设备性能并清理临时文件的工具。',
-  safelock_desc:'用强加密和安全密码保护您的文件。',
-  notestack_desc:'跨设备同步想法的轻量级笔记应用。',
-  tag_design:'设计',tag_files:'文件',tag_perf:'性能',tag_security:'安全',tag_notes:'笔记',
-  pixelkit_soon:'PixelKit (即将推出)',fileflow_soon:'FileFlow (即将推出)',
-  code_comment:'// Kodna – 我们的理念',code_mission:'"简化技术"',
-  code_v1:'"永远免费"',code_v2:'"简单高效"',code_v3:'"持续更新"',
-  sec_about:'关于',about_title:'我们构建<br>改变一切的工具',
-  about_desc:'Kodna 是一个致力于为所有人构建免费实用软件的项目。',
-  about_i1_title:'速度与效率',about_i1_desc:'我们的应用轻量且以最少的资源完成工作。',
-  about_i2_title:'以用户为中心',about_i2_desc:'我们以用户体验为核心设计每一个细节。',
-  about_i3_title:'持续开发',about_i3_desc:'我们定期发布更新并持续添加新软件。',
-  cta_title:'有新软件的建议吗？',cta_btn:'⬇ 立即体验 UrDown',
-  cta_desc:'我们在听！告诉我们您需要什么，我们将在 Kodna 套件中构建它。',
-  footer_programs:'软件',footer_site:'站点',footer_support:'支持',footer_tagline:'一个为所有人构建免费数字工具的开放项目。',
-  support_bug:'报告问题',support_suggest:'建议应用',
-  footer_copy:'© 2025 Kodna — 由 Dhia Darem 开发',
-  tg_title:'通过 Telegram 联系我们',tg_desc:'<span>Kodna</span> 团队随时准备回答您的问题。',
-  tg_open:'✈️\u00a0 立即打开 Telegram',tg_note:'Telegram 将直接打开',
-  tg_or:'或加入 Kodna 频道',tg_channel:'📢\u00a0 Kodna 频道 – 新闻与更新',
-},
-es:{dir:'ltr',flag:'🇪🇸',code:'ES',nav_games:'Juegos',mobile_games:'🎮 Juegos',sec_games:'Nuestros juegos',games_title:'Juegos gratis de Kodna',games_desc:'Juegos ligeros y divertidos para tu móvil o directamente en el navegador.',burji_desc:'Un juego de apilar con un toque: 19 mundos con reglas distintas, un reto diario y partidas en vivo con amigos.',tag_game:'Juego',
- srv_nav:"Servicios",srv_mnav:"💼 Servicios",sec_srv:"Nuestros servicios",srv_title:"Servicios que te ofrecemos",srv_desc:"Además de nuestro software, trabajamos contigo en tu presencia digital y tus proyectos.",srv1_name:"Gestión y crecimiento en redes",srv1_desc:"Seguidores, interacción, gestión de cuentas, campañas en X, diseño y vídeo, y retirada de suplantaciones.",srv1_tag:"Redes sociales",srv2_name:"Desarrollo web y de apps",srv2_desc:"Una web o app Android desde cero: dominio, alojamiento, diseño, programación, panel y soporte.",srv2_tag:"Desarrollo",srv_badge:"Servicio",srv_btn:"Ver detalles →",
- pwgen_name:'Generador de contraseñas',pwgen_desc:'Crea contraseñas aleatorias fuertes con longitud y opciones ajustables — todo en tu navegador.',
- nav_online:'Servicios online',mobile_online:'🛠 Servicios online',sec_online:'Servicios online',online_title:'Herramientas y servicios online gratis',online_desc:'Herramientas que funcionan en tu navegador, sin instalar ni registrarse.',twofa_name:'Autenticador 2FA',twofa_desc:'Generador de códigos 2FA (TOTP) — introduce tu clave y obtén un código que cambia cada 30 s.',tag_online:'Online',
-  nav_pro:'Pro',mobile_pro:'⭐ Pro',sec_pro:'Premium',pro_title:'Herramientas Pro de pago',pro_desc:'Herramientas avanzadas con licencia de pago, soporte y actualizaciones continuas.',badge_pro:'De pago',urcheck_desc:'Verificador de estado de cuentas de X (Twitter): activa, suspendida, eliminada, protegida — con seguidores, tweets y exportación.',urplay_desc:'Una app profesional de reproducción para radiodifusión con un motor VLC real: ecualizador de 10 bandas, crossfade, normalización de volumen y temporizador de apagado inteligente.',urx_desc:'Automatización profesional de cuentas de X (Twitter): publicación multicuenta, contenido generado por IA y protección Health Score.',urlogin_desc:'Abre automáticamente cuentas de X marcadas con la verificación QR «confirma que eres humano», desde la app real de X en un teléfono Android conectado vía ADB.',
-  nav_programs:'Programas',nav_about:'Nosotros',nav_contact:'Contacto',nav_explore:'Explorar Apps',
-  mobile_programs:'📦 Programas',mobile_about:'👥 Nosotros',mobile_contact:'📬 Contacto',
-  hero_eyebrow:'Bienvenido a Kodna',
-  hero_line2:'Apps Inteligentes · Herramientas Prácticas · Diseño Pro',
-  hero_desc:'Creamos software que simplifica tu vida digital.<br>Desde descarga de vídeos hasta herramientas de diseño —<br><strong>todo en un solo lugar.</strong>',
-  btn_explore:'🚀 Explorar Programas',btn_about:'Conócenos →',btn_contact:'Escríbenos',
-  stat_programs:'Apps y Proyectos',stat_platforms:'Plataformas',stat_free:'Gratis',stat_updates:'Actualizaciones',
-  sec_programs:'Nuestras Apps',programs_title:'Nuestras Herramientas — Gratis',programs_desc:'Una suite completa de software práctico que desarrollamos continuamente.',
-  badge_new:'Nuevo',badge_free:'Gratis',badge_soon:'Pronto',badge_beta:'En Desarrollo',
-  urdown_desc:'Descargador de vídeo profesional para Windows, Mac y Android desde 1000+ sitios.',
-  pixelkit_desc:'Herramienta de diseño y edición de imágenes rápida y simple.',
-  fileflow_desc:'Administrador de archivos inteligente que organiza tus carpetas automáticamente.',
-  speedboost_desc:'Herramienta para mejorar el rendimiento de tu dispositivo.',
-  safelock_desc:'Protege tus archivos con cifrado fuerte y contraseña segura.',
-  notestack_desc:'App de notas ligera que sincroniza tus ideas entre dispositivos.',
-  tag_design:'Diseño',tag_files:'Archivos',tag_perf:'Rendimiento',tag_security:'Seguridad',tag_notes:'Notas',
-  pixelkit_soon:'PixelKit (Próximamente)',fileflow_soon:'FileFlow (Próximamente)',
-  code_comment:'// Kodna – nuestra filosofía',code_mission:'"simplificar la tecnología"',
-  code_v1:'"siempre gratis"',code_v2:'"simple y eficaz"',code_v3:'"actualizaciones continuas"',
-  sec_about:'Nosotros',about_title:'Creamos Herramientas<br>que Marcan la Diferencia',
-  about_desc:'Kodna es un proyecto dedicado a crear software gratuito y práctico para todos.',
-  about_i1_title:'Velocidad y Eficiencia',about_i1_desc:'Nuestras apps son ligeras y funcionan con mínimos recursos.',
-  about_i2_title:'Centrado en el Usuario',about_i2_desc:'Diseñamos cada detalle pensando en la experiencia del usuario.',
-  about_i3_title:'Desarrollo Continuo',about_i3_desc:'Lanzamos actualizaciones regulares y añadimos software nuevo constantemente.',
-  cta_title:'¿Tienes una Sugerencia<br>para un Nuevo Programa?',cta_btn:'⬇ Prueba UrDown Ahora',
-  cta_desc:'¡Te escuchamos! Cuéntanos qué necesitas y lo construiremos en la suite Kodna.',
-  footer_programs:'Programas',footer_site:'Sitio',footer_support:'Soporte',footer_tagline:'Un proyecto que crea herramientas digitales gratuitas para todos.',
-  support_bug:'Reportar un Error',support_suggest:'Sugerir una App',
-  footer_copy:'© 2025 Kodna — Desarrollado por Dhia Darem',
-  tg_title:'Contáctanos en Telegram',tg_desc:'El equipo de <span>Kodna</span> está listo para responder tus preguntas.',
-  tg_open:'✈️\u00a0 Abrir Telegram Ahora',tg_note:'Telegram se abrirá directamente',
-  tg_or:'O únete al canal de Kodna',tg_channel:'📢\u00a0 Canal Kodna – Noticias y Actualizaciones',
-},
-ru:{dir:'ltr',flag:'🇷🇺',code:'RU',nav_games:'Игры',mobile_games:'🎮 Игры',sec_games:'Наши игры',games_title:'Бесплатные игры от Kodna',games_desc:'Лёгкие и весёлые игры для телефона или прямо в браузере.',burji_desc:'Башня в одно касание: 19 миров с разными правилами, ежедневный вызов и живые матчи с друзьями.',tag_game:'Игра',
- srv_nav:"Наши услуги",srv_mnav:"💼 Наши услуги",sec_srv:"Наши услуги",srv_title:"Услуги, которые мы предлагаем",srv_desc:"Кроме программ, мы работаем с вами над вашим присутствием в сети и проектами.",srv1_name:"Продвижение и ведение соцсетей",srv1_desc:"Подписчики, вовлечённость, ведение аккаунтов, кампании в X, дизайн и видео, удаление подделок.",srv1_tag:"Соцсети",srv2_name:"Разработка сайтов и приложений",srv2_desc:"Сайт или Android-приложение с нуля: домен, хостинг, дизайн, разработка, панель и поддержка.",srv2_tag:"Разработка",srv_badge:"Услуга",srv_btn:"Подробнее →",
- pwgen_name:'Генератор паролей',pwgen_desc:'Создавайте надёжные случайные пароли с настраиваемой длиной — всё в браузере.',
- nav_online:'Онлайн-сервисы',mobile_online:'🛠 Онлайн-сервисы',sec_online:'Онлайн-сервисы',online_title:'Бесплатные онлайн-инструменты и сервисы',online_desc:'Инструменты прямо в браузере — без установки и регистрации.',twofa_name:'Генератор 2FA',twofa_desc:'Генератор кодов 2FA (TOTP) — введите ключ и получите код, меняющийся каждые 30 секунд.',tag_online:'Онлайн',
-  nav_pro:'Pro',mobile_pro:'⭐ Pro',sec_pro:'Премиум',pro_title:'Профессиональные платные инструменты',pro_desc:'Продвинутые инструменты по платной лицензии, с поддержкой и постоянными обновлениями.',badge_pro:'Платно',urcheck_desc:'Проверка статуса аккаунтов X (Twitter): активен, заблокирован, удалён, защищён — с подписчиками, твитами и экспортом.',urplay_desc:'Профессиональное приложение для радиовещания с настоящим движком VLC: 10-полосный эквалайзер, кроссфейд, нормализация громкости и умный таймер сна.',urx_desc:'Профессиональная автоматизация аккаунтов X (Twitter): публикация на нескольких аккаунтах, контент на основе ИИ и защита Health Score.',urlogin_desc:'Автоматически открывает аккаунты X с проверкой QR «подтвердите, что вы человек» изнутри настоящего приложения X на подключённом по ADB Android-телефоне.',
-  nav_programs:'Программы',nav_about:'О нас',nav_contact:'Контакт',nav_explore:'Обзор программ',
-  mobile_programs:'📦 Программы',mobile_about:'👥 О нас',mobile_contact:'📬 Контакт',
-  hero_eyebrow:'Добро пожаловать в Kodna',
-  hero_line2:'Умные приложения · Практичные инструменты · Профессиональный дизайн',
-  hero_desc:'Мы создаём программы, упрощающие вашу цифровую жизнь.<br>От загрузки видео до инструментов дизайна —<br><strong>всё в одном месте.</strong>',
-  btn_explore:'🚀 Обзор программ',btn_about:'О нас →',btn_contact:'Написать нам',
-  stat_programs:'Приложений и проектов',stat_platforms:'Платформ',stat_free:'Бесплатно',stat_updates:'Обновлений',
-  sec_programs:'Наши приложения',programs_title:'Наши инструменты — Бесплатно',programs_desc:'Полный набор практичного ПО, которое мы постоянно развиваем.',
-  badge_new:'Новое',badge_free:'Бесплатно',badge_soon:'Скоро',badge_beta:'В разработке',
-  urdown_desc:'Профессиональный загрузчик видео для Windows, Mac и Android с 1000+ сайтов.',
-  pixelkit_desc:'Быстрый и простой инструмент для дизайна и редактирования изображений.',
-  fileflow_desc:'Умный файловый менеджер, автоматически организующий папки.',
-  speedboost_desc:'Инструмент для повышения производительности устройства.',
-  safelock_desc:'Защитите файлы надёжным шифрованием и паролем.',
-  notestack_desc:'Лёгкое приложение для заметок с синхронизацией между устройствами.',
-  tag_design:'Дизайн',tag_files:'Файлы',tag_perf:'Производительность',tag_security:'Безопасность',tag_notes:'Заметки',
-  pixelkit_soon:'PixelKit (Скоро)',fileflow_soon:'FileFlow (Скоро)',
-  code_comment:'// Kodna – наша философия',code_mission:'"упростить технологии"',
-  code_v1:'"всегда бесплатно"',code_v2:'"просто и эффективно"',code_v3:'"постоянные обновления"',
-  sec_about:'О нас',about_title:'Создаём инструменты,<br>которые меняют мир',
-  about_desc:'Kodna — проект, посвящённый созданию бесплатного практичного ПО для всех.',
-  about_i1_title:'Скорость и эффективность',about_i1_desc:'Наши приложения лёгкие и работают с минимальными ресурсами.',
-  about_i2_title:'Ориентированность на пользователя',about_i2_desc:'Каждую деталь мы разрабатываем с учётом пользовательского опыта.',
-  about_i3_title:'Непрерывная разработка',about_i3_desc:'Мы выпускаем регулярные обновления и постоянно добавляем новое ПО.',
-  cta_title:'Есть предложение<br>по новой программе?',cta_btn:'⬇ Попробуйте UrDown',
-  cta_desc:'Мы слушаем! Расскажите, что вам нужно, и мы создадим это в рамках Kodna.',
-  footer_programs:'Программы',footer_site:'Сайт',footer_support:'Поддержка',footer_tagline:'Открытый проект по созданию бесплатных цифровых инструментов для всех.',
-  support_bug:'Сообщить об ошибке',support_suggest:'Предложить приложение',
-  footer_copy:'© 2025 Kodna — Разработано Dhia Darem',
-  tg_title:'Свяжитесь с нами в Telegram',tg_desc:'Команда <span>Kodna</span> готова ответить на ваши вопросы.',
-  tg_open:'✈️\u00a0 Открыть Telegram',tg_note:'Telegram откроется напрямую',
-  tg_or:'Или присоединяйтесь к каналу Kodna',tg_channel:'📢\u00a0 Канал Kodna – Новости и обновления',
-}
+ar:{"dir":"rtl","flag":"🇮🇶","code":"AR","nav_games":"ألعاب","mobile_games":"🎮 ألعاب","sec_games":"ألعابنا","games_title":"ألعاب مجانية من كودنا","games_desc":"ألعاب خفيفة وممتعة تلعبها على هاتفك أو في المتصفح مباشرة.","burji_desc":"لعبة تكديس بلمسة واحدة: 19 عالماً بقواعد مختلفة، تحدٍّ يومي، ومباريات مباشرة مع أصدقائك.","tag_game":"لعبة","srv_nav":"خدماتنا","srv_mnav":"💼 خدماتنا","sec_srv":"خدماتنا","srv_title":"خدمات نقدمها لك","srv_desc":"إضافة لبرامجنا، نشتغل وياك على حضورك الرقمي ومشاريعك.","srv1_name":"دعم الصفحات وإدارة السوشل ميديا","srv1_desc":"زيادة متابعين، رفع تفاعل، إدارة حسابات، حملات وترندات X، تصميم وإنتاج فيديو، وإزالة الحسابات المنتحلة.","srv1_tag":"سوشل ميديا","srv2_name":"تطوير مواقع وتطبيقات","srv2_desc":"موقع أو تطبيق أندرويد من الصفر حسب طلبك — حجز دومين، استضافة، تصميم واجهات، برمجة، ولوحة تحكم ودعم.","srv2_tag":"تطوير","srv_badge":"خدمة","pwgen_name":"مولّد كلمات المرور","pwgen_desc":"أنشئ كلمات مرور عشوائية قوية بطول وخيارات قابلة للضبط — كلها داخل متصفحك.","nav_online":"خدمات أون لاين","mobile_online":"🛠 خدمات أون لاين","sec_online":"خدمات أون لاين","online_title":"خدمات وأدوات أون لاين مجانية","online_desc":"أدوات تعمل مباشرة في متصفحك بلا تثبيت ولا تسجيل.","twofa_name":"مولّد رمز 2FA","twofa_desc":"مولّد رمز المصادقة الثنائية (TOTP) — أدخل المفتاح واحصل على رمز يتغيّر كل 30 ثانية، داخل متصفحك.","tag_online":"أونلاين","nav_pro":"احترافي","mobile_pro":"⭐ احترافي","sec_pro":"الإصدار الاحترافي","pro_title":"برامج احترافية مدفوعة","pro_desc":"أدوات متقدمة باشتراك مدفوع، مع دعم وتحديثات مستمرة.","badge_pro":"مدفوع","urcheck_desc":"فاحص حالة حسابات X (تويتر): نشط، موقوف، محذوف، محمي — مع المتابعين والتغريدات وتصدير النتائج.","urplay_desc":"مشغّل بث إذاعي احترافي بمحرك VLC حقيقي: Equalizer 10 نطاقات، Crossfade، تطبيع صوت، ومؤقت توقف ذكي.","nav_about":"من نحن","nav_contact":"تواصل","mobile_about":"👥 من نحن","mobile_contact":"📬 تواصل","hero_eyebrow":"مرحباً بك في كودنا","btn_about":"تعرّف علينا ←","btn_contact":"راسلنا","badge_new":"جديد","badge_free":"مجاني","code_comment":"// كودنا – فلسفتنا","code_mission":"\"تبسيط التقنية\"","code_v2":"\"بسيط وفعّال\"","code_v3":"\"تحديثات مستمرة\"","sec_about":"من نحن","about_i1_title":"سرعة وكفاءة","about_i1_desc":"برامجنا خفيفة لا تُثقل جهازك وتؤدي وظيفتها بأقل موارد.","about_i2_title":"موجّه للمستخدم","about_i2_desc":"نُصمّم كل تفصيلة مع مراعاة تجربة المستخدم.","about_i3_title":"تطوير مستمر","about_i3_desc":"نُصدر تحديثات دورية ونضيف برامج جديدة باستمرار.","footer_site":"الموقع","footer_support":"دعم","support_bug":"الإبلاغ عن مشكلة","tg_title":"تواصل معنا عبر تيليغرام","tg_desc":"فريق <span>كودنا</span> جاهز للرد على استفساراتك،<br>اقتراحاتك، وطلبات الدعم الفني.","tg_open":"✈️  فتح تيليغرام الآن","tg_note":"سيتم فتح تيليغرام مباشرة","tg_or":"أو انضم لقناة كودنا","tg_channel":"📢  قناة كودنا – أخبار وتحديثات","hero_line2":"حلول ذكية للأعمال · برامج احترافية · أدوات مجانية","hero_desc":"نبني أنظمة وبرامج تشتغل عنك.<br>من حجز المواعيد وتذكير الزبائن إلى أدوات احترافية —<br><strong>كلها من كودنا.</strong>","btn_hjizli":"📅 تعرّف على حجزلي","btn_products":"منتجاتنا ←","stat_products":"منتجات وخدمات","stat_langs":"لغات","stat_price":"دينار شهرياً لحجزلي","stat_online":"حجز أونلاين","nav_hjizli":"حجزلي","mobile_hjizli":"📅 حجزلي","nav_cta":"حجزلي ↗","mobile_cta":"📅 جرّب حجزلي","hj_tag":"جديد من كودنا","hj_title":"حجزلي — نظام الحجز والإدارة لمحلك","hj_desc":"للعيادات، البيطرة، الحلاقين، الصالونات، الملاعب وكل مكان يشتغل بالمواعيد. زبائنك يحجزون أونلاين، والتذكير يوصلهم على الواتساب من رقمك أنت.","hj_f1_t":"حجز أونلاين 24/7","hj_f1_d":"رابط خاص بمحلك يحجز منه الزبون بدون اتصال.","hj_f2_t":"تذكير واتساب تلقائي","hj_f2_d":"من رقم محلك نفسه، قبل الموعد بيوم وبساعتين.","hj_f3_t":"لوحة إدارة كاملة","hj_f3_d":"المواعيد، الزبائن، الخدمات، الحسابات بمكان واحد.","hj_f4_t":"التجهيز علينا","hj_f4_d":"نربط واتسابك وندخل خدماتك بزيارة وحدة.","hj_price":"15,000 دينار","hj_price_unit":"/ شهرياً","hj_price_note":"أول شهر مجاني · بدون عقود","hj_btn_details":"التفاصيل والأسعار","hj_btn_trial":"اطلب تجربة مجانية","hj_chat_name":"عيادة د. أحمد","hj_chat_msg":"هلا علي 👋 نذكّرك بموعدك باچر الساعة 4:00 العصر عند د. أحمد.","hj_chat_yes":"✅ أكيد جاي","hj_chat_no":"إلغاء الموعد","hj_chat_ok":"تم تأكيد حضورك، نشوفك باچر 🌟","code_v1":"\"حلول عملية\"","about_title":"نبني أنظمة<br>تشتغل عنك","about_desc":"كودنا تبني أنظمة وبرامج عملية للأعمال والأفراد، مع دعم مباشر وتحديثات مستمرة.","cta_title":"عندك عيادة أو محل<br>يشتغل بالمواعيد؟","cta_desc":"جرّب حجزلي شهر كامل مجاناً، والتجهيز علينا. أو راسلنا لأي برنامج أو خدمة تحتاجها.","cta_btn":"📅 جرّب حجزلي مجاناً","footer_products":"المنتجات","footer_tagline":"كودنا — أنظمة وبرامج وأدوات رقمية عملية للأعمال والأفراد.","footer_copy":"© 2026 كودنا — تطوير ضياء دارم","support_suggest":"طلب خدمة أو برنامج"},
+en:{"dir":"ltr","flag":"🇬🇧","code":"EN","nav_games":"Games","mobile_games":"🎮 Games","sec_games":"Our games","games_title":"Free games from Kodna","games_desc":"Light, fun games you can play on your phone or right in your browser.","burji_desc":"A one-tap stacking game: 19 worlds with different rules, a daily challenge and live matches with friends.","tag_game":"Game","srv_nav":"Services","srv_mnav":"💼 Services","sec_srv":"Our services","srv_title":"Services we offer you","srv_desc":"Beyond our software, we work with you on your digital presence and your projects.","srv1_name":"Social Media Growth & Management","srv1_desc":"Follower growth, engagement, account management, X campaigns, design and video production, and impersonation takedown.","srv1_tag":"Social media","srv2_name":"Web & App Development","srv2_desc":"A website or Android app built from scratch — domain, hosting, UI design, development, dashboard and support.","srv2_tag":"Development","srv_badge":"Service","pwgen_name":"Password Generator","pwgen_desc":"Create strong random passwords with adjustable length and options — all in your browser.","nav_online":"Online Services","mobile_online":"🛠 Online Services","sec_online":"Online Services","online_title":"Free online tools & services","online_desc":"Tools that run right in your browser — no install, no signup.","twofa_name":"2FA Authenticator","twofa_desc":"2FA (TOTP) code generator — enter your secret and get a code that refreshes every 30s, in your browser.","tag_online":"Online","nav_pro":"Pro","mobile_pro":"⭐ Pro","sec_pro":"Premium","pro_title":"Pro Paid Tools","pro_desc":"Advanced tools with a paid license, full support and continuous updates.","badge_pro":"Paid","urcheck_desc":"X (Twitter) account status checker: active, suspended, deleted, protected — with followers, tweets and result export.","urplay_desc":"A professional broadcast radio playout app with a real VLC engine: 10-band EQ, crossfade, loudness normalization and a smart sleep timer.","nav_about":"About","nav_contact":"Contact","mobile_about":"👥 About","mobile_contact":"📬 Contact","hero_eyebrow":"Welcome to Kodna","btn_about":"About Us →","btn_contact":"Message Us","badge_new":"New","badge_free":"Free","code_comment":"// Kodna – our philosophy","code_mission":"\"simplify technology\"","code_v2":"\"simple & effective\"","code_v3":"\"continuous updates\"","sec_about":"About","about_i1_title":"Speed & Efficiency","about_i1_desc":"Our apps are lightweight and work with minimal resources.","about_i2_title":"User-Focused","about_i2_desc":"We design every detail with the user experience in mind.","about_i3_title":"Continuous Dev","about_i3_desc":"We release regular updates and continuously add new software.","footer_site":"Site","footer_support":"Support","support_bug":"Report a Bug","tg_title":"Contact Us on Telegram","tg_desc":"The <span>Kodna</span> team is ready to answer your questions,<br>suggestions, and support requests.","tg_open":"✈️  Open Telegram Now","tg_note":"Telegram will open directly","tg_or":"Or join the Kodna channel","tg_channel":"📢  Kodna Channel – News & Updates","hero_line2":"Smart Business Solutions · Pro Software · Free Tools","hero_desc":"We build systems and software that work for you.<br>From appointment booking and customer reminders to pro tools —<br><strong>all from Kodna.</strong>","btn_hjizli":"📅 Meet Hjizli","btn_products":"Our Products →","stat_products":"Products & Services","stat_langs":"Languages","stat_price":"IQD / month for Hjizli","stat_online":"Online Booking","nav_hjizli":"Hjizli","mobile_hjizli":"📅 Hjizli","nav_cta":"Hjizli ↗","mobile_cta":"📅 Try Hjizli","hj_tag":"New from Kodna","hj_title":"Hjizli — Booking & Management for Your Business","hj_desc":"For clinics, vets, barbers, salons, sports courts and any business that runs on appointments. Customers book online, and reminders reach them on WhatsApp from your own number.","hj_f1_t":"24/7 Online Booking","hj_f1_d":"Your own booking link — customers book without calling.","hj_f2_t":"Automatic WhatsApp Reminders","hj_f2_d":"Sent from your business number, a day and two hours before.","hj_f3_t":"Full Management Dashboard","hj_f3_d":"Appointments, customers, services and accounts in one place.","hj_f4_t":"We Set It Up","hj_f4_d":"We connect your WhatsApp and add your services in one visit.","hj_price":"15,000 IQD","hj_price_unit":"/ month","hj_price_note":"First month free · No contracts","hj_btn_details":"Details & Pricing","hj_btn_trial":"Request a Free Trial","hj_chat_name":"Dr. Ahmed Clinic","hj_chat_msg":"Hi Ali 👋 A reminder of your appointment tomorrow at 4:00 PM with Dr. Ahmed.","hj_chat_yes":"✅ I’ll be there","hj_chat_no":"Cancel appointment","hj_chat_ok":"Your visit is confirmed — see you tomorrow 🌟","code_v1":"\"practical solutions\"","about_title":"We Build Systems<br>That Work for You","about_desc":"Kodna builds practical systems and software for businesses and individuals, with direct support and continuous updates.","cta_title":"Run a Clinic or Shop<br>on Appointments?","cta_desc":"Try Hjizli free for a full month — we handle the setup. Or message us for any software or service you need.","cta_btn":"📅 Try Hjizli Free","footer_products":"Products","footer_tagline":"Kodna — practical systems, software and digital tools for businesses and individuals.","footer_copy":"© 2026 Kodna — Developed by Dhia Darem","support_suggest":"Request a Service"},
+ku:{"dir":"rtl","flag":"🏔️","code":"KU","nav_games":"یاری","mobile_games":"🎮 یاری","sec_games":"یارییەکانمان","games_title":"یاریی بێبەرامبەر لە کۆدنا","games_desc":"یاریی سووک و خۆش کە لەسەر مۆبایلەکەت یان ڕاستەوخۆ لە وێبگەڕدا یاری دەکەیت.","burji_desc":"یارییەکی کەڵەکەکردن بە یەک لێدان: ١٩ جیهان بە یاسای جیاواز، ململانێی ڕۆژانە و یاریی ڕاستەوخۆ لەگەڵ هاوڕێکانت.","tag_game":"یاری","srv_nav":"خزمەتگوزارییەکانمان","srv_mnav":"💼 خزمەتگوزارییەکانمان","sec_srv":"خزمەتگوزارییەکانمان","srv_title":"خزمەتگوزاری کە پێشکەشت دەکەین","srv_desc":"جگە لە بەرنامەکانمان، لەگەڵت کار دەکەین لەسەر ئامادەبوونی دیجیتاڵی و پڕۆژەکانت.","srv1_name":"پشتگیری پەڕەکان و بەڕێوەبردنی سۆشیال میدیا","srv1_desc":"زیادکردنی فۆڵۆوەر، کارلێک، بەڕێوەبردنی هەژمار، کەمپینی X، دیزاین و ڤیدیۆ، و لابردنی ناوی ساختە.","srv1_tag":"سۆشیال میدیا","srv2_name":"دروستکردنی ماڵپەڕ و ئەپ","srv2_desc":"ماڵپەڕ یان ئەپی ئەندرۆید لە سفرەوە — دۆمەین، هۆستینگ، دیزاین، بەرنامەسازی و پشتگیری.","srv2_tag":"گەشەپێدان","srv_badge":"خزمەتگوزاری","pwgen_name":"دروستکەری وشەی نهێنی","pwgen_desc":"وشەی نهێنی بەهێز و هەڕەمەکی دروست بکە بە درێژی و هەڵبژاردنی گونجاو — هەمووی لە وێبگەڕەکەتدا.","nav_online":"خزمەتگوزاری ئۆنڵاین","mobile_online":"🛠 خزمەتگوزاری ئۆنڵاین","sec_online":"خزمەتگوزاری ئۆنڵاین","online_title":"ئامراز و خزمەتگوزاری ئۆنڵاینی بەخۆڕایی","online_desc":"ئامرازەکان ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکەن بەبێ دامەزراندن.","twofa_name":"دروستکەری کۆدی 2FA","twofa_desc":"دروستکەری کۆدی 2FA (TOTP) — کلیل بنووسە و کۆدێک وەربگرە کە هەر ٣٠ چرکە دەگۆڕێت.","tag_online":"ئۆنڵاین","nav_pro":"پیشەیی","mobile_pro":"⭐ پیشەیی","sec_pro":"نوسخەی پیشەیی","pro_title":"بەرنامەی پیشەیی پارەدان","pro_desc":"ئامرازی پێشکەوتوو بە مۆڵەتی پارەدان، لەگەڵ پشتگیری و نوێکردنەوەی بەردەوام.","badge_pro":"پارەدان","urcheck_desc":"پشکنینی دۆخی هەژماری X (تویتەر): چالاک، ڕاگیراو، سڕاوەتەوە، پارێزراو — لەگەڵ شوێنکەوتووان و تویت و هەناردەکردنی ئەنجام.","urplay_desc":"بەرنامەیەکی پیشەیی بۆ لێدانی ڕادیۆی بەرنامەیی بە ماتۆڕی VLC ڕاستەقینە: Equalizer ١٠ بەند، Crossfade، یەکسانکردنی دەنگ، و مۆڵەتی خەوی زیرەک.","nav_about":"دەربارە","nav_contact":"پەیوەندی","mobile_about":"👥 دەربارە","mobile_contact":"📬 پەیوەندی","hero_eyebrow":"بەخێربێیت بۆ Kodna","btn_about":"دەربارەمان ←","btn_contact":"پەیوەندیمان پێوەبکە","badge_new":"نوێ","badge_free":"خۆڕایی","code_comment":"// Kodna – فەلسەفەمان","code_mission":"\"ئاسانکردنی تەکنەلۆژیا\"","code_v2":"\"سادە و کارا\"","code_v3":"\"نوێکاریی بەردەوام\"","sec_about":"دەربارە","about_i1_title":"خێرایی و کارایی","about_i1_desc":"بەرنامەکانمان سووک و بە کەمترین سەرچاوە کار دەکەن.","about_i2_title":"ئاراستەی بەکارهێنەر","about_i2_desc":"هەر وردەکارییەک لەگەڵ تەجربەی بەکارهێنەر دیزاین دەکەین.","about_i3_title":"پەرەپێدانی بەردەوام","about_i3_desc":"نوێکارییە دەوری ئیشدەکەین و بەرنامەی نوێ زیاد دەکەین.","footer_site":"مالپەڕ","footer_support":"پشتگیری","support_bug":"ڕاپۆرتکردنی کێشە","tg_title":"پەیوەندیمان پێوەبکە لە تیلیگرام","tg_desc":"تیمی <span>Kodna</span> ئامادەیە وەڵامی پرسیارەکانت بداتەوە.","tg_open":"✈️  تیلیگرام ئێستا بکەرەوە","tg_note":"تیلیگرام ڕاستەوخۆ دەکرێتەوە","tg_or":"یان بەشداربە لە کەناڵی Kodna","tg_channel":"📢  کەناڵی Kodna – هەواڵ و نوێکارییەکان","hero_line2":"چارەسەری زیرەک بۆ کار · بەرنامەی پیشەیی · ئامرازی بێبەرامبەر","hero_desc":"سیستەم و بەرنامە دروست دەکەین کە لە جیاتی تۆ کار دەکەن.<br>لە گرتنی کات و بیرخستنەوەی کڕیاران تا ئامرازی پیشەیی —<br><strong>هەمووی لە Kodna.</strong>","btn_hjizli":"📅 حجزلي بناسە","btn_products":"بەرهەمەکانمان ←","stat_products":"بەرهەم و خزمەتگوزاری","stat_langs":"زمان","stat_price":"دینار مانگانە بۆ حجزلي","stat_online":"گرتنی کاتی ئۆنلاین","nav_hjizli":"حجزلي","mobile_hjizli":"📅 حجزلي","nav_cta":"حجزلي ↗","mobile_cta":"📅 حجزلي تاقی بکەرەوە","hj_tag":"نوێ لە Kodna","hj_title":"حجزلي — سیستەمی گرتنی کات و بەڕێوەبردن","hj_desc":"بۆ نۆرینگە، ڤێتێرنەری، سەرتاشخانە، ساڵۆن، یاریگا و هەر شوێنێک بە کات کار بکات. کڕیارەکانت ئۆنلاین کات دەگرن و بیرخستنەوە لە ژمارەی خۆتەوە لە واتسئاپ پێیان دەگات.","hj_f1_t":"گرتنی کات ٢٤/٧","hj_f1_d":"بەستەرێکی تایبەت بە شوێنەکەت، کڕیار بەبێ پەیوەندی کات دەگرێت.","hj_f2_t":"بیرخستنەوەی خۆکاری واتسئاپ","hj_f2_d":"لە ژمارەی شوێنەکەت خۆی، ڕۆژێک و دوو کاتژمێر پێش کات.","hj_f3_t":"داشبۆردی تەواوی بەڕێوەبردن","hj_f3_d":"کاتەکان، کڕیاران، خزمەتگوزاری و حیساب لە یەک شوێن.","hj_f4_t":"ئامادەکردن لەسەر ئێمە","hj_f4_d":"واتسئاپەکەت دەبەستینەوە و خزمەتگوزارییەکانت زیاد دەکەین.","hj_price":"15,000 دینار","hj_price_unit":"/ مانگانە","hj_price_note":"مانگی یەکەم بێبەرامبەر · بەبێ گرێبەست","hj_btn_details":"وردەکاری و نرخ","hj_btn_trial":"داوای تاقیکردنەوەی بێبەرامبەر","hj_chat_name":"نۆرینگەی د. ئەحمەد","hj_chat_msg":"سڵاو عەلی 👋 بیرت دەخەینەوە کاتەکەت سبەینێ کاتژمێر 4:00 ی ئێوارەیە لای د. ئەحمەد.","hj_chat_yes":"✅ دڵنیام دێم","hj_chat_no":"هەڵوەشاندنەوەی کات","hj_chat_ok":"هاتنەکەت دڵنیاکرایەوە، سبەینێ دەتبینین 🌟","code_v1":"\"چارەسەری کردەیی\"","about_title":"سیستەم دروست دەکەین<br>کە بۆت کار دەکەن","about_desc":"Kodna سیستەم و بەرنامەی کردەیی بۆ کار و تاکەکەس دروست دەکات، لەگەڵ پشتگیری ڕاستەوخۆ و نوێکردنەوەی بەردەوام.","cta_title":"نۆرینگە یان دووکانێکت هەیە<br>کە بە کات کار دەکات؟","cta_desc":"حجزلي مانگێکی تەواو بێبەرامبەر تاقی بکەرەوە، ئامادەکردن لەسەر ئێمە. یان بۆ هەر بەرنامە یان خزمەتگوزارییەک نامەمان بۆ بنێرە.","cta_btn":"📅 حجزلي بێبەرامبەر تاقی بکەرەوە","footer_products":"بەرهەمەکان","footer_tagline":"Kodna — سیستەم، بەرنامە و ئامرازی دیجیتاڵی کردەیی بۆ کار و تاکەکەس.","footer_copy":"© 2026 Kodna — گەشەپێدانی ضیاء دارم","support_suggest":"داوای خزمەتگوزاری"},
+zh:{"dir":"ltr","flag":"🇨🇳","code":"ZH","nav_games":"游戏","mobile_games":"🎮 游戏","sec_games":"我们的游戏","games_title":"Kodna 免费游戏","games_desc":"轻松有趣的游戏，可在手机上或直接在浏览器中畅玩。","burji_desc":"一键叠塔游戏：19 个规则各异的世界、每日挑战，以及与好友的实时对战。","tag_game":"游戏","srv_nav":"我们的服务","srv_mnav":"💼 我们的服务","sec_srv":"我们的服务","srv_title":"我们为你提供的服务","srv_desc":"除了软件，我们还与你一起打造数字影响力和项目。","srv1_name":"主页推广与社交媒体运营","srv1_desc":"涨粉、互动提升、账号运营、X 话题活动、设计与视频制作，以及仿冒清除。","srv1_tag":"社交媒体","srv2_name":"网站与应用开发","srv2_desc":"从零搭建网站或安卓应用——域名、主机、界面设计、开发、后台与支持。","srv2_tag":"开发","srv_badge":"服务","pwgen_name":"密码生成器","pwgen_desc":"生成长度与选项可调的强随机密码 — 全部在浏览器中完成。","nav_online":"在线服务","mobile_online":"🛠 在线服务","sec_online":"在线服务","online_title":"免费在线工具与服务","online_desc":"直接在浏览器中运行，无需安装或注册。","twofa_name":"2FA 验证器","twofa_desc":"2FA (TOTP) 验证码生成器 — 输入密钥即可获得每 30 秒更新的代码。","tag_online":"在线","nav_pro":"专业版","mobile_pro":"⭐ 专业版","sec_pro":"高级版","pro_title":"专业付费工具","pro_desc":"高级付费工具，提供完整支持与持续更新。","badge_pro":"付费","urcheck_desc":"X（推特）账号状态检测：活跃、封禁、删除、私密 — 含粉丝数、推文数和结果导出。","urplay_desc":"专业广播电台播出软件，配备真实的 VLC 引擎：10段均衡器、交叉淡入淡出、响度归一化和智能睡眠定时器。","nav_about":"关于","nav_contact":"联系","mobile_about":"👥 关于","mobile_contact":"📬 联系","hero_eyebrow":"欢迎来到 Kodna","btn_about":"了解我们 →","btn_contact":"联系我们","badge_new":"新","badge_free":"免费","code_comment":"// Kodna – 我们的理念","code_mission":"\"简化技术\"","code_v2":"\"简单高效\"","code_v3":"\"持续更新\"","sec_about":"关于","about_i1_title":"速度与效率","about_i1_desc":"我们的应用轻量且以最少的资源完成工作。","about_i2_title":"以用户为中心","about_i2_desc":"我们以用户体验为核心设计每一个细节。","about_i3_title":"持续开发","about_i3_desc":"我们定期发布更新并持续添加新软件。","footer_site":"站点","footer_support":"支持","support_bug":"报告问题","tg_title":"通过 Telegram 联系我们","tg_desc":"<span>Kodna</span> 团队随时准备回答您的问题。","tg_open":"✈️  立即打开 Telegram","tg_note":"Telegram 将直接打开","tg_or":"或加入 Kodna 频道","tg_channel":"📢  Kodna 频道 – 新闻与更新","hero_line2":"智能商业方案 · 专业软件 · 免费工具","hero_desc":"我们打造替你工作的系统与软件。<br>从预约管理、客户提醒到专业工具——<br><strong>尽在 Kodna。</strong>","btn_hjizli":"📅 了解 Hjizli","btn_products":"我们的产品 →","stat_products":"产品与服务","stat_langs":"种语言","stat_price":"伊拉克第纳尔/月（Hjizli）","stat_online":"在线预约","nav_hjizli":"Hjizli","mobile_hjizli":"📅 Hjizli","nav_cta":"Hjizli ↗","mobile_cta":"📅 试用 Hjizli","hj_tag":"Kodna 新品","hj_title":"Hjizli — 店铺预约与管理系统","hj_desc":"适用于诊所、宠物医院、理发店、美容院、球场以及所有按预约经营的商家。客户在线预约，并通过你自己的号码在 WhatsApp 上收到提醒。","hj_f1_t":"24/7 在线预约","hj_f1_d":"专属预约链接，客户无需打电话即可预约。","hj_f2_t":"WhatsApp 自动提醒","hj_f2_d":"从你店铺的号码发送，提前一天和两小时提醒。","hj_f3_t":"完整的管理后台","hj_f3_d":"预约、客户、服务和账目集中管理。","hj_f4_t":"我们负责安装","hj_f4_d":"一次上门即可连接 WhatsApp 并录入你的服务。","hj_price":"15,000 第纳尔","hj_price_unit":"/ 月","hj_price_note":"首月免费 · 无需合同","hj_btn_details":"详情与价格","hj_btn_trial":"申请免费试用","hj_chat_name":"Ahmed 医生诊所","hj_chat_msg":"Ali 你好 👋 提醒你明天下午 4:00 与 Ahmed 医生有预约。","hj_chat_yes":"✅ 我会准时到","hj_chat_no":"取消预约","hj_chat_ok":"已确认你的预约，明天见 🌟","code_v1":"\"实用方案\"","about_title":"我们打造<br>替你工作的系统","about_desc":"Kodna 为企业和个人打造实用的系统与软件，并提供直接支持和持续更新。","cta_title":"你的诊所或店铺<br>靠预约经营吗？","cta_desc":"免费试用 Hjizli 一整个月，安装由我们负责。也可以联系我们定制任何软件或服务。","cta_btn":"📅 免费试用 Hjizli","footer_products":"产品","footer_tagline":"Kodna — 面向企业和个人的实用系统、软件与数字工具。","footer_copy":"© 2026 Kodna — 由 Dhia Darem 开发","support_suggest":"申请服务"},
+es:{"dir":"ltr","flag":"🇪🇸","code":"ES","nav_games":"Juegos","mobile_games":"🎮 Juegos","sec_games":"Nuestros juegos","games_title":"Juegos gratis de Kodna","games_desc":"Juegos ligeros y divertidos para tu móvil o directamente en el navegador.","burji_desc":"Un juego de apilar con un toque: 19 mundos con reglas distintas, un reto diario y partidas en vivo con amigos.","tag_game":"Juego","srv_nav":"Servicios","srv_mnav":"💼 Servicios","sec_srv":"Nuestros servicios","srv_title":"Servicios que te ofrecemos","srv_desc":"Además de nuestro software, trabajamos contigo en tu presencia digital y tus proyectos.","srv1_name":"Gestión y crecimiento en redes","srv1_desc":"Seguidores, interacción, gestión de cuentas, campañas en X, diseño y vídeo, y retirada de suplantaciones.","srv1_tag":"Redes sociales","srv2_name":"Desarrollo web y de apps","srv2_desc":"Una web o app Android desde cero: dominio, alojamiento, diseño, programación, panel y soporte.","srv2_tag":"Desarrollo","srv_badge":"Servicio","pwgen_name":"Generador de contraseñas","pwgen_desc":"Crea contraseñas aleatorias fuertes con longitud y opciones ajustables — todo en tu navegador.","nav_online":"Servicios online","mobile_online":"🛠 Servicios online","sec_online":"Servicios online","online_title":"Herramientas y servicios online gratis","online_desc":"Herramientas que funcionan en tu navegador, sin instalar ni registrarse.","twofa_name":"Autenticador 2FA","twofa_desc":"Generador de códigos 2FA (TOTP) — introduce tu clave y obtén un código que cambia cada 30 s.","tag_online":"Online","nav_pro":"Pro","mobile_pro":"⭐ Pro","sec_pro":"Premium","pro_title":"Herramientas Pro de pago","pro_desc":"Herramientas avanzadas con licencia de pago, soporte y actualizaciones continuas.","badge_pro":"De pago","urcheck_desc":"Verificador de estado de cuentas de X (Twitter): activa, suspendida, eliminada, protegida — con seguidores, tweets y exportación.","urplay_desc":"Una app profesional de reproducción para radiodifusión con un motor VLC real: ecualizador de 10 bandas, crossfade, normalización de volumen y temporizador de apagado inteligente.","nav_about":"Nosotros","nav_contact":"Contacto","mobile_about":"👥 Nosotros","mobile_contact":"📬 Contacto","hero_eyebrow":"Bienvenido a Kodna","btn_about":"Conócenos →","btn_contact":"Escríbenos","badge_new":"Nuevo","badge_free":"Gratis","code_comment":"// Kodna – nuestra filosofía","code_mission":"\"simplificar la tecnología\"","code_v2":"\"simple y eficaz\"","code_v3":"\"actualizaciones continuas\"","sec_about":"Nosotros","about_i1_title":"Velocidad y Eficiencia","about_i1_desc":"Nuestras apps son ligeras y funcionan con mínimos recursos.","about_i2_title":"Centrado en el Usuario","about_i2_desc":"Diseñamos cada detalle pensando en la experiencia del usuario.","about_i3_title":"Desarrollo Continuo","about_i3_desc":"Lanzamos actualizaciones regulares y añadimos software nuevo constantemente.","footer_site":"Sitio","footer_support":"Soporte","support_bug":"Reportar un Error","tg_title":"Contáctanos en Telegram","tg_desc":"El equipo de <span>Kodna</span> está listo para responder tus preguntas.","tg_open":"✈️  Abrir Telegram Ahora","tg_note":"Telegram se abrirá directamente","tg_or":"O únete al canal de Kodna","tg_channel":"📢  Canal Kodna – Noticias y Actualizaciones","hero_line2":"Soluciones para negocios · Software Pro · Herramientas gratis","hero_desc":"Creamos sistemas y software que trabajan por ti.<br>De la reserva de citas y los recordatorios a clientes a herramientas profesionales —<br><strong>todo en Kodna.</strong>","btn_hjizli":"📅 Conoce Hjizli","btn_products":"Nuestros productos →","stat_products":"Productos y servicios","stat_langs":"Idiomas","stat_price":"IQD / mes por Hjizli","stat_online":"Reservas online","nav_hjizli":"Hjizli","mobile_hjizli":"📅 Hjizli","nav_cta":"Hjizli ↗","mobile_cta":"📅 Prueba Hjizli","hj_tag":"Nuevo de Kodna","hj_title":"Hjizli — Reservas y gestión para tu negocio","hj_desc":"Para clínicas, veterinarias, barberías, salones, canchas y cualquier negocio que funciona con citas. Tus clientes reservan online y los recordatorios les llegan por WhatsApp desde tu propio número.","hj_f1_t":"Reservas online 24/7","hj_f1_d":"Un enlace propio para que tus clientes reserven sin llamar.","hj_f2_t":"Recordatorios automáticos por WhatsApp","hj_f2_d":"Desde el número de tu negocio, un día y dos horas antes.","hj_f3_t":"Panel de gestión completo","hj_f3_d":"Citas, clientes, servicios y cuentas en un solo lugar.","hj_f4_t":"Nosotros lo configuramos","hj_f4_d":"Conectamos tu WhatsApp y añadimos tus servicios en una visita.","hj_price":"15.000 IQD","hj_price_unit":"/ mes","hj_price_note":"Primer mes gratis · Sin contratos","hj_btn_details":"Detalles y precios","hj_btn_trial":"Pide una prueba gratis","hj_chat_name":"Clínica del Dr. Ahmed","hj_chat_msg":"Hola Ali 👋 Te recordamos tu cita de mañana a las 4:00 PM con el Dr. Ahmed.","hj_chat_yes":"✅ Allí estaré","hj_chat_no":"Cancelar cita","hj_chat_ok":"Tu cita está confirmada, ¡hasta mañana! 🌟","code_v1":"\"soluciones prácticas\"","about_title":"Creamos sistemas<br>que trabajan por ti","about_desc":"Kodna crea sistemas y software prácticos para negocios y personas, con soporte directo y actualizaciones continuas.","cta_title":"¿Tienes una clínica o negocio<br>que funciona con citas?","cta_desc":"Prueba Hjizli gratis durante un mes completo; nosotros lo configuramos. O escríbenos por cualquier software o servicio que necesites.","cta_btn":"📅 Prueba Hjizli gratis","footer_products":"Productos","footer_tagline":"Kodna — sistemas, software y herramientas digitales prácticas para negocios y personas.","footer_copy":"© 2026 Kodna — Desarrollado por Dhia Darem","support_suggest":"Solicitar un servicio"},
+ru:{"dir":"ltr","flag":"🇷🇺","code":"RU","nav_games":"Игры","mobile_games":"🎮 Игры","sec_games":"Наши игры","games_title":"Бесплатные игры от Kodna","games_desc":"Лёгкие и весёлые игры для телефона или прямо в браузере.","burji_desc":"Башня в одно касание: 19 миров с разными правилами, ежедневный вызов и живые матчи с друзьями.","tag_game":"Игра","srv_nav":"Наши услуги","srv_mnav":"💼 Наши услуги","sec_srv":"Наши услуги","srv_title":"Услуги, которые мы предлагаем","srv_desc":"Кроме программ, мы работаем с вами над вашим присутствием в сети и проектами.","srv1_name":"Продвижение и ведение соцсетей","srv1_desc":"Подписчики, вовлечённость, ведение аккаунтов, кампании в X, дизайн и видео, удаление подделок.","srv1_tag":"Соцсети","srv2_name":"Разработка сайтов и приложений","srv2_desc":"Сайт или Android-приложение с нуля: домен, хостинг, дизайн, разработка, панель и поддержка.","srv2_tag":"Разработка","srv_badge":"Услуга","pwgen_name":"Генератор паролей","pwgen_desc":"Создавайте надёжные случайные пароли с настраиваемой длиной — всё в браузере.","nav_online":"Онлайн-сервисы","mobile_online":"🛠 Онлайн-сервисы","sec_online":"Онлайн-сервисы","online_title":"Бесплатные онлайн-инструменты и сервисы","online_desc":"Инструменты прямо в браузере — без установки и регистрации.","twofa_name":"Генератор 2FA","twofa_desc":"Генератор кодов 2FA (TOTP) — введите ключ и получите код, меняющийся каждые 30 секунд.","tag_online":"Онлайн","nav_pro":"Pro","mobile_pro":"⭐ Pro","sec_pro":"Премиум","pro_title":"Профессиональные платные инструменты","pro_desc":"Продвинутые инструменты по платной лицензии, с поддержкой и постоянными обновлениями.","badge_pro":"Платно","urcheck_desc":"Проверка статуса аккаунтов X (Twitter): активен, заблокирован, удалён, защищён — с подписчиками, твитами и экспортом.","urplay_desc":"Профессиональное приложение для радиовещания с настоящим движком VLC: 10-полосный эквалайзер, кроссфейд, нормализация громкости и умный таймер сна.","nav_about":"О нас","nav_contact":"Контакт","mobile_about":"👥 О нас","mobile_contact":"📬 Контакт","hero_eyebrow":"Добро пожаловать в Kodna","btn_about":"О нас →","btn_contact":"Написать нам","badge_new":"Новое","badge_free":"Бесплатно","code_comment":"// Kodna – наша философия","code_mission":"\"упростить технологии\"","code_v2":"\"просто и эффективно\"","code_v3":"\"постоянные обновления\"","sec_about":"О нас","about_i1_title":"Скорость и эффективность","about_i1_desc":"Наши приложения лёгкие и работают с минимальными ресурсами.","about_i2_title":"Ориентированность на пользователя","about_i2_desc":"Каждую деталь мы разрабатываем с учётом пользовательского опыта.","about_i3_title":"Непрерывная разработка","about_i3_desc":"Мы выпускаем регулярные обновления и постоянно добавляем новое ПО.","footer_site":"Сайт","footer_support":"Поддержка","support_bug":"Сообщить об ошибке","tg_title":"Свяжитесь с нами в Telegram","tg_desc":"Команда <span>Kodna</span> готова ответить на ваши вопросы.","tg_open":"✈️  Открыть Telegram","tg_note":"Telegram откроется напрямую","tg_or":"Или присоединяйтесь к каналу Kodna","tg_channel":"📢  Канал Kodna – Новости и обновления","hero_line2":"Решения для бизнеса · Профессиональные программы · Бесплатные инструменты","hero_desc":"Мы создаём системы и программы, которые работают за вас.<br>От онлайн-записи и напоминаний клиентам до профессиональных инструментов —<br><strong>всё в Kodna.</strong>","btn_hjizli":"📅 Узнать о Hjizli","btn_products":"Наши продукты →","stat_products":"Продуктов и услуг","stat_langs":"Языков","stat_price":"IQD в месяц за Hjizli","stat_online":"Онлайн-запись","nav_hjizli":"Hjizli","mobile_hjizli":"📅 Hjizli","nav_cta":"Hjizli ↗","mobile_cta":"📅 Попробовать Hjizli","hj_tag":"Новинка от Kodna","hj_title":"Hjizli — запись и управление для вашего бизнеса","hj_desc":"Для клиник, ветеринаров, барбершопов, салонов, спортплощадок и любого бизнеса, который работает по записи. Клиенты записываются онлайн, а напоминания приходят им в WhatsApp с вашего собственного номера.","hj_f1_t":"Онлайн-запись 24/7","hj_f1_d":"Своя ссылка для записи — клиентам не нужно звонить.","hj_f2_t":"Автонапоминания в WhatsApp","hj_f2_d":"С номера вашего бизнеса, за день и за два часа.","hj_f3_t":"Полная панель управления","hj_f3_d":"Записи, клиенты, услуги и расчёты в одном месте.","hj_f4_t":"Настройку берём на себя","hj_f4_d":"Подключим ваш WhatsApp и добавим услуги за один визит.","hj_price":"15 000 IQD","hj_price_unit":"/ месяц","hj_price_note":"Первый месяц бесплатно · Без договоров","hj_btn_details":"Подробности и цены","hj_btn_trial":"Бесплатный пробный период","hj_chat_name":"Клиника доктора Ахмеда","hj_chat_msg":"Здравствуйте, Али 👋 Напоминаем о вашей записи завтра в 16:00 к доктору Ахмеду.","hj_chat_yes":"✅ Обязательно приду","hj_chat_no":"Отменить запись","hj_chat_ok":"Визит подтверждён, ждём вас завтра 🌟","code_v1":"\"практичные решения\"","about_title":"Мы создаём системы,<br>которые работают за вас","about_desc":"Kodna создаёт практичные системы и программы для бизнеса и частных лиц, с прямой поддержкой и постоянными обновлениями.","cta_title":"У вас клиника или салон,<br>работающие по записи?","cta_desc":"Попробуйте Hjizli бесплатно целый месяц — настройку берём на себя. Или напишите нам о любой нужной программе или услуге.","cta_btn":"📅 Попробовать Hjizli бесплатно","footer_products":"Продукты","footer_tagline":"Kodna — практичные системы, программы и цифровые инструменты для бизнеса и частных лиц.","footer_copy":"© 2026 Kodna — Разработка: Dhia Darem","support_suggest":"Заказать услугу"},
 };
 
 /* ─────────────────────────────────────────────
-   LANGUAGE ENGINE — shared key with urdown.html
+   LANGUAGE ENGINE — shared key: kodna_lang (all pages)
 ───────────────────────────────────────────── */
 const KEY = 'kodna_lang';
 let currentLang = 'ar';
