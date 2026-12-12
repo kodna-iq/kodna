@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07090d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self';">
+
+<title>حجزلي — نظام الحجز والإدارة لمحلك | كودنا</title>
+<meta name="description" content="حجزلي من كودنا: نظام حجز وإدارة للعيادات والبيطرة والحلاقين والصالونات. حجز أونلاين 24/7 وتذكير تلقائي على الواتساب من رقم محلك، بـ 15,000 دينار شهرياً وأول شهر مجاني. Hjizli: online booking with WhatsApp reminders.">
+<meta name="keywords" content="حجزلي,نظام حجز مواعيد,برنامج عيادة,حجز حلاق,تذكير واتساب,نظام إدارة عيادة,العراق,Hjizli,Kodna,booking system Iraq">
+<meta name="author" content="Kodna / Dhia Darem">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kodna.org/hjizli.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kodna.org/hjizli.html">
+<meta property="og:title" content="حجزلي — نظام الحجز والإدارة لمحلك | Hjizli by Kodna">
+<meta property="og:description" content="حجز أونلاين 24/7 وتذكير واتساب من رقمك. 15,000 دينار شهرياً، وأول شهر مجاني.">
+<meta property="og:image" content="https://kodna.org/og-kodna.png">
+<meta property="og:site_name" content="Kodna">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hjizli — Booking &amp; Management by Kodna">
+<meta name="twitter:description" content="Online booking with automatic WhatsApp reminders from your own number.">
+<meta name="twitter:image" content="https://kodna.org/og-kodna.png">
+<meta name="twitter:site" content="@kodna_iq">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Hjizli · حجزلي",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web",
+  "url":"https://kodna.org/hjizli.html",
+  "description":"Booking and management system for clinics, vets, barbers and salons with automatic WhatsApp reminders.",
+  "offers":{"@type":"Offer","price":"15000","priceCurrency":"IQD"},
+  "publisher":{"@type":"Organization","name":"Kodna","url":"https://kodna.org"}
+}
+</script>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' font-family='Cairo,Arial,sans-serif' font-size='38' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%2300e5ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' font-family='Cairo,Arial,sans-serif' font-size='108' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'%3E%D9%83%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --bg:#07090d;--surface:#0e1117;--card:#12151c;
+  --accent:#00e5ff;--accent2:#7c3aed;
+  --text:#e8eaf0;--muted:#6b7280;
+  --border:#1a1f2e;--border2:#232840;
+  --r:14px;--r-lg:22px;
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Plus Jakarta Sans','Cairo',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body.lang-ar,body.lang-ku{font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+section{position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════
+   AMBIENT
+═══════════════════════════════════════════ */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:70px 70px;animation:gridMove 25s linear infinite;
+}
+@keyframes gridMove{to{background-position:70px 70px}}
+.blob{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0}
+.blob1{width:600px;height:600px;background:rgba(124,58,237,.1);top:-200px;left:-150px;animation:bf 14s ease-in-out infinite}
+.blob2{width:500px;height:500px;background:rgba(0,229,255,.07);bottom:-150px;right:-100px;animation:bf 18s ease-in-out infinite reverse}
+@keyframes bf{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(7,9,13,.92);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;flex-shrink:0;
+  box-shadow:0 4px 18px rgba(124,58,237,.4);font-family:'Cairo',sans-serif;color:#fff;
+}
+.brand-text{font-family:'Space Mono',monospace;font-size:1.15rem;font-weight:700;color:var(--text)}
+.brand-text span{color:var(--accent)}
+.nav-center{display:flex;gap:24px;list-style:none}
+.nav-center a{color:var(--muted);font-size:.9rem;font-weight:600;transition:color .2s}
+.nav-center a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-nav{padding:8px 18px;border-radius:8px;font-weight:700;font-size:.85rem;transition:all .2s;cursor:pointer;border:none;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.btn-nav.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-nav.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-nav.fill{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.btn-nav.fill:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,.4)}
+
+/* Lang Switcher */
+.lang-sw{position:relative}
+.lang-btn{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;font-weight:600;transition:all .2s;
+}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn .chev{font-size:.6rem;transition:transform .2s}
+.lang-btn.open .chev{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:6px;min-width:162px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  display:none;flex-direction:column;gap:2px;z-index:500;
+}
+html[dir=ltr] .lang-menu{right:0;left:auto}
+html[dir=rtl] .lang-menu{left:0;right:auto}
+.lang-menu.open{display:flex}
+.lang-item{
+  display:flex;align-items:center;gap:9px;padding:9px 12px;
+  border-radius:8px;border:none;background:transparent;
+  color:var(--muted);font-size:.83rem;font-weight:600;
+  text-align:right;width:100%;cursor:pointer;transition:all .15s;
+}
+html[dir=ltr] .lang-item{text-align:left}
+.lang-item:hover{background:var(--surface);color:var(--text)}
+.lang-item.active{background:rgba(0,229,255,.08);color:var(--accent);border:1px solid rgba(0,229,255,.15)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{
+  display:none;position:fixed;top:67px;left:0;right:0;z-index:999;
+  background:rgba(7,9,13,.98);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);padding:20px 5%;flex-direction:column;gap:0;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:var(--muted);font-size:1rem;font-weight:600;padding:14px 0;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-nav a:hover{color:var(--accent)}
+.mobile-nav a:last-of-type{border-bottom:none}
+.mob-lang-row{padding:14px 0;border-top:1px solid var(--border);display:flex;gap:7px;flex-wrap:wrap}
+.mob-lang-btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--muted);cursor:pointer;font-size:.82rem;transition:all .2s}
+.mob-lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:100px 5% 60px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);
+  border-radius:100px;padding:7px 18px;
+  font-family:'Space Mono',monospace;font-size:.7rem;
+  color:#a78bfa;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:28px;animation:fadeUp .8s ease both;
+}
+.eyebrow-dot{width:6px;height:6px;background:#a78bfa;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+.hero-title{
+  font-size:clamp(2.6rem,8vw,7rem);font-weight:900;
+  line-height:1.05;letter-spacing:-1px;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title .k{color:var(--accent)}
+.hero-title .line2{
+  display:block;font-size:clamp(.95rem,2.8vw,1.85rem);
+  font-weight:400;color:var(--muted);letter-spacing:0;margin-top:10px;
+}
+.hero-desc{
+  margin-top:20px;font-size:clamp(.9rem,2vw,1.05rem);
+  color:var(--muted);line-height:1.9;max-width:540px;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-desc strong{color:var(--text)}
+.hero-cta{
+  display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .3s ease both;
+}
+.btn-hero-main{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;font-weight:700;font-size:clamp(.9rem,2vw,1rem);
+  padding:14px 28px;border-radius:14px;text-decoration:none;
+  box-shadow:0 8px 32px rgba(124,58,237,.35);transition:all .2s;
+}
+.btn-hero-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(124,58,237,.5)}
+.btn-hero-ghost{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:transparent;color:var(--text);font-weight:600;
+  font-size:clamp(.9rem,2vw,1rem);padding:14px 24px;border-radius:14px;
+  text-decoration:none;border:1px solid var(--border);transition:all .2s;
+}
+.btn-hero-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.hero-stats{
+  display:flex;gap:32px;margin-top:52px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .45s ease both;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Space Mono',monospace;font-size:clamp(1.4rem,4vw,2rem);font-weight:700}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:4px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 5%}
+
+/* ═══════════════════════════════════════════
+   PROGRAMS
+═══════════════════════════════════════════ */
+.programs{padding:80px 5%}
+.sec-header{margin-bottom:44px}
+.sec-tag{
+  display:inline-block;font-family:'Space Mono',monospace;
+  font-size:.68rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);padding:5px 14px;
+  border:1px solid rgba(0,229,255,.25);border-radius:100px;
+  background:rgba(0,229,255,.06);margin-bottom:14px;
+}
+.sec-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1px;line-height:1.1}
+.sec-desc{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:480px;margin-top:10px}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  text-decoration:none;color:inherit;display:block;
+}
+.prog-card:not(.dim):hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(0,0,0,.5)}
+.prog-card.featured{border-color:rgba(0,229,255,.25);box-shadow:0 0 50px rgba(0,229,255,.1)}
+.prog-card.featured:hover{border-color:rgba(0,229,255,.5)}
+.prog-card.dim{opacity:.5;cursor:default}
+.prog-card-top{padding:22px 22px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.prog-icon-wrap{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.prog-card-badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-family:'Space Mono',monospace;font-size:.6rem;padding:3px 9px;border-radius:100px;font-weight:700}
+.badge.new{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.badge.soon{background:rgba(251,146,60,.12);color:#fb923c;border:1px solid rgba(251,146,60,.25)}
+.badge.beta{background:rgba(244,114,182,.12);color:#f472b6;border:1px solid rgba(244,114,182,.25)}
+.badge.free{background:rgba(0,229,255,.1);color:var(--accent);border:1px solid rgba(0,229,255,.2)}
+.badge.pro{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.3)}
+.prog-card.pro{border-color:rgba(251,191,36,.25)}
+.prog-card.pro:hover{border-color:rgba(251,191,36,.5);box-shadow:0 0 50px rgba(251,191,36,.1)}
+.prog-card-body{padding:0 22px 22px}
+.prog-name{font-family:'Space Mono',monospace;font-size:.95rem;font-weight:700;margin-bottom:8px}
+.prog-desc{color:var(--muted);font-size:.83rem;line-height:1.7}
+.prog-card-footer{padding:13px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.prog-tags{display:flex;gap:5px;flex-wrap:wrap}
+.prog-tag{font-size:.7rem;padding:3px 8px;border-radius:6px;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.prog-arrow{color:var(--muted);transition:transform .2s,color .2s}
+html[dir=rtl] .prog-card:not(.dim):hover .prog-arrow{transform:translateX(-4px);color:var(--accent)}
+html[dir=ltr] .prog-card:not(.dim):hover .prog-arrow{transform:translateX(4px);color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about{padding:80px 5%}
+.about-inner{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:52px 44px;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+}
+.about-visual{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
+.about-code{font-family:'Space Mono',monospace;font-size:.8rem;line-height:2;color:var(--muted)}
+.code-line{display:flex;gap:10px}
+.code-num{color:rgba(255,255,255,.1);width:20px;text-align:right;flex-shrink:0}
+.c-kw{color:#a78bfa}.c-fn{color:var(--accent)}.c-str{color:#86efac}.c-op{color:var(--muted)}.c-cmt{color:rgba(255,255,255,.2)}.c-num{color:#fb923c}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-right:2px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.about-list{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.about-item{display:flex;align-items:flex-start;gap:12px}
+.about-item-icon{width:34px;height:34px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.about-item-text h4{font-weight:700;font-size:.88rem;margin-bottom:3px}
+.about-item-text p{color:var(--muted);font-size:.82rem;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════ */
+.cta-section{padding:60px 5%}
+.cta-inner{
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(0,229,255,.08));
+  border:1px solid rgba(124,58,237,.25);border-radius:24px;
+  padding:60px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.07) 0%,transparent 70%);pointer-events:none}
+.cta-title{font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900;margin-bottom:14px}
+.cta-desc{color:var(--muted);font-size:clamp(.88rem,2vw,1rem);max-width:440px;margin:0 auto 32px;line-height:1.8}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{border-top:1px solid var(--border);padding:44px 5% 26px}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-brand p{color:var(--muted);font-size:.83rem;line-height:1.7;margin-top:8px;max-width:260px}
+.footer-col h5{font-weight:700;font-size:.86rem;margin-bottom:12px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .2s}
+.footer-col ul li a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-copy{color:var(--muted);font-size:.78rem}
+.footer-socials{display:flex;gap:8px}
+.social-btn{width:32px;height:32px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.85rem;transition:all .2s}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ═══════════════════════════════════════════
+   TELEGRAM MODAL
+═══════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{
+  background:#12151c;border:1px solid rgba(0,229,255,.2);
+  border-radius:24px;padding:40px 36px;max-width:440px;width:100%;
+  position:relative;text-align:center;
+  box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 60px rgba(0,229,255,.1);
+  transform:translateY(30px) scale(.96);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-overlay.active .modal-box{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+html[dir=rtl] .modal-close{right:auto;left:16px}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.tg-icon-wrap{width:72px;height:72px;border-radius:20px;margin:0 auto 20px;background:linear-gradient(135deg,#0088cc,#00aaff);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 32px rgba(0,136,204,.4)}
+.modal-title{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+.modal-desc{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:28px}
+.modal-desc span{color:var(--text);font-weight:600}
+.btn-tg-main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,#0088cc,#00aaff);color:#fff;font-weight:700;font-size:1rem;padding:15px 28px;border-radius:13px;text-decoration:none;box-shadow:0 8px 28px rgba(0,136,204,.35);transition:transform .2s,box-shadow .2s}
+.btn-tg-main:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,136,204,.5)}
+.modal-note{margin-top:16px;font-size:.78rem;color:var(--muted)}
+.modal-note a{color:var(--accent);text-decoration:none}
+.modal-divider{height:1px;background:var(--border);margin:20px 0}
+.modal-alt{display:flex;flex-direction:column;gap:10px}
+.modal-alt-title{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:4px}
+.btn-tg-alt{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--text);font-weight:600;font-size:.88rem;padding:12px 20px;border-radius:10px;text-decoration:none;border:1px solid var(--border);transition:all .2s}
+.btn-tg-alt:hover{border-color:rgba(0,136,204,.5);color:#00aaff;transform:translateY(-2px)}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .btn-nav.ghost{display:none}
+  .about-inner{gap:40px;padding:40px 32px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:768px){
+  .nav-center,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .hero{padding:88px 5% 48px}
+  .hero-stats{gap:20px}
+  .programs{padding:60px 5%}
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr;gap:32px;padding:32px 24px}
+  .cta-inner{padding:44px 28px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  /* Keep lang-sw visible */
+  .lang-sw{display:block!important}
+}
+@media(max-width:520px){
+  nav{padding:12px 4%;gap:8px}
+  .brand-text{font-size:1rem}
+  .hero{padding:78px 4% 40px}
+  .hero-eyebrow{font-size:.62rem;padding:6px 12px}
+  .hero-cta{flex-direction:column;align-items:center;max-width:320px;margin-left:auto;margin-right:auto}
+  .btn-hero-main,.btn-hero-ghost{width:100%;justify-content:center}
+  .hero-stats{gap:14px}
+  .stat{min-width:70px}
+  .programs{padding:48px 4%}
+  .programs-grid{grid-template-columns:1fr}
+  .about{padding:48px 4%}
+  .about-inner{padding:22px 16px}
+  .cta-section{padding:40px 4%}
+  .cta-inner{padding:32px 16px}
+  .cta-actions{flex-direction:column;align-items:stretch}
+  footer{padding:36px 4% 22px}
+  .footer-top{grid-template-columns:1fr;gap:22px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+  .hero-title{font-size:2.2rem;letter-spacing:-.5px}
+  .hero-title .line2{font-size:.82rem}
+  .brand-text{font-size:.88rem}
+  .hero-stats{gap:8px}
+  .stat-num{font-size:1.2rem}
+}
+/* RTL */
+html[dir=ltr] .nav-center{flex-direction:row}
+html[dir=ltr] .footer-bottom{flex-direction:row-reverse}
+html[dir=ltr] .footer-col ul{align-items:flex-start}
+html[dir=ltr] .about-item-text h4{text-align:left}
+html[dir=ltr] .cta-inner{direction:ltr}
+
+
+
+/* ═══════════════════════════════════════════
+   CARD ICONS / SMALL HELPERS
+═══════════════════════════════════════════ */
+.prog-icon-wrap.img{background:none;border:none;padding:0;overflow:hidden}
+.prog-icon-wrap.img img{display:block;width:50px;height:50px;border-radius:12px}
+.prog-icon-wrap.emoji{font-size:26px;background:var(--surface);border:1px solid var(--border)}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.about-title{margin-top:12px}
+.about-desc{color:var(--muted);font-size:.88rem;line-height:1.8;margin-top:12px}
+.about-item-icon.i1{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.2)}
+.about-item-icon.i2{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2)}
+.about-item-icon.i3{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2)}
+.cta-actions .fa-telegram{font-size:1.1rem}
+.mobile-nav a.mob-cta{color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   HJIZLI SPOTLIGHT
+═══════════════════════════════════════════ */
+.hj-spot{padding:80px 5%}
+.hj-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  background:linear-gradient(135deg,rgba(124,58,237,.10),rgba(0,229,255,.05));
+  border:1px solid rgba(0,229,255,.22);border-radius:28px;padding:52px 48px;
+  box-shadow:0 0 70px rgba(0,229,255,.08);position:relative;overflow:hidden;
+}
+.hj-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 0%,rgba(0,229,255,.08),transparent 60%);pointer-events:none}
+.hj-text,.hj-visual{position:relative}
+.hj-title{margin-top:4px}
+.hj-desc{color:var(--muted);font-size:.95rem;line-height:1.9;margin-top:14px;max-width:560px}
+.hj-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.hj-feat{display:flex;gap:12px;align-items:flex-start;background:rgba(7,9,13,.45);border:1px solid var(--border);border-radius:14px;padding:14px}
+.hj-feat-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.18)}
+.hj-feat h4{font-size:.88rem;font-weight:700;margin-bottom:4px}
+.hj-feat p{color:var(--muted);font-size:.78rem;line-height:1.6}
+.hj-price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:26px}
+.hj-price strong{font-size:1.7rem;font-weight:900;color:var(--accent)}
+.hj-price span{color:var(--muted);font-size:.9rem}
+.hj-price-note{font-size:.78rem;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);padding:4px 12px;border-radius:100px}
+.hj-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* Phone mockup (WhatsApp-style chat) */
+.hj-visual{display:flex;justify-content:center}
+.phone{
+  width:100%;max-width:320px;border-radius:34px;overflow:hidden;
+  background:#0b141a;border:8px solid #1c2230;
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);
+  direction:rtl;
+}
+html[dir=ltr] .phone{direction:ltr}
+.phone-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#1f2c34}
+.phone-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:16px}
+.phone-name{font-weight:700;font-size:.88rem;color:#e9edef}
+.phone-body{padding:16px 12px 20px;display:flex;flex-direction:column;gap:8px;min-height:330px;
+  background:#0b141a radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/14px 14px}
+.bubble{max-width:86%;padding:8px 10px 18px;border-radius:10px;font-size:.8rem;line-height:1.6;color:#e9edef;position:relative}
+.bubble p{margin:0}
+.bubble.in{background:#202c33;align-self:flex-start;border-start-start-radius:2px}
+.bubble.out{background:#005c4b;align-self:flex-end;border-start-end-radius:2px}
+.bubble-time{position:absolute;bottom:3px;inset-inline-end:8px;font-size:.6rem;color:rgba(233,237,239,.55)}
+.bubble-btn{align-self:flex-start;width:86%;text-align:center;background:#202c33;color:#53bdeb;font-size:.78rem;font-weight:600;padding:8px;border-radius:10px}
+
+@media(max-width:1024px){
+  .hj-inner{grid-template-columns:1fr;padding:40px 32px}
+  .hj-visual{order:-1}
+}
+@media(max-width:768px){
+  .hj-spot{padding:60px 5%}
+}
+@media(max-width:520px){
+  .hj-spot{padding:48px 4%}
+  .hj-inner{padding:26px 16px;gap:30px;border-radius:22px}
+  .hj-features{grid-template-columns:1fr}
+  .hj-actions{flex-direction:column}
+  .hj-actions .btn-hero-main,.hj-actions .btn-hero-ghost{width:100%}
+}
+button.btn-hero-main{border:none;cursor:pointer;font-family:inherit}
+button.btn-hero-ghost{cursor:pointer;font-family:inherit}
+/* Fixes: Arabic/Kurdish typography and direction-safe blocks */
+.brand-text{direction:ltr;unicode-bidi:isolate}
+.about-visual{direction:ltr;text-align:left}
+body.lang-ar .hero-eyebrow,body.lang-ku .hero-eyebrow,
+body.lang-ar .sec-tag,body.lang-ku .sec-tag{letter-spacing:0;text-transform:none;font-family:'Cairo',sans-serif;font-size:.78rem}
+body.lang-ar .prog-name,body.lang-ku .prog-name,
+body.lang-ar .plan-name,body.lang-ku .plan-name,
+body.lang-ar .badge,body.lang-ku .badge{font-family:'Cairo',sans-serif}
+@media(max-width:520px){
+  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:18px 12px}
+}
+/* ═══════════════════════════════════════════
+   HJIZLI PAGE
+═══════════════════════════════════════════ */
+.hj-hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:110px 5% 60px}
+.hj-hero .hero-eyebrow{margin-bottom:22px}
+.hj-hero-name{font-size:clamp(3rem,9vw,6.2rem);font-weight:900;line-height:1.05;color:var(--accent);animation:fadeUp .8s .1s ease both}
+.hj-hero-line2{display:block;font-size:clamp(1.05rem,2.6vw,1.7rem);font-weight:700;color:var(--text);margin-top:8px}
+.hj-hero .hero-desc{max-width:560px}
+.hj-hero .hero-cta{justify-content:flex-start}
+.page-sec{padding:80px 5%}
+.sec-header.center{text-align:center}
+.sec-header.center .sec-desc{margin-left:auto;margin-right:auto}
+.why-grid,.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 22px;transition:transform .3s,border-color .3s}
+.info-card:hover{transform:translateY(-5px);border-color:rgba(0,229,255,.35)}
+.info-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.18);margin-bottom:16px}
+.info-card h3{font-size:1rem;font-weight:800;margin-bottom:8px}
+.info-card p{color:var(--muted);font-size:.85rem;line-height:1.75}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 20px 22px}
+.step-num{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 20px rgba(124,58,237,.35);margin-bottom:14px}
+.step h3{font-size:.95rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.83rem;line-height:1.7}
+.who-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.who-chip{padding:12px 20px;border-radius:100px;background:var(--card);border:1px solid var(--border2);font-weight:700;font-size:.92rem}
+.price-wrap{display:flex;justify-content:center}
+.price-card{width:100%;max-width:460px;background:linear-gradient(160deg,rgba(124,58,237,.14),rgba(0,229,255,.06));border:1px solid rgba(0,229,255,.3);border-radius:26px;padding:36px 32px;text-align:center;box-shadow:0 0 70px rgba(0,229,255,.1)}
+.plan-name{font-family:'Space Mono',monospace;font-weight:700;color:var(--accent);letter-spacing:1px}
+.plan-price{margin-top:12px;display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.plan-price strong{font-size:3rem;font-weight:900;line-height:1}
+.plan-price span{color:var(--muted);font-size:.95rem}
+.plan-free{display:inline-block;margin-top:16px;font-size:.85rem;font-weight:700;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.28);padding:6px 16px;border-radius:100px}
+.plan-list{list-style:none;margin:24px 0 18px;display:flex;flex-direction:column;gap:11px;text-align:start}
+.plan-list li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.plan-list li::before{content:'✓';color:var(--accent);font-weight:900;flex-shrink:0}
+.plan-note{color:var(--muted);font-size:.8rem;line-height:1.7;margin-top:8px}
+.price-card .btn-hero-main{margin-top:22px;width:100%}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:700;font-size:.95rem;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:1.3rem;color:var(--accent);transition:transform .2s;flex-shrink:0}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item[open]{border-color:rgba(0,229,255,.3)}
+.faq-item p{padding:0 20px 18px;color:var(--muted);font-size:.88rem;line-height:1.8}
+.footer-simple{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-simple p{color:var(--muted);font-size:.83rem}
+.footer-back{color:var(--accent);font-weight:700;font-size:.88rem}
+@media(max-width:1024px){
+  .hj-hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:120px}
+  .hj-hero .hero-cta{justify-content:center}
+  .hj-hero .hero-desc{margin-left:auto;margin-right:auto}
+  .hj-hero .hj-visual{order:0}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .page-sec{padding:60px 5%}
+  .why-grid,.feat-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .hj-hero{padding:96px 4% 40px;gap:32px}
+  .page-sec{padding:48px 4%}
+  .why-grid,.feat-grid,.steps{grid-template-columns:1fr}
+  .price-card{padding:28px 18px}
+  .plan-price strong{font-size:2.4rem}
+  .footer-simple{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+
+<body class="lang-ar">
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="blob blob1" aria-hidden="true"></div>
+<div class="blob blob2" aria-hidden="true"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav role="navigation" aria-label="Main navigation">
+  <a class="nav-brand" href="index.html" aria-label="Kodna home">
+    <div class="brand-icon" aria-hidden="true">ك</div>
+    <span class="brand-text">Kodna<span>.</span></span>
+  </a>
+  <ul class="nav-center" aria-label="Page sections">
+    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+    <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+    <li><a href="#how" data-i18n="nav_how">شلون يشتغل</a></li>
+    <li><a href="#pricing" data-i18n="nav_pricing">الأسعار</a></li>
+    <li><a href="#faq" data-i18n="nav_faq">أسئلة</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="lang-sw" id="langSw">
+      <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Change language" aria-haspopup="true" aria-expanded="false">
+        <span id="langFlag">🇮🇶</span>
+        <span id="langCode">AR</span>
+        <i class="fa-solid fa-chevron-down chev"></i>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu">
+        <button class="lang-item active" onclick="setLang('ar')" data-lang="ar" role="menuitem">🇮🇶 العربية</button>
+        <button class="lang-item" onclick="setLang('en')" data-lang="en" role="menuitem">🇬🇧 English</button>
+        <button class="lang-item" onclick="setLang('ku')" data-lang="ku" role="menuitem">🏔️ کوردی</button>
+        <button class="lang-item" onclick="setLang('zh')" data-lang="zh" role="menuitem">🇨🇳 中文</button>
+        <button class="lang-item" onclick="setLang('es')" data-lang="es" role="menuitem">🇪🇸 Español</button>
+        <button class="lang-item" onclick="setLang('ru')" data-lang="ru" role="menuitem">🇷🇺 Русский</button>
+      </div>
+    </div>
+    <a class="btn-nav fill" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">اطلب تجربة</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav" role="navigation">
+  <a href="index.html" data-i18n="nav_home">الرئيسية</a>
+  <a href="#features" onclick="toggleMenu()" data-i18n="nav_features">المميزات</a>
+  <a href="#how" onclick="toggleMenu()" data-i18n="nav_how">شلون يشتغل</a>
+  <a href="#pricing" onclick="toggleMenu()" data-i18n="nav_pricing">الأسعار</a>
+  <a href="#faq" onclick="toggleMenu()" data-i18n="nav_faq">أسئلة</a>
+  <a class="mob-cta" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">اطلب تجربة</a>
+  <div class="mob-lang-row">
+    <button class="mob-lang-btn" onclick="setLang('ar');toggleMenu()">🇮🇶 AR</button>
+    <button class="mob-lang-btn" onclick="setLang('en');toggleMenu()">🇬🇧 EN</button>
+    <button class="mob-lang-btn" onclick="setLang('ku');toggleMenu()">🏔️ KU</button>
+    <button class="mob-lang-btn" onclick="setLang('zh');toggleMenu()">🇨🇳 ZH</button>
+    <button class="mob-lang-btn" onclick="setLang('es');toggleMenu()">🇪🇸 ES</button>
+    <button class="mob-lang-btn" onclick="setLang('ru');toggleMenu()">🇷🇺 RU</button>
+  </div>
+</div>
+
+<main>
+<!-- ═══ HERO ═══ -->
+<section class="hj-hero" aria-label="Hjizli">
+  <div>
+    <div class="hero-eyebrow"><div class="eyebrow-dot" aria-hidden="true"></div><span data-i18n="hero_badge">قريباً · التسجيل مفتوح للتجربة المجانية</span></div>
+    <h1>
+      <span class="hj-hero-name" data-i18n="hero_name">حجزلي</span>
+      <span class="hj-hero-line2" data-i18n="hero_line2">نظام الحجز والإدارة لمحلك</span>
+    </h1>
+    <p class="hero-desc" data-i18n-html="hero_desc_h">زبائنك يحجزون أونلاين بأي وقت، والتذكير يوصلهم على الواتساب <strong>من رقمك أنت</strong>. لا دفتر، لا تلفونات، ولا مواعيد ضايعة.</p>
+    <div class="hero-cta">
+      <a class="btn-hero-main" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="btn_trial">📅 اطلب تجربة مجانية</a>
+      <a class="btn-hero-ghost" href="#pricing" data-i18n="btn_pricing">شوف الأسعار ←</a>
+    </div>
+  </div>
+  <div class="hj-visual" aria-hidden="true">
+    <div class="phone">
+      <div class="phone-head">
+        <div class="phone-avatar">🩺</div>
+        <div class="phone-name" data-i18n="chat_name">عيادة د. أحمد</div>
+      </div>
+      <div class="phone-body">
+        <div class="bubble in"><p data-i18n="chat_msg">هلا علي 👋 نذكّرك بموعدك باچر الساعة 4:00 العصر عند د. أحمد.</p><span class="bubble-time">6:00</span></div>
+        <div class="bubble-btn" data-i18n="chat_yes">✅ أكيد جاي</div>
+        <div class="bubble-btn" data-i18n="chat_no">إلغاء الموعد</div>
+        <div class="bubble out"><p data-i18n="chat_yes">✅ أكيد جاي</p><span class="bubble-time">6:02 ✓✓</span></div>
+        <div class="bubble in"><p data-i18n="chat_ok">تم تأكيد حضورك، نشوفك باچر 🌟</p><span class="bubble-time">6:02</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ WHY ═══ -->
+<section class="page-sec rev" id="why" aria-label="Why Hjizli">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="why_tag">ليش حجزلي</div>
+    <h2 class="sec-title" data-i18n="why_title">كل موعد بمكانه</h2>
+    <p class="sec-desc" data-i18n="why_desc">مصمم للمحلات العراقية: بالعربي، على الواتساب، وبسعر يناسب الكل.</p>
+  </div>
+  <div class="why-grid">
+    <div class="info-card"><div class="info-icon" aria-hidden="true">⏰</div><h3 data-i18n="why1_t">مواعيد أقل ضياعاً</h3><p data-i18n="why1_d">التذكير التلقائي قبل الموعد بيوم وبساعتين يخلي الزبون يتذكر، ويأكد أو يلغي بزر وحد.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">📱</div><h3 data-i18n="why2_t">رقمك أنت، اسمك أنت</h3><p data-i18n="why2_d">الرسائل تطلع من رقم واتساب محلك، وصفحة الحجز تحمل اسمك وشعارك.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">☎️</div><h3 data-i18n="why3_t">ارتاح من التلفونات</h3><p data-i18n="why3_d">الزبون يشوف الأوقات الفارغة ويحجز بنفسه 24 ساعة، وأنت تركز على شغلك.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ HOW ═══ -->
+<section class="page-sec rev" id="how" aria-label="How it works">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="how_tag">شلون يشتغل</div>
+    <h2 class="sec-title" data-i18n="how_title">أربع خطوات وتبدأ</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3 data-i18n="how1_t">نزورك ونجهز النظام</h3><p data-i18n="how1_d">نربط واتسابك، وندخل خدماتك وأوقات دوامك، ونطبعلك QR للاستقبال.</p></div>
+    <div class="step"><div class="step-num">2</div><h3 data-i18n="how2_t">زبائنك يحجزون</h3><p data-i18n="how2_d">من رابط محلك، أو بمسح الـ QR، أو برسالة واتساب.</p></div>
+    <div class="step"><div class="step-num">3</div><h3 data-i18n="how3_t">التذكير يوصل تلقائياً</h3><p data-i18n="how3_d">تأكيد فوري، وتذكير قبل يوم وقبل ساعتين، وكلها من رقمك.</p></div>
+    <div class="step"><div class="step-num">4</div><h3 data-i18n="how4_t">تتابع كلشي من اللوحة</h3><p data-i18n="how4_d">المواعيد، الزبائن، الحسابات، ورصيد الرسائل بمكان واحد.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="page-sec rev" id="features" aria-label="Features">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="feat_tag">المميزات</div>
+    <h2 class="sec-title" data-i18n="feat_title">كل اللي يحتاجه محلك</h2>
+  </div>
+  <div class="feat-grid">
+    <div class="info-card"><div class="info-icon" aria-hidden="true">🗓️</div><h3 data-i18n="f1_t">حجز أونلاين 24/7</h3><p data-i18n="f1_d">رابط خاص مثل dr-ahmed.kodna.org يعرض الأوقات الفارغة فقط.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">💬</div><h3 data-i18n="f2_t">تذكير واتساب من رقمك</h3><p data-i18n="f2_d">رسائل رسمية عبر واتساب للأعمال، بدون ما تخسر رقمك أو تطبيقك.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">✅</div><h3 data-i18n="f3_t">تأكيد وإلغاء بزر</h3><p data-i18n="f3_d">إذا الزبون ألغى، الموعد ينفتح تلقائياً لغيره.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">📊</div><h3 data-i18n="f4_t">لوحة إدارة كاملة</h3><p data-i18n="f4_d">تقويم يومي وأسبوعي، والموظفين، والخدمات، والأسعار.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">👤</div><h3 data-i18n="f5_t">ملف لكل زبون</h3><p data-i18n="f5_d">سجل زياراته، وملاحظاتك، وعدد مرات غيابه.</p></div>
+    <div class="info-card"><div class="info-icon" aria-hidden="true">💳</div><h3 data-i18n="f6_t">كلفة رسائل واضحة</h3><p data-i18n="f6_d">تشوف كل رسالة وكلفتها ورصيدك الباقي، بدون مفاجآت.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ WHO ═══ -->
+<section class="page-sec rev" id="who" aria-label="Who it is for">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="who_tag">لمن حجزلي</div>
+    <h2 class="sec-title" data-i18n="who_title">لكل مكان يشتغل بالمواعيد</h2>
+  </div>
+  <div class="who-row">
+    <span class="who-chip" data-i18n="who1">🩺 عيادات</span>
+    <span class="who-chip" data-i18n="who2">🦷 أسنان</span>
+    <span class="who-chip" data-i18n="who3">🐾 بيطرة</span>
+    <span class="who-chip" data-i18n="who4">💈 حلاقين</span>
+    <span class="who-chip" data-i18n="who5">💅 صالونات</span>
+    <span class="who-chip" data-i18n="who6">⚽ ملاعب</span>
+    <span class="who-chip" data-i18n="who7">🏋️ جيم</span>
+    <span class="who-chip" data-i18n="who8">✨ مراكز تجميل</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PRICING ═══ -->
+<section class="page-sec rev" id="pricing" aria-label="Pricing">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="price_tag">الأسعار</div>
+    <h2 class="sec-title" data-i18n="price_title">سعر واحد لكل المحلات</h2>
+    <p class="sec-desc" data-i18n="price_desc">بدون عقود، وتگدر توقف بأي وقت.</p>
+  </div>
+  <div class="price-wrap">
+    <div class="price-card">
+      <div class="plan-name" data-i18n="plan_name">حجزلي</div>
+      <div class="plan-price"><strong data-i18n="plan_price">15,000</strong><span data-i18n="plan_cur">دينار / شهرياً</span></div>
+      <div class="plan-free" data-i18n="plan_free">🎁 أول شهر مجاني</div>
+      <ul class="plan-list">
+        <li data-i18n="plan_i1">حجز أونلاين بلا حدود</li>
+        <li data-i18n="plan_i2">تذكير واتساب من رقمك</li>
+        <li data-i18n="plan_i3">لوحة إدارة كاملة</li>
+        <li data-i18n="plan_i4">التجهيز وربط الواتساب علينا</li>
+        <li data-i18n="plan_i5">دعم مباشر على تيليغرام</li>
+      </ul>
+      <p class="plan-note" data-i18n="plan_year">أو اشتراك سنوي بـ 150,000 دينار (شهرين مجاناً)</p>
+      <p class="plan-note" data-i18n="plan_msgs">رسائل الواتساب تنخصم من رصيد تشحنه حسب استخدامك، وتشوف كلفة كل رسالة باللوحة.</p>
+      <a class="btn-hero-main" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="plan_btn">📅 اطلب تجربتك المجانية</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FAQ ═══ -->
+<section class="page-sec rev" id="faq" aria-label="FAQ">
+  <div class="sec-header center">
+    <div class="sec-tag" data-i18n="faq_tag">أسئلة شائعة</div>
+    <h2 class="sec-title" data-i18n="faq_title">عندك سؤال؟</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item"><summary data-i18n="q1">التذكير يطلع من رقمي فعلاً؟</summary><p data-i18n="a1">نعم. نربط رقم واتساب محلك بالنظام بشكل رسمي، وتبقى تستخدم الواتساب على موبايلك عادي وترد على زبائنك.</p></details>
+    <details class="faq-item"><summary data-i18n="q2">أحتاج أنزّل برنامج؟</summary><p data-i18n="a2">لا. لوحة الإدارة تشتغل من المتصفح على الموبايل أو الكمبيوتر، وتگدر تضيفها للشاشة الرئيسية مثل التطبيق.</p></details>
+    <details class="faq-item"><summary data-i18n="q3">الزبون لازم ينزّل تطبيق؟</summary><p data-i18n="a3">لا. يحجز من رابط محلك أو بمسح الـ QR، والتذكير يوصله على الواتساب اللي عنده.</p></details>
+    <details class="faq-item"><summary data-i18n="q4">شكد كلفة الرسائل؟</summary><p data-i18n="a4">تنخصم من رصيد تشحنه، وكل نوع رسالة إله سعر واضح. باللوحة تشوف كل رسالة وكلفتها ورصيدك الباقي.</p></details>
+    <details class="faq-item"><summary data-i18n="q5">أگدر ألغي الاشتراك؟</summary><p data-i18n="a5">نعم، بأي وقت وبدون عقود. وبياناتك تبقى محفوظة إذا رجعت.</p></details>
+    <details class="faq-item"><summary data-i18n="q6">شلون أبدأ؟</summary><p data-i18n="a6">راسلنا على تيليغرام، ونرتب وياك موعد نجهز بيه النظام بمحلك.</p></details>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section rev" id="contact" aria-label="Contact">
+  <div class="cta-inner">
+    <h2 class="cta-title" data-i18n-html="cta_title_h">جاهز تنظّم مواعيدك؟</h2>
+    <p class="cta-desc" data-i18n="cta_desc">سجّل هسه للتجربة المجانية، وأول شهر علينا.</p>
+    <div class="cta-actions">
+      <a class="btn-hero-main" href="https://wa.me/9647901300262?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%AD%D8%AC%D8%B2%D9%84%D9%8A" target="_blank" rel="noopener noreferrer" data-i18n="cta_btn">📅 اطلب تجربة مجانية</a>
+      <button class="btn-hero-ghost" type="button" onclick="openTgModal()">
+        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+        <span data-i18n="btn_contact">راسلنا</span>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="footer-simple">
+    <div>
+      <div class="footer-logo">
+        <div class="brand-icon" aria-hidden="true">ك</div>
+        <span class="brand-text">Kodna<span>.</span></span>
+      </div>
+      <p data-i18n="footer_tagline">حجزلي من كودنا — نظام حجز وإدارة للمحلات والعيادات.</p>
+    </div>
+    <a class="footer-back" href="index.html" data-i18n="footer_back">الرجوع إلى كودنا →</a>
+  </div>
+  <div class="footer-bottom" style="margin-top:28px">
+    <span class="footer-copy" data-i18n="footer_copy">© 2026 كودنا — تطوير ضياء دارم</span>
+    <div class="footer-socials">
+      <a class="social-btn" href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      <a class="social-btn" href="https://github.com/kodna-iq" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ TELEGRAM MODAL ═══ -->
+<div class="modal-overlay" id="tgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" type="button" onclick="closeTgModal()" aria-label="Close">✕</button>
+    <div class="tg-icon-wrap" aria-hidden="true">✈️</div>
+    <h3 class="modal-title" id="modalTitle" data-i18n="tg_title">تواصل معنا عبر تيليغرام</h3>
+    <p class="modal-desc" data-i18n-html="tg_desc">فريق <span>كودنا</span> جاهز للرد على استفساراتك،<br>اقتراحاتك، وطلبات الدعم الفني.</p>
+    <a class="btn-tg-main" href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" data-i18n="tg_open">✈️  فتح تيليغرام الآن</a>
+    <p class="modal-note">
+      <span data-i18n="tg_note">سيتم فتح تيليغرام مباشرة</span> ·
+      <a href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer">@kodna_iq</a>
+    </p>
+    <div class="modal-divider"></div>
+    <div class="modal-alt">
+      <div class="modal-alt-title" data-i18n="tg_or">أو انضم لقناة كودنا</div>
+      <a class="btn-tg-alt" href="https://t.me/kodna_iq" target="_blank" rel="noopener noreferrer" data-i18n="tg_channel">📢  قناة كودنا – أخبار وتحديثات</a>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ─────────────────────────────────────────────
+   TRANSLATIONS — shared key: kodna_lang
+───────────────────────────────────────────── */
+const T = {
+ar:{"dir":"rtl","flag":"🇮🇶","code":"AR","page_title":"حجزلي — نظام الحجز والإدارة لمحلك | كودنا","nav_home":"الرئيسية","nav_features":"المميزات","nav_how":"شلون يشتغل","nav_pricing":"الأسعار","nav_faq":"أسئلة","nav_cta":"اطلب تجربة","hero_badge":"قريباً · التسجيل مفتوح للتجربة المجانية","hero_name":"حجزلي","hero_line2":"نظام الحجز والإدارة لمحلك","hero_desc_h":"زبائنك يحجزون أونلاين بأي وقت، والتذكير يوصلهم على الواتساب <strong>من رقمك أنت</strong>. لا دفتر، لا تلفونات، ولا مواعيد ضايعة.","btn_trial":"📅 اطلب تجربة مجانية","btn_pricing":"شوف الأسعار ←","chat_name":"عيادة د. أحمد","chat_msg":"هلا علي 👋 نذكّرك بموعدك باچر الساعة 4:00 العصر عند د. أحمد.","chat_yes":"✅ أكيد جاي","chat_no":"إلغاء الموعد","chat_ok":"تم تأكيد حضورك، نشوفك باچر 🌟","why_tag":"ليش حجزلي","why_title":"كل موعد بمكانه","why_desc":"مصمم للمحلات العراقية: بالعربي، على الواتساب، وبسعر يناسب الكل.","why1_t":"مواعيد أقل ضياعاً","why1_d":"التذكير التلقائي قبل الموعد بيوم وبساعتين يخلي الزبون يتذكر، ويأكد أو يلغي بزر وحد.","why2_t":"رقمك أنت، اسمك أنت","why2_d":"الرسائل تطلع من رقم واتساب محلك، وصفحة الحجز تحمل اسمك وشعارك.","why3_t":"ارتاح من التلفونات","why3_d":"الزبون يشوف الأوقات الفارغة ويحجز بنفسه 24 ساعة، وأنت تركز على شغلك.","how_tag":"شلون يشتغل","how_title":"أربع خطوات وتبدأ","how1_t":"نزورك ونجهز النظام","how1_d":"نربط واتسابك، وندخل خدماتك وأوقات دوامك، ونطبعلك QR للاستقبال.","how2_t":"زبائنك يحجزون","how2_d":"من رابط محلك، أو بمسح الـ QR، أو برسالة واتساب.","how3_t":"التذكير يوصل تلقائياً","how3_d":"تأكيد فوري، وتذكير قبل يوم وقبل ساعتين، وكلها من رقمك.","how4_t":"تتابع كلشي من اللوحة","how4_d":"المواعيد، الزبائن، الحسابات، ورصيد الرسائل بمكان واحد.","feat_tag":"المميزات","feat_title":"كل اللي يحتاجه محلك","f1_t":"حجز أونلاين 24/7","f1_d":"رابط خاص مثل dr-ahmed.kodna.org يعرض الأوقات الفارغة فقط.","f2_t":"تذكير واتساب من رقمك","f2_d":"رسائل رسمية عبر واتساب للأعمال، بدون ما تخسر رقمك أو تطبيقك.","f3_t":"تأكيد وإلغاء بزر","f3_d":"إذا الزبون ألغى، الموعد ينفتح تلقائياً لغيره.","f4_t":"لوحة إدارة كاملة","f4_d":"تقويم يومي وأسبوعي، والموظفين، والخدمات، والأسعار.","f5_t":"ملف لكل زبون","f5_d":"سجل زياراته، وملاحظاتك، وعدد مرات غيابه.","f6_t":"كلفة رسائل واضحة","f6_d":"تشوف كل رسالة وكلفتها ورصيدك الباقي، بدون مفاجآت.","who_tag":"لمن حجزلي","who_title":"لكل مكان يشتغل بالمواعيد","who1":"🩺 عيادات","who2":"🦷 أسنان","who3":"🐾 بيطرة","who4":"💈 حلاقين","who5":"💅 صالونات","who6":"⚽ ملاعب","who7":"🏋️ جيم","who8":"✨ مراكز تجميل","price_tag":"الأسعار","price_title":"سعر واحد لكل المحلات","price_desc":"بدون عقود، وتگدر توقف بأي وقت.","plan_name":"حجزلي","plan_price":"15,000","plan_cur":"دينار / شهرياً","plan_i1":"حجز أونلاين بلا حدود","plan_i2":"تذكير واتساب من رقمك","plan_i3":"لوحة إدارة كاملة","plan_i4":"التجهيز وربط الواتساب علينا","plan_i5":"دعم مباشر على تيليغرام","plan_free":"🎁 أول شهر مجاني","plan_year":"أو اشتراك سنوي بـ 150,000 دينار (شهرين مجاناً)","plan_msgs":"رسائل الواتساب تنخصم من رصيد تشحنه حسب استخدامك، وتشوف كلفة كل رسالة باللوحة.","plan_btn":"📅 اطلب تجربتك المجانية","faq_tag":"أسئلة شائعة","faq_title":"عندك سؤال؟","q1":"التذكير يطلع من رقمي فعلاً؟","a1":"نعم. نربط رقم واتساب محلك بالنظام بشكل رسمي، وتبقى تستخدم الواتساب على موبايلك عادي وترد على زبائنك.","q2":"أحتاج أنزّل برنامج؟","a2":"لا. لوحة الإدارة تشتغل من المتصفح على الموبايل أو الكمبيوتر، وتگدر تضيفها للشاشة الرئيسية مثل التطبيق.","q3":"الزبون لازم ينزّل تطبيق؟","a3":"لا. يحجز من رابط محلك أو بمسح الـ QR، والتذكير يوصله على الواتساب اللي عنده.","q4":"شكد كلفة الرسائل؟","a4":"تنخصم من رصيد تشحنه، وكل نوع رسالة إله سعر واضح. باللوحة تشوف كل رسالة وكلفتها ورصيدك الباقي.","q5":"أگدر ألغي الاشتراك؟","a5":"نعم، بأي وقت وبدون عقود. وبياناتك تبقى محفوظة إذا رجعت.","q6":"شلون أبدأ؟","a6":"راسلنا على تيليغرام، ونرتب وياك موعد نجهز بيه النظام بمحلك.","cta_title_h":"جاهز تنظّم مواعيدك؟","cta_desc":"سجّل هسه للتجربة المجانية، وأول شهر علينا.","cta_btn":"📅 اطلب تجربة مجانية","btn_contact":"راسلنا","footer_tagline":"حجزلي من كودنا — نظام حجز وإدارة للمحلات والعيادات.","footer_back":"الرجوع إلى كودنا →","footer_copy":"© 2026 كودنا — تطوير ضياء دارم","tg_title":"تواصل معنا عبر تيليغرام","tg_desc":"فريق <span>كودنا</span> جاهز للرد على استفساراتك،<br>اقتراحاتك، وطلبات الدعم الفني.","tg_open":"✈️  فتح تيليغرام الآن","tg_note":"سيتم فتح تيليغرام مباشرة","tg_or":"أو انضم لقناة كودنا","tg_channel":"📢  قناة كودنا – أخبار وتحديثات"},
+en:{"dir":"ltr","flag":"🇬🇧","code":"EN","page_title":"Hjizli — Booking & Management for Your Business | Kodna","nav_home":"Home","nav_features":"Features","nav_how":"How It Works","nav_pricing":"Pricing","nav_faq":"FAQ","nav_cta":"Request a Trial","hero_badge":"Coming soon · Free trial sign-ups open","hero_name":"Hjizli","hero_line2":"Booking & management for your business","hero_desc_h":"Customers book online anytime, and reminders reach them on WhatsApp <strong>from your own number</strong>. No notebook, no phone calls, no missed appointments.","btn_trial":"📅 Request a Free Trial","btn_pricing":"See Pricing →","chat_name":"Dr. Ahmed Clinic","chat_msg":"Hi Ali 👋 A reminder of your appointment tomorrow at 4:00 PM with Dr. Ahmed.","chat_yes":"✅ I’ll be there","chat_no":"Cancel appointment","chat_ok":"Your visit is confirmed — see you tomorrow 🌟","why_tag":"Why Hjizli","why_title":"Every appointment in its place","why_desc":"Built for local businesses: in Arabic, on WhatsApp, at a price that fits everyone.","why1_t":"Fewer missed appointments","why1_d":"Automatic reminders a day and two hours before help customers remember — and confirm or cancel with one tap.","why2_t":"Your number, your name","why2_d":"Messages come from your business WhatsApp number, and the booking page carries your name and logo.","why3_t":"Fewer phone calls","why3_d":"Customers see free slots and book themselves 24/7, so you can focus on your work.","how_tag":"How it works","how_title":"Four steps to get started","how1_t":"We visit and set it up","how1_d":"We connect your WhatsApp, add your services and hours, and print a QR code for your front desk.","how2_t":"Customers book","how2_d":"From your booking link, by scanning the QR code, or by WhatsApp message.","how3_t":"Reminders go out automatically","how3_d":"Instant confirmation, then reminders a day and two hours before — all from your number.","how4_t":"Track everything in one dashboard","how4_d":"Appointments, customers, accounts and message balance in one place.","feat_tag":"Features","feat_title":"Everything your business needs","f1_t":"24/7 online booking","f1_d":"Your own link, like dr-ahmed.kodna.org, showing only free slots.","f2_t":"WhatsApp reminders from your number","f2_d":"Official WhatsApp Business messages — you keep your number and your app.","f3_t":"One-tap confirm & cancel","f3_d":"If a customer cancels, the slot opens up for someone else automatically.","f4_t":"Full management dashboard","f4_d":"Daily and weekly calendar, staff, services and prices.","f5_t":"A profile for every customer","f5_d":"Visit history, your notes and no-show count.","f6_t":"Clear message costs","f6_d":"See every message, its cost and your remaining balance — no surprises.","who_tag":"Who it’s for","who_title":"Any business that runs on appointments","who1":"🩺 Clinics","who2":"🦷 Dentists","who3":"🐾 Vets","who4":"💈 Barbers","who5":"💅 Salons","who6":"⚽ Sports courts","who7":"🏋️ Gyms","who8":"✨ Beauty centers","price_tag":"Pricing","price_title":"One price for every business","price_desc":"No contracts — stop anytime.","plan_name":"Hjizli","plan_price":"15,000","plan_cur":"IQD / month","plan_i1":"Unlimited online bookings","plan_i2":"WhatsApp reminders from your number","plan_i3":"Full management dashboard","plan_i4":"Setup and WhatsApp connection included","plan_i5":"Direct support on Telegram","plan_free":"🎁 First month free","plan_year":"Or yearly for 150,000 IQD (two months free)","plan_msgs":"WhatsApp messages are deducted from a balance you top up as you go, and you can see each message’s cost in the dashboard.","plan_btn":"📅 Request Your Free Trial","faq_tag":"FAQ","faq_title":"Have a question?","q1":"Do reminders really come from my number?","a1":"Yes. We officially connect your business WhatsApp number to the system, and you keep using WhatsApp on your phone to reply to customers.","q2":"Do I need to install software?","a2":"No. The dashboard runs in the browser on your phone or computer, and you can add it to your home screen like an app.","q3":"Do my customers need an app?","a3":"No. They book from your link or by scanning the QR code, and reminders arrive on their WhatsApp.","q4":"How much do messages cost?","a4":"They’re deducted from a balance you top up, and each message type has a clear price. The dashboard shows every message, its cost and your remaining balance.","q5":"Can I cancel?","a5":"Yes, anytime and with no contracts. Your data stays saved if you come back.","q6":"How do I start?","a6":"Message us on Telegram and we’ll book a visit to set the system up at your business.","cta_title_h":"Ready to organize your appointments?","cta_desc":"Sign up now for the free trial — the first month is on us.","cta_btn":"📅 Request a Free Trial","btn_contact":"Message Us","footer_tagline":"Hjizli by Kodna — booking and management for businesses and clinics.","footer_back":"← Back to Kodna","footer_copy":"© 2026 Kodna — Developed by Dhia Darem","tg_title":"Contact Us on Telegram","tg_desc":"The <span>Kodna</span> team is ready to answer your questions,<br>suggestions, and support requests.","tg_open":"✈️  Open Telegram Now","tg_note":"Telegram will open directly","tg_or":"Or join the Kodna channel","tg_channel":"📢  Kodna Channel – News & Updates"},
+ku:{"dir":"rtl","flag":"🏔️","code":"KU","page_title":"حجزلي — سیستەمی گرتنی کات و بەڕێوەبردن | Kodna","nav_home":"سەرەکی","nav_features":"تایبەتمەندییەکان","nav_how":"چۆن کار دەکات","nav_pricing":"نرخ","nav_faq":"پرسیار","nav_cta":"داوای تاقیکردنەوە","hero_badge":"بەم زووانە · تۆمارکردن بۆ تاقیکردنەوەی بێبەرامبەر کراوەیە","hero_name":"حجزلي","hero_line2":"سیستەمی گرتنی کات و بەڕێوەبردن بۆ شوێنەکەت","hero_desc_h":"کڕیارەکانت لە هەر کاتێکدا ئۆنلاین کات دەگرن، و بیرخستنەوە <strong>لە ژمارەی خۆتەوە</strong> لە واتسئاپ پێیان دەگات. نە دەفتەر، نە تەلەفۆن، نە کاتی لەدەستچوو.","btn_trial":"📅 داوای تاقیکردنەوەی بێبەرامبەر","btn_pricing":"نرخەکان ببینە ←","chat_name":"نۆرینگەی د. ئەحمەد","chat_msg":"سڵاو عەلی 👋 بیرت دەخەینەوە کاتەکەت سبەینێ کاتژمێر 4:00 ی ئێوارەیە لای د. ئەحمەد.","chat_yes":"✅ دڵنیام دێم","chat_no":"هەڵوەشاندنەوەی کات","chat_ok":"هاتنەکەت دڵنیاکرایەوە، سبەینێ دەتبینین 🌟","why_tag":"بۆچی حجزلي","why_title":"هەموو کاتێک لە شوێنی خۆیدا","why_desc":"بۆ شوێنە ناوخۆییەکان دروستکراوە: بە عەرەبی، لەسەر واتسئاپ، و بە نرخێک کە بۆ هەمووان گونجاوە.","why1_t":"کاتی لەدەستچووی کەمتر","why1_d":"بیرخستنەوەی خۆکار ڕۆژێک و دوو کاتژمێر پێش کات، کڕیار بە یەک دوگمە دڵنیا دەکاتەوە یان هەڵیدەوەشێنێتەوە.","why2_t":"ژمارەی خۆت، ناوی خۆت","why2_d":"نامەکان لە ژمارەی واتسئاپی شوێنەکەتەوە دەڕۆن، و پەڕەی گرتنی کات ناو و لۆگۆی تۆ هەڵدەگرێت.","why3_t":"پشوو لە تەلەفۆن","why3_d":"کڕیار کاتە بەتاڵەکان دەبینێت و خۆی ٢٤ کاتژمێر کات دەگرێت، تۆش سەرنج دەدەیتە کارەکەت.","how_tag":"چۆن کار دەکات","how_title":"چوار هەنگاو و دەست پێدەکەیت","how1_t":"سەردانت دەکەین و سیستەمەکە ئامادە دەکەین","how1_d":"واتسئاپەکەت دەبەستینەوە، خزمەتگوزاری و کاتی دەوامەکەت زیاد دەکەین، و QR بۆ پێشوازی چاپ دەکەین.","how2_t":"کڕیارەکانت کات دەگرن","how2_d":"لە بەستەری شوێنەکەت، بە سکانکردنی QR، یان بە نامەی واتسئاپ.","how3_t":"بیرخستنەوە خۆکار دەگات","how3_d":"دڵنیاکردنەوەی دەستبەجێ، و بیرخستنەوە ڕۆژێک و دوو کاتژمێر پێش، هەمووی لە ژمارەی تۆوە.","how4_t":"هەموو شتێک لە داشبۆرد دەبینیت","how4_d":"کاتەکان، کڕیاران، حیساب، و باڵانسی نامەکان لە یەک شوێن.","feat_tag":"تایبەتمەندییەکان","feat_title":"هەموو ئەوەی شوێنەکەت پێویستی پێیەتی","f1_t":"گرتنی کاتی ئۆنلاین ٢٤/٧","f1_d":"بەستەرێکی تایبەت وەک dr-ahmed.kodna.org کە تەنها کاتە بەتاڵەکان پیشان دەدات.","f2_t":"بیرخستنەوەی واتسئاپ لە ژمارەی تۆوە","f2_d":"نامەی فەرمی واتسئاپی بازرگانی، بەبێ لەدەستدانی ژمارە یان ئەپەکەت.","f3_t":"دڵنیاکردنەوە و هەڵوەشاندنەوە بە دوگمە","f3_d":"ئەگەر کڕیار هەڵیوەشاندەوە، کاتەکە خۆکار بۆ کەسێکی تر دەکرێتەوە.","f4_t":"داشبۆردی تەواوی بەڕێوەبردن","f4_d":"ڕۆژژمێری ڕۆژانە و هەفتانە، کارمەندان، خزمەتگوزاری و نرخەکان.","f5_t":"فایلێک بۆ هەر کڕیارێک","f5_d":"مێژووی سەردانەکانی، تێبینییەکانت، و ژمارەی نەهاتنەکانی.","f6_t":"تێچووی ڕوونی نامەکان","f6_d":"هەر نامەیەک و تێچووەکەی و باڵانسی ماوەت دەبینیت، بەبێ سەرسوڕمان.","who_tag":"بۆ کێیە","who_title":"بۆ هەر شوێنێک بە کات کار بکات","who1":"🩺 نۆرینگە","who2":"🦷 ددان","who3":"🐾 ڤێتێرنەری","who4":"💈 سەرتاشخانە","who5":"💅 ساڵۆن","who6":"⚽ یاریگا","who7":"🏋️ جیم","who8":"✨ سەنتەری جوانکاری","price_tag":"نرخ","price_title":"یەک نرخ بۆ هەموو شوێنەکان","price_desc":"بەبێ گرێبەست، و هەر کاتێک بتەوێت دەتوانیت بوەستیت.","plan_name":"حجزلي","plan_price":"15,000","plan_cur":"دینار / مانگانە","plan_i1":"گرتنی کاتی ئۆنلاینی بێسنوور","plan_i2":"بیرخستنەوەی واتسئاپ لە ژمارەی تۆوە","plan_i3":"داشبۆردی تەواوی بەڕێوەبردن","plan_i4":"ئامادەکردن و بەستنەوەی واتسئاپ لەسەر ئێمە","plan_i5":"پشتگیری ڕاستەوخۆ لە تێلێگرام","plan_free":"🎁 مانگی یەکەم بێبەرامبەر","plan_year":"یان بەشداربوونی ساڵانە بە 150,000 دینار (دوو مانگ بێبەرامبەر)","plan_msgs":"نامەکانی واتسئاپ لە باڵانسێک کەم دەکرێنەوە کە بەپێی بەکارهێنانت پڕی دەکەیتەوە، و تێچووی هەر نامەیەک لە داشبۆرد دەبینیت.","plan_btn":"📅 داوای تاقیکردنەوەی بێبەرامبەرت بکە","faq_tag":"پرسیارە باوەکان","faq_title":"پرسیارت هەیە؟","q1":"بیرخستنەوە بەڕاستی لە ژمارەی منەوە دەڕوات؟","a1":"بەڵێ. ژمارەی واتسئاپی شوێنەکەت بە شێوەی فەرمی بە سیستەمەکەوە دەبەستینەوە، و تۆ وەک ئاسایی واتسئاپ لە مۆبایلەکەت بەکاردێنیت و وەڵامی کڕیارەکانت دەدەیتەوە.","q2":"پێویستم بە دابەزاندنی بەرنامە هەیە؟","a2":"نەخێر. داشبۆردەکە لە وێبگەڕ لەسەر مۆبایل یان کۆمپیوتەر کار دەکات، و دەتوانیت وەک ئەپ بیخەیتە سەر شاشەی سەرەکی.","q3":"کڕیار پێویستە ئەپ دابەزێنێت؟","a3":"نەخێر. لە بەستەری شوێنەکەت یان بە سکانکردنی QR کات دەگرێت، و بیرخستنەوە لە واتسئاپەکەی پێی دەگات.","q4":"تێچووی نامەکان چەندە؟","a4":"لە باڵانسێک کەم دەکرێنەوە کە پڕی دەکەیتەوە، و هەر جۆرە نامەیەک نرخێکی ڕوونی هەیە. لە داشبۆرد هەر نامەیەک و تێچووەکەی و باڵانسی ماوەت دەبینیت.","q5":"دەتوانم بەشداربوون هەڵبوەشێنمەوە؟","a5":"بەڵێ، هەر کاتێک و بەبێ گرێبەست. و زانیارییەکانت پارێزراو دەمێننەوە ئەگەر گەڕایتەوە.","q6":"چۆن دەست پێبکەم؟","a6":"لە تێلێگرام نامەمان بۆ بنێرە، و کاتێک ڕێکدەخەین بۆ ئامادەکردنی سیستەمەکە لە شوێنەکەت.","cta_title_h":"ئامادەی ڕێکخستنی کاتەکانت؟","cta_desc":"ئێستا بۆ تاقیکردنەوەی بێبەرامبەر تۆمار بکە، مانگی یەکەم لەسەر ئێمە.","cta_btn":"📅 داوای تاقیکردنەوەی بێبەرامبەر","btn_contact":"نامەمان بۆ بنێرە","footer_tagline":"حجزلي لە Kodna — سیستەمی گرتنی کات و بەڕێوەبردن بۆ شوێن و نۆرینگەکان.","footer_back":"گەڕانەوە بۆ Kodna →","footer_copy":"© 2026 Kodna — گەشەپێدانی ضیاء دارم","tg_title":"پەیوەندیمان پێوەبکە لە تیلیگرام","tg_desc":"تیمی <span>Kodna</span> ئامادەیە وەڵامی پرسیارەکانت بداتەوە.","tg_open":"✈️  تیلیگرام ئێستا بکەرەوە","tg_note":"تیلیگرام ڕاستەوخۆ دەکرێتەوە","tg_or":"یان بەشداربە لە کەناڵی Kodna","tg_channel":"📢  کەناڵی Kodna – هەواڵ و نوێکارییەکان"},
+zh:{"dir":"ltr","flag":"🇨🇳","code":"ZH","page_title":"Hjizli — 店铺预约与管理系统 | Kodna","nav_home":"首页","nav_features":"功能","nav_how":"使用流程","nav_pricing":"价格","nav_faq":"常见问题","nav_cta":"申请试用","hero_badge":"即将上线 · 免费试用报名中","hero_name":"Hjizli","hero_line2":"你店铺的预约与管理系统","hero_desc_h":"客户随时在线预约，提醒会<strong>从你自己的号码</strong>通过 WhatsApp 发送给他们。不用记事本、不用接电话，也不再错过预约。","btn_trial":"📅 申请免费试用","btn_pricing":"查看价格 →","chat_name":"Ahmed 医生诊所","chat_msg":"Ali 你好 👋 提醒你明天下午 4:00 与 Ahmed 医生有预约。","chat_yes":"✅ 我会准时到","chat_no":"取消预约","chat_ok":"已确认你的预约，明天见 🌟","why_tag":"为什么选择 Hjizli","why_title":"每个预约都井井有条","why_desc":"为本地商家打造：支持阿拉伯语、基于 WhatsApp、价格人人负担得起。","why1_t":"减少爽约","why1_d":"提前一天和两小时自动提醒，帮助客户记住预约，并一键确认或取消。","why2_t":"你的号码，你的品牌","why2_d":"消息从你店铺的 WhatsApp 号码发出，预约页面显示你的名称和标志。","why3_t":"少接电话","why3_d":"客户可查看空闲时段并全天候自助预约，你可以专注于工作。","how_tag":"使用流程","how_title":"四步即可开始","how1_t":"我们上门安装","how1_d":"连接你的 WhatsApp，录入服务和营业时间，并为前台打印二维码。","how2_t":"客户预约","how2_d":"通过你的预约链接、扫描二维码或发送 WhatsApp 消息。","how3_t":"自动发送提醒","how3_d":"即时确认，提前一天和两小时提醒——全部来自你的号码。","how4_t":"在后台掌握一切","how4_d":"预约、客户、账目和短信余额集中管理。","feat_tag":"功能","feat_title":"店铺所需，一应俱全","f1_t":"24/7 在线预约","f1_d":"专属链接（如 dr-ahmed.kodna.org），只显示空闲时段。","f2_t":"用你的号码发送 WhatsApp 提醒","f2_d":"官方 WhatsApp Business 消息，号码和应用都保留不变。","f3_t":"一键确认与取消","f3_d":"客户取消后，该时段会自动开放给其他人。","f4_t":"完整的管理后台","f4_d":"日历（按日/周）、员工、服务与价格。","f5_t":"每位客户都有档案","f5_d":"到访记录、你的备注和爽约次数。","f6_t":"消息费用一目了然","f6_d":"查看每条消息、费用和剩余余额，没有意外支出。","who_tag":"适用对象","who_title":"所有按预约经营的商家","who1":"🩺 诊所","who2":"🦷 牙科","who3":"🐾 宠物医院","who4":"💈 理发店","who5":"💅 美容院","who6":"⚽ 球场","who7":"🏋️ 健身房","who8":"✨ 美容中心","price_tag":"价格","price_title":"所有店铺统一价格","price_desc":"无需合同，随时可以停用。","plan_name":"Hjizli","plan_price":"15,000","plan_cur":"第纳尔 / 月","plan_i1":"不限次数在线预约","plan_i2":"用你的号码发送 WhatsApp 提醒","plan_i3":"完整的管理后台","plan_i4":"免费安装并连接 WhatsApp","plan_i5":"Telegram 直接支持","plan_free":"🎁 首月免费","plan_year":"或年付 150,000 第纳尔（免两个月）","plan_msgs":"WhatsApp 消息从你按需充值的余额中扣除，每条消息的费用都可在后台查看。","plan_btn":"📅 申请免费试用","faq_tag":"常见问题","faq_title":"有疑问？","q1":"提醒真的从我的号码发出吗？","a1":"是的。我们会把你店铺的 WhatsApp 号码正式接入系统，你仍可照常在手机上使用 WhatsApp 回复客户。","q2":"需要安装软件吗？","a2":"不需要。后台可在手机或电脑的浏览器中使用，也可以像应用一样添加到主屏幕。","q3":"客户需要下载应用吗？","a3":"不需要。客户通过你的链接或扫描二维码预约，提醒会发送到他们的 WhatsApp。","q4":"消息费用是多少？","a4":"从你充值的余额中扣除，每种消息都有明确价格。后台会显示每条消息、费用和剩余余额。","q5":"可以取消订阅吗？","a5":"可以，随时取消且无需合同。如果你回来，数据依然保留。","q6":"如何开始？","a6":"通过 Telegram 联系我们，我们会安排上门为你的店铺安装系统。","cta_title_h":"准备好管理你的预约了吗？","cta_desc":"立即报名免费试用，首月由我们承担。","cta_btn":"📅 申请免费试用","btn_contact":"联系我们","footer_tagline":"Kodna 出品的 Hjizli — 面向店铺和诊所的预约与管理系统。","footer_back":"← 返回 Kodna","footer_copy":"© 2026 Kodna — 由 Dhia Darem 开发","tg_title":"通过 Telegram 联系我们","tg_desc":"<span>Kodna</span> 团队随时准备回答您的问题。","tg_open":"✈️  立即打开 Telegram","tg_note":"Telegram 将直接打开","tg_or":"或加入 Kodna 频道","tg_channel":"📢  Kodna 频道 – 新闻与更新"},
+es:{"dir":"ltr","flag":"🇪🇸","code":"ES","page_title":"Hjizli — Reservas y gestión para tu negocio | Kodna","nav_home":"Inicio","nav_features":"Funciones","nav_how":"Cómo funciona","nav_pricing":"Precios","nav_faq":"Preguntas","nav_cta":"Pedir prueba","hero_badge":"Muy pronto · Inscripciones abiertas para la prueba gratis","hero_name":"Hjizli","hero_line2":"Reservas y gestión para tu negocio","hero_desc_h":"Tus clientes reservan online a cualquier hora y los recordatorios les llegan por WhatsApp <strong>desde tu propio número</strong>. Sin libreta, sin llamadas y sin citas perdidas.","btn_trial":"📅 Pide una prueba gratis","btn_pricing":"Ver precios →","chat_name":"Clínica del Dr. Ahmed","chat_msg":"Hola Ali 👋 Te recordamos tu cita de mañana a las 4:00 PM con el Dr. Ahmed.","chat_yes":"✅ Allí estaré","chat_no":"Cancelar cita","chat_ok":"Tu cita está confirmada, ¡hasta mañana! 🌟","why_tag":"Por qué Hjizli","why_title":"Cada cita en su lugar","why_desc":"Hecho para negocios locales: en árabe, en WhatsApp y a un precio para todos.","why1_t":"Menos citas perdidas","why1_d":"Los recordatorios automáticos un día y dos horas antes ayudan al cliente a recordar, y confirma o cancela con un toque.","why2_t":"Tu número, tu nombre","why2_d":"Los mensajes salen del WhatsApp de tu negocio y la página de reservas lleva tu nombre y tu logo.","why3_t":"Menos llamadas","why3_d":"El cliente ve los huecos libres y reserva solo, 24/7, mientras tú te centras en tu trabajo.","how_tag":"Cómo funciona","how_title":"Cuatro pasos para empezar","how1_t":"Te visitamos y lo configuramos","how1_d":"Conectamos tu WhatsApp, añadimos tus servicios y horarios e imprimimos un QR para tu recepción.","how2_t":"Tus clientes reservan","how2_d":"Desde tu enlace, escaneando el QR o por mensaje de WhatsApp.","how3_t":"Los recordatorios salen solos","how3_d":"Confirmación inmediata y recordatorios un día y dos horas antes, todo desde tu número.","how4_t":"Lo sigues todo desde el panel","how4_d":"Citas, clientes, cuentas y saldo de mensajes en un solo lugar.","feat_tag":"Funciones","feat_title":"Todo lo que tu negocio necesita","f1_t":"Reservas online 24/7","f1_d":"Tu propio enlace, como dr-ahmed.kodna.org, que solo muestra huecos libres.","f2_t":"Recordatorios de WhatsApp desde tu número","f2_d":"Mensajes oficiales de WhatsApp Business, sin perder tu número ni tu app.","f3_t":"Confirmar y cancelar con un toque","f3_d":"Si un cliente cancela, el hueco queda libre para otro automáticamente.","f4_t":"Panel de gestión completo","f4_d":"Calendario diario y semanal, personal, servicios y precios.","f5_t":"Una ficha por cliente","f5_d":"Historial de visitas, tus notas y número de ausencias.","f6_t":"Coste de mensajes claro","f6_d":"Ves cada mensaje, su coste y tu saldo restante, sin sorpresas.","who_tag":"Para quién es","who_title":"Para cualquier negocio que trabaja con citas","who1":"🩺 Clínicas","who2":"🦷 Dentistas","who3":"🐾 Veterinarias","who4":"💈 Barberías","who5":"💅 Salones","who6":"⚽ Canchas","who7":"🏋️ Gimnasios","who8":"✨ Centros de estética","price_tag":"Precios","price_title":"Un precio para todos los negocios","price_desc":"Sin contratos: puedes parar cuando quieras.","plan_name":"Hjizli","plan_price":"15.000","plan_cur":"IQD / mes","plan_i1":"Reservas online ilimitadas","plan_i2":"Recordatorios de WhatsApp desde tu número","plan_i3":"Panel de gestión completo","plan_i4":"Configuración y conexión de WhatsApp incluidas","plan_i5":"Soporte directo por Telegram","plan_free":"🎁 Primer mes gratis","plan_year":"O anual por 150.000 IQD (dos meses gratis)","plan_msgs":"Los mensajes de WhatsApp se descuentan de un saldo que recargas según tu uso, y ves el coste de cada mensaje en el panel.","plan_btn":"📅 Pide tu prueba gratis","faq_tag":"Preguntas frecuentes","faq_title":"¿Tienes dudas?","q1":"¿Los recordatorios salen de verdad de mi número?","a1":"Sí. Conectamos oficialmente el número de WhatsApp de tu negocio al sistema, y sigues usando WhatsApp en tu móvil para responder a tus clientes.","q2":"¿Tengo que instalar algún programa?","a2":"No. El panel funciona en el navegador del móvil o del ordenador, y puedes añadirlo a la pantalla de inicio como una app.","q3":"¿Mis clientes necesitan una app?","a3":"No. Reservan desde tu enlace o escaneando el QR, y los recordatorios les llegan a su WhatsApp.","q4":"¿Cuánto cuestan los mensajes?","a4":"Se descuentan de un saldo que recargas, y cada tipo de mensaje tiene un precio claro. En el panel ves cada mensaje, su coste y tu saldo restante.","q5":"¿Puedo cancelar?","a5":"Sí, cuando quieras y sin contratos. Tus datos se guardan por si vuelves.","q6":"¿Cómo empiezo?","a6":"Escríbenos por Telegram y acordamos una visita para configurar el sistema en tu negocio.","cta_title_h":"¿Listo para organizar tus citas?","cta_desc":"Inscríbete ahora en la prueba gratis: el primer mes corre de nuestra cuenta.","cta_btn":"📅 Pide una prueba gratis","btn_contact":"Escríbenos","footer_tagline":"Hjizli de Kodna — reservas y gestión para negocios y clínicas.","footer_back":"← Volver a Kodna","footer_copy":"© 2026 Kodna — Desarrollado por Dhia Darem","tg_title":"Contáctanos en Telegram","tg_desc":"El equipo de <span>Kodna</span> está listo para responder tus preguntas.","tg_open":"✈️  Abrir Telegram Ahora","tg_note":"Telegram se abrirá directamente","tg_or":"O únete al canal de Kodna","tg_channel":"📢  Canal Kodna – Noticias y Actualizaciones"},
+ru:{"dir":"ltr","flag":"🇷🇺","code":"RU","page_title":"Hjizli — запись и управление для вашего бизнеса | Kodna","nav_home":"Главная","nav_features":"Возможности","nav_how":"Как это работает","nav_pricing":"Цены","nav_faq":"Вопросы","nav_cta":"Заявка на тест","hero_badge":"Скоро запуск · Открыта запись на бесплатный тест","hero_name":"Hjizli","hero_line2":"Запись и управление для вашего бизнеса","hero_desc_h":"Клиенты записываются онлайн в любое время, а напоминания приходят им в WhatsApp <strong>с вашего собственного номера</strong>. Без тетрадей, звонков и пропущенных визитов.","btn_trial":"📅 Бесплатный тест","btn_pricing":"Смотреть цены →","chat_name":"Клиника доктора Ахмеда","chat_msg":"Здравствуйте, Али 👋 Напоминаем о вашей записи завтра в 16:00 к доктору Ахмеду.","chat_yes":"✅ Обязательно приду","chat_no":"Отменить запись","chat_ok":"Визит подтверждён, ждём вас завтра 🌟","why_tag":"Почему Hjizli","why_title":"Каждая запись на своём месте","why_desc":"Создан для местного бизнеса: на арабском, в WhatsApp и по цене, доступной каждому.","why1_t":"Меньше пропущенных визитов","why1_d":"Автонапоминания за день и за два часа помогают клиенту не забыть, а подтвердить или отменить можно одной кнопкой.","why2_t":"Ваш номер, ваше имя","why2_d":"Сообщения отправляются с WhatsApp-номера вашего бизнеса, а страница записи — с вашим названием и логотипом.","why3_t":"Меньше звонков","why3_d":"Клиент видит свободное время и записывается сам 24/7, а вы занимаетесь своей работой.","how_tag":"Как это работает","how_title":"Четыре шага — и вы начали","how1_t":"Приезжаем и настраиваем","how1_d":"Подключаем ваш WhatsApp, добавляем услуги и часы работы и печатаем QR-код для стойки.","how2_t":"Клиенты записываются","how2_d":"По вашей ссылке, через QR-код или сообщением в WhatsApp.","how3_t":"Напоминания уходят сами","how3_d":"Мгновенное подтверждение и напоминания за день и за два часа — всё с вашего номера.","how4_t":"Всё под контролем в панели","how4_d":"Записи, клиенты, расчёты и баланс сообщений в одном месте.","feat_tag":"Возможности","feat_title":"Всё, что нужно вашему бизнесу","f1_t":"Онлайн-запись 24/7","f1_d":"Своя ссылка вроде dr-ahmed.kodna.org, где видно только свободное время.","f2_t":"Напоминания WhatsApp с вашего номера","f2_d":"Официальные сообщения WhatsApp Business — номер и приложение остаются вашими.","f3_t":"Подтверждение и отмена в одно касание","f3_d":"Если клиент отменил запись, время автоматически освобождается для другого.","f4_t":"Полная панель управления","f4_d":"Календарь на день и неделю, сотрудники, услуги и цены.","f5_t":"Карточка каждого клиента","f5_d":"История визитов, ваши заметки и число неявок.","f6_t":"Понятная стоимость сообщений","f6_d":"Видно каждое сообщение, его стоимость и остаток баланса — без сюрпризов.","who_tag":"Для кого","who_title":"Для любого бизнеса, работающего по записи","who1":"🩺 Клиники","who2":"🦷 Стоматологии","who3":"🐾 Ветеринары","who4":"💈 Барбершопы","who5":"💅 Салоны","who6":"⚽ Спортплощадки","who7":"🏋️ Спортзалы","who8":"✨ Центры красоты","price_tag":"Цены","price_title":"Одна цена для всех","price_desc":"Без договоров — можно остановить в любой момент.","plan_name":"Hjizli","plan_price":"15 000","plan_cur":"IQD / месяц","plan_i1":"Неограниченная онлайн-запись","plan_i2":"Напоминания WhatsApp с вашего номера","plan_i3":"Полная панель управления","plan_i4":"Настройка и подключение WhatsApp включены","plan_i5":"Прямая поддержка в Telegram","plan_free":"🎁 Первый месяц бесплатно","plan_year":"Или годовая подписка за 150 000 IQD (два месяца в подарок)","plan_msgs":"Сообщения WhatsApp списываются с баланса, который вы пополняете по мере использования, а стоимость каждого сообщения видна в панели.","plan_btn":"📅 Оставить заявку на бесплатный тест","faq_tag":"Частые вопросы","faq_title":"Есть вопрос?","q1":"Напоминания правда приходят с моего номера?","a1":"Да. Мы официально подключаем WhatsApp-номер вашего бизнеса к системе, а вы продолжаете отвечать клиентам в WhatsApp на телефоне.","q2":"Нужно что-то устанавливать?","a2":"Нет. Панель работает в браузере на телефоне или компьютере, и её можно добавить на главный экран как приложение.","q3":"Клиентам нужно приложение?","a3":"Нет. Они записываются по вашей ссылке или через QR-код, а напоминания приходят им в WhatsApp.","q4":"Сколько стоят сообщения?","a4":"Они списываются с пополняемого баланса, и у каждого типа сообщения понятная цена. В панели видно каждое сообщение, его стоимость и остаток.","q5":"Можно отменить подписку?","a5":"Да, в любой момент и без договоров. Ваши данные сохранятся, если вы вернётесь.","q6":"Как начать?","a6":"Напишите нам в Telegram, и мы договоримся о визите для настройки системы у вас.","cta_title_h":"Готовы навести порядок в записях?","cta_desc":"Запишитесь на бесплатный тест сейчас — первый месяц за наш счёт.","cta_btn":"📅 Бесплатный тест","btn_contact":"Написать нам","footer_tagline":"Hjizli от Kodna — запись и управление для бизнеса и клиник.","footer_back":"← Вернуться в Kodna","footer_copy":"© 2026 Kodna — Разработка: Dhia Darem","tg_title":"Свяжитесь с нами в Telegram","tg_desc":"Команда <span>Kodna</span> готова ответить на ваши вопросы.","tg_open":"✈️  Открыть Telegram","tg_note":"Telegram откроется напрямую","tg_or":"Или присоединяйтесь к каналу Kodna","tg_channel":"📢  Канал Kodna – Новости и обновления"}
+};
+
+/* ─────────────────────────────────────────────
+   LANGUAGE ENGINE — shared key: kodna_lang (all pages)
+───────────────────────────────────────────── */
+const KEY = 'kodna_lang';
+let currentLang = 'ar';
+
+function detectLang(){
+  let sv = null;
+  try { sv = localStorage.getItem(KEY); } catch(e) {}
+  if(sv && T[sv]) return sv;
+  const bl = (navigator.language||navigator.userLanguage||'ar').toLowerCase();
+  if(bl.startsWith('ar')) return 'ar';
+  if(bl.startsWith('ku')||bl.startsWith('ckb')) return 'ku';
+  if(bl.startsWith('zh')) return 'zh';
+  if(bl.startsWith('es')) return 'es';
+  if(bl.startsWith('ru')) return 'ru';
+  if(bl.startsWith('en')) return 'en';
+  return 'ar';
+}
+
+function applyLang(lang){
+  if(!T[lang]) lang='ar';
+  currentLang = lang;
+  try { localStorage.setItem(KEY, lang); } catch(e) {}
+  const t = T[lang];
+  const root = document.getElementById('htmlRoot');
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', t.dir);
+  document.body.className = 'lang-'+lang;
+  document.title = t.page_title;
+  document.getElementById('langFlag').textContent = t.flag;
+  document.getElementById('langCode').textContent = t.code;
+  document.querySelectorAll('.lang-item').forEach(el=>el.classList.toggle('active', el.dataset.lang===lang));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(t[k]!==undefined) el.textContent=t[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const k=el.dataset.i18nHtml;
+    if(t[k]!==undefined) el.innerHTML=t[k];
+  });
+}
+
+function setLang(lang){ applyLang(lang); closeLangMenu(); }
+
+function toggleLangMenu(){
+  const m=document.getElementById('langMenu'), b=document.getElementById('langBtn');
+  const o=m.classList.toggle('open');
+  b.classList.toggle('open',o);
+  b.setAttribute('aria-expanded',o);
+}
+function closeLangMenu(){
+  document.getElementById('langMenu')?.classList.remove('open');
+  document.getElementById('langBtn')?.classList.remove('open');
+  document.getElementById('langBtn')?.setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',e=>{
+  if(!document.getElementById('langSw')?.contains(e.target)) closeLangMenu();
+});
+
+/* NAV */
+function toggleMenu(){
+  const h=document.getElementById('hamburger'), n=document.getElementById('mobileNav');
+  const o=h.classList.toggle('open');
+  n.classList.toggle('open',o);
+  h.setAttribute('aria-expanded',o);
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('hamburger')?.classList.remove('open');
+  document.getElementById('mobileNav')?.classList.remove('open');
+},{passive:true});
+
+/* TELEGRAM MODAL */
+function openTgModal(){
+  document.getElementById('tgModal').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeTgModal(){
+  document.getElementById('tgModal').classList.remove('active');
+  document.body.style.overflow='';
+}
+document.getElementById('tgModal').addEventListener('click',e=>{
+  if(e.target===document.getElementById('tgModal')) closeTgModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeTgModal()});
+
+/* SCROLL REVEAL */
+function initReveal(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rev').forEach(el=>el.classList.add('vis'));return}
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+  },{threshold:0.07});
+  document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  applyLang(detectLang());
+  initReveal();
+});
+</script>
+</body>
+</html>
