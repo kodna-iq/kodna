@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07090d">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self';">
+<title>تحسين صوت القاعات وتقليل الصدى | Acoustic Treatment · Kodna</title>
+<meta name="description" content="كودنا لتحسين صوت القاعات والأماكن: قياس الصدى، خريطة ثلاثية الأبعاد، ألواح سقف وجدران ماصة للصوت، بردات، وضبط السماعات والمكسر. Kodna measures echo and installs sound-absorbing ceiling and wall panels.">
+<meta name="keywords" content="تحسين صوت القاعات,تقليل الصدى,معالجة الصدى,ألواح ماصة للصوت,ألواح سقف صوتية,ضبط السماعات,كودنا,acoustic treatment,echo reduction,acoustic panels,ceiling baffles,Baghdad,Kodna">
+<meta name="author" content="Kodna / Dhia Darem">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kodna.org/acoustics.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kodna.org/acoustics.html">
+<meta property="og:title" content="تحسين صوت القاعات · Kodna">
+<meta property="og:description" content="نقيس الصدى، ونوزع الألواح على خريطة ثلاثية الأبعاد لمكانك، ونركبها.">
+<meta property="og:site_name" content="Kodna">
+<meta property="og:image" content="https://kodna.org/acoustics/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Better sound for halls and rooms · Kodna">
+<meta name="twitter:description" content="Echo measurement, a 3D map of your space, and sound-absorbing ceiling and wall panels.">
+<meta name="twitter:image" content="https://kodna.org/acoustics/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Kodna Acoustics","serviceType":"Room acoustic treatment and echo reduction","provider":{"@type":"Organization","name":"Kodna","url":"https://kodna.org"},"areaServed":"Iraq","offers":{"@type":"Offer","name":"Inspection and 3D map","price":"300","priceCurrency":"USD"},"availableLanguage":["ar","en","ku","zh","es","ru"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --bg:#07090d;--surface:#0e1117;--card:#12151c;
+  --accent:#00e5ff;--accent2:#7c3aed;
+  --text:#e8eaf0;--muted:#6b7280;
+  --border:#1a1f2e;--border2:#232840;
+  --r:14px;--r-lg:22px;
+}
+
+/* ═══════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Plus Jakarta Sans','Cairo',sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body.lang-ar,body.lang-ku{font-family:'Cairo',sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+section{position:relative;z-index:1}
+
+/* ═══════════════════════════════════════════
+   AMBIENT
+═══════════════════════════════════════════ */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:70px 70px;animation:gridMove 25s linear infinite;
+}
+@keyframes gridMove{to{background-position:70px 70px}}
+.blob{position:fixed;border-radius:50%;filter:blur(140px);pointer-events:none;z-index:0}
+.blob1{width:600px;height:600px;background:rgba(124,58,237,.1);top:-200px;left:-150px;animation:bf 14s ease-in-out infinite}
+.blob2{width:500px;height:500px;background:rgba(0,229,255,.07);bottom:-150px;right:-100px;animation:bf 18s ease-in-out infinite reverse}
+@keyframes bf{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(7,9,13,.92);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;flex-shrink:0;
+  box-shadow:0 4px 18px rgba(124,58,237,.4);font-family:'Cairo',sans-serif;color:#fff;
+}
+.brand-text{font-family:'Space Mono',monospace;font-size:1.15rem;font-weight:700;color:var(--text)}
+.brand-text span{color:var(--accent)}
+.nav-center{display:flex;gap:24px;list-style:none}
+.nav-center a{color:var(--muted);font-size:.9rem;font-weight:600;transition:color .2s}
+.nav-center a:hover{color:var(--accent)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-nav{padding:8px 18px;border-radius:8px;font-weight:700;font-size:.85rem;transition:all .2s;cursor:pointer;border:none;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.btn-nav.ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-nav.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-nav.fill{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.btn-nav.fill:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,.4)}
+
+/* Lang Switcher */
+.lang-sw{position:relative}
+.lang-btn{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;font-weight:600;transition:all .2s;
+}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn .chev{font-size:.6rem;transition:transform .2s}
+.lang-btn.open .chev{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;top:calc(100%+8px);right:0;
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:6px;min-width:162px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  display:none;flex-direction:column;gap:2px;z-index:500;
+}
+html[dir=ltr] .lang-menu{right:0;left:auto}
+html[dir=rtl] .lang-menu{left:0;right:auto}
+.lang-menu.open{display:flex}
+.lang-item{
+  display:flex;align-items:center;gap:9px;padding:9px 12px;
+  border-radius:8px;border:none;background:transparent;
+  color:var(--muted);font-size:.83rem;font-weight:600;
+  text-align:right;width:100%;cursor:pointer;transition:all .15s;
+}
+html[dir=ltr] .lang-item{text-align:left}
+.lang-item:hover{background:var(--surface);color:var(--text)}
+.lang-item.active{background:rgba(0,229,255,.08);color:var(--accent);border:1px solid rgba(0,229,255,.15)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{
+  display:none;position:fixed;top:67px;left:0;right:0;z-index:999;
+  background:rgba(7,9,13,.98);backdrop-filter:blur(28px);
+  border-bottom:1px solid var(--border);padding:20px 5%;flex-direction:column;gap:0;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:var(--muted);font-size:1rem;font-weight:600;padding:14px 0;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-nav a:hover{color:var(--accent)}
+.mobile-nav a:last-of-type{border-bottom:none}
+.mob-lang-row{padding:14px 0;border-top:1px solid var(--border);display:flex;gap:7px;flex-wrap:wrap}
+.mob-lang-btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--muted);cursor:pointer;font-size:.82rem;transition:all .2s}
+.mob-lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:100px 5% 60px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);
+  border-radius:100px;padding:7px 18px;
+  font-family:'Space Mono',monospace;font-size:.7rem;
+  color:#a78bfa;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:28px;animation:fadeUp .8s ease both;
+}
+.eyebrow-dot{width:6px;height:6px;background:#a78bfa;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
+.hero-title{
+  font-size:clamp(2.6rem,8vw,7rem);font-weight:900;
+  line-height:1.05;letter-spacing:-1px;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title .k{color:var(--accent)}
+.hero-title .line2{
+  display:block;font-size:clamp(.95rem,2.8vw,1.85rem);
+  font-weight:400;color:var(--muted);letter-spacing:0;margin-top:10px;
+}
+.hero-desc{
+  margin-top:20px;font-size:clamp(.9rem,2vw,1.05rem);
+  color:var(--muted);line-height:1.9;max-width:540px;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-desc strong{color:var(--text)}
+.hero-cta{
+  display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .3s ease both;
+}
+.btn-hero-main{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;font-weight:700;font-size:clamp(.9rem,2vw,1rem);
+  padding:14px 28px;border-radius:14px;text-decoration:none;
+  box-shadow:0 8px 32px rgba(124,58,237,.35);transition:all .2s;
+}
+.btn-hero-main:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(124,58,237,.5)}
+.btn-hero-ghost{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:transparent;color:var(--text);font-weight:600;
+  font-size:clamp(.9rem,2vw,1rem);padding:14px 24px;border-radius:14px;
+  text-decoration:none;border:1px solid var(--border);transition:all .2s;
+}
+.btn-hero-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.hero-stats{
+  display:flex;gap:32px;margin-top:52px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .8s .45s ease both;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Space Mono',monospace;font-size:clamp(1.4rem,4vw,2rem);font-weight:700}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:4px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 5%}
+
+/* ═══════════════════════════════════════════
+   PROGRAMS
+═══════════════════════════════════════════ */
+.programs{padding:80px 5%}
+.sec-header{margin-bottom:44px}
+.sec-tag{
+  display:inline-block;font-family:'Space Mono',monospace;
+  font-size:.68rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);padding:5px 14px;
+  border:1px solid rgba(0,229,255,.25);border-radius:100px;
+  background:rgba(0,229,255,.06);margin-bottom:14px;
+}
+.sec-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-1px;line-height:1.1}
+.sec-desc{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:480px;margin-top:10px}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  text-decoration:none;color:inherit;display:block;
+}
+.prog-card:not(.dim):hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(0,0,0,.5)}
+.prog-card.featured{border-color:rgba(0,229,255,.25);box-shadow:0 0 50px rgba(0,229,255,.1)}
+.prog-card.featured:hover{border-color:rgba(0,229,255,.5)}
+.prog-card.dim{opacity:.5;cursor:default}
+.prog-card-top{padding:22px 22px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.prog-icon-wrap{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.prog-card-badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-family:'Space Mono',monospace;font-size:.6rem;padding:3px 9px;border-radius:100px;font-weight:700}
+.badge.new{background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.badge.soon{background:rgba(251,146,60,.12);color:#fb923c;border:1px solid rgba(251,146,60,.25)}
+.badge.beta{background:rgba(244,114,182,.12);color:#f472b6;border:1px solid rgba(244,114,182,.25)}
+.badge.free{background:rgba(0,229,255,.1);color:var(--accent);border:1px solid rgba(0,229,255,.2)}
+.prog-card-body{padding:0 22px 22px}
+.prog-name{font-family:'Space Mono',monospace;font-size:.95rem;font-weight:700;margin-bottom:8px}
+.prog-desc{color:var(--muted);font-size:.83rem;line-height:1.7}
+.prog-card-footer{padding:13px 22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.prog-tags{display:flex;gap:5px;flex-wrap:wrap}
+.prog-tag{font-size:.7rem;padding:3px 8px;border-radius:6px;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.prog-arrow{color:var(--muted);transition:transform .2s,color .2s}
+html[dir=rtl] .prog-card:not(.dim):hover .prog-arrow{transform:translateX(-4px);color:var(--accent)}
+html[dir=ltr] .prog-card:not(.dim):hover .prog-arrow{transform:translateX(4px);color:var(--accent)}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about{padding:80px 5%}
+.about-inner{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:52px 44px;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+}
+.about-visual{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
+.about-code{font-family:'Space Mono',monospace;font-size:.8rem;line-height:2;color:var(--muted)}
+.code-line{display:flex;gap:10px}
+.code-num{color:rgba(255,255,255,.1);width:20px;text-align:right;flex-shrink:0}
+.c-kw{color:#a78bfa}.c-fn{color:var(--accent)}.c-str{color:#86efac}.c-op{color:var(--muted)}.c-cmt{color:rgba(255,255,255,.2)}.c-num{color:#fb923c}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent);margin-right:2px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.about-list{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.about-item{display:flex;align-items:flex-start;gap:12px}
+.about-item-icon{width:34px;height:34px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.about-item-text h4{font-weight:700;font-size:.88rem;margin-bottom:3px}
+.about-item-text p{color:var(--muted);font-size:.82rem;line-height:1.6}
+
+/* ═══════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════ */
+.cta-section{padding:60px 5%}
+.cta-inner{
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(0,229,255,.08));
+  border:1px solid rgba(124,58,237,.25);border-radius:24px;
+  padding:60px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.07) 0%,transparent 70%);pointer-events:none}
+.cta-title{font-size:clamp(1.5rem,4vw,2.8rem);font-weight:900;margin-bottom:14px}
+.cta-desc{color:var(--muted);font-size:clamp(.88rem,2vw,1rem);max-width:440px;margin:0 auto 32px;line-height:1.8}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{border-top:1px solid var(--border);padding:44px 5% 26px}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-brand p{color:var(--muted);font-size:.83rem;line-height:1.7;margin-top:8px;max-width:260px}
+.footer-col h5{font-weight:700;font-size:.86rem;margin-bottom:12px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .2s}
+.footer-col ul li a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.footer-copy{color:var(--muted);font-size:.78rem}
+.footer-socials{display:flex;gap:8px}
+.social-btn{width:32px;height:32px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:.85rem;transition:all .2s}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* ═══════════════════════════════════════════
+   TELEGRAM MODAL
+═══════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{
+  background:#12151c;border:1px solid rgba(0,229,255,.2);
+  border-radius:24px;padding:40px 36px;max-width:440px;width:100%;
+  position:relative;text-align:center;
+  box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 60px rgba(0,229,255,.1);
+  transform:translateY(30px) scale(.96);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-overlay.active .modal-box{transform:translateY(0) scale(1)}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:32px;height:32px;border-radius:8px;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+html[dir=rtl] .modal-close{right:auto;left:16px}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.tg-icon-wrap{width:72px;height:72px;border-radius:20px;margin:0 auto 20px;background:linear-gradient(135deg,#0088cc,#00aaff);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 32px rgba(0,136,204,.4)}
+.modal-title{font-size:1.4rem;font-weight:900;margin-bottom:8px}
+.modal-desc{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:28px}
+.modal-desc span{color:var(--text);font-weight:600}
+.btn-tg-main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,#0088cc,#00aaff);color:#fff;font-weight:700;font-size:1rem;padding:15px 28px;border-radius:13px;text-decoration:none;box-shadow:0 8px 28px rgba(0,136,204,.35);transition:transform .2s,box-shadow .2s}
+.btn-tg-main:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,136,204,.5)}
+.modal-note{margin-top:16px;font-size:.78rem;color:var(--muted)}
+.modal-note a{color:var(--accent);text-decoration:none}
+.modal-divider{height:1px;background:var(--border);margin:20px 0}
+.modal-alt{display:flex;flex-direction:column;gap:10px}
+.modal-alt-title{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:4px}
+.btn-tg-alt{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--text);font-weight:600;font-size:.88rem;padding:12px 20px;border-radius:10px;text-decoration:none;border:1px solid var(--border);transition:all .2s}
+.btn-tg-alt:hover{border-color:rgba(0,136,204,.5);color:#00aaff;transform:translateY(-2px)}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .btn-nav.ghost{display:none}
+  .about-inner{gap:40px;padding:40px 32px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:768px){
+  .nav-center,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .hero{padding:88px 5% 48px}
+  .hero-stats{gap:20px}
+  .programs{padding:60px 5%}
+  .programs-grid{grid-template-columns:repeat(2,1fr)}
+  .about-inner{grid-template-columns:1fr;gap:32px;padding:32px 24px}
+  .cta-inner{padding:44px 28px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  /* Keep lang-sw visible */
+  .lang-sw{display:block!important}
+}
+@media(max-width:520px){
+  nav{padding:12px 4%;gap:8px}
+  .brand-text{font-size:1rem}
+  .hero{padding:78px 4% 40px}
+  .hero-eyebrow{font-size:.62rem;padding:6px 12px}
+  .hero-cta{flex-direction:column;align-items:center;max-width:320px;margin-left:auto;margin-right:auto}
+  .btn-hero-main,.btn-hero-ghost{width:100%;justify-content:center}
+  .hero-stats{gap:14px}
+  .stat{min-width:70px}
+  .programs{padding:48px 4%}
+  .programs-grid{grid-template-columns:1fr}
+  .about{padding:48px 4%}
+  .about-inner{padding:22px 16px}
+  .cta-section{padding:40px 4%}
+  .cta-inner{padding:32px 16px}
+  .cta-actions{flex-direction:column;align-items:stretch}
+  footer{padding:36px 4% 22px}
+  .footer-top{grid-template-columns:1fr;gap:22px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){
+  .hero-title{font-size:2.2rem;letter-spacing:-.5px}
+  .hero-title .line2{font-size:.82rem}
+  .brand-text{font-size:.88rem}
+  .hero-stats{gap:8px}
+  .stat-num{font-size:1.2rem}
+}
+/* RTL */
+html[dir=ltr] .nav-center{flex-direction:row}
+html[dir=ltr] .footer-bottom{flex-direction:row-reverse}
+html[dir=ltr] .footer-col ul{align-items:flex-start}
+html[dir=ltr] .about-item-text h4{text-align:left}
+html[dir=ltr] .cta-inner{direction:ltr}
+
+
+
+/* UrCheck product page */
+.uc-hero{display:grid;grid-template-columns:1fr 1.35fr;gap:52px;align-items:center;padding:120px 5% 60px;max-width:1320px;margin:0 auto}
+.uc-badges{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.uc-video{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--border2);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000;cursor:pointer}
+.uc-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.uc-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uc-video .uc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:none;background:rgba(29,155,240,.95);color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,.55);transition:transform .2s}
+.uc-video:hover .uc-play{transform:translate(-50%,-50%) scale(1.12)}
+.uc-note{color:var(--muted);font-size:.8rem;margin-top:14px}
+.uc-section{max-width:1200px;margin:0 auto;padding:40px 5%}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
+.feat-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.feat-ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;background:linear-gradient(135deg,rgba(29,155,240,.16),rgba(0,229,255,.08));border:1px solid rgba(29,155,240,.25)}
+.feat-card h4{font-size:.95rem;margin-bottom:6px}
+.feat-card p{color:var(--muted);font-size:.83rem;line-height:1.7}
+.buy-card{max-width:560px;margin:10px auto 0;background:var(--card);border:1px solid rgba(251,191,36,.25);border-radius:20px;padding:34px;text-align:center}
+.buy-price{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700;color:#fbbf24;margin:6px 0 4px}
+.uc-foot{border-top:1px solid var(--border);margin-top:40px;padding:34px 5%;text-align:center;color:var(--muted)}
+.uc-foot .fb{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.uc-foot .fl{display:flex;gap:18px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.uc-foot a{color:var(--muted)}.uc-foot a:hover{color:var(--accent)}
+@media(max-width:900px){.uc-hero{grid-template-columns:1fr;gap:30px;padding:96px 5% 40px}.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+
+
+/* ── SOCIAL SERVICES ── */
+.kd-social{padding:64px 20px;background:var(--bg);color:var(--text);position:relative;overflow:hidden}
+.kd-social::before{content:"";position:absolute;inset:auto 50% -40% auto;transform:translateX(50%);width:700px;height:700px;background:radial-gradient(circle,rgba(0,229,255,.10),transparent 65%);pointer-events:none}
+.kd-social .kd-wrap{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+.kd-social .kd-eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;color:var(--accent);border:1px solid rgba(0,229,255,.3);border-radius:999px;padding:6px 16px;margin-bottom:18px}
+.kd-social h2{font-size:clamp(28px,4.4vw,46px);line-height:1.25;margin:0 0 14px;font-weight:800}
+.kd-social h2 span{color:var(--accent)}
+.kd-social .kd-lead{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 52px;line-height:1.8}
+.kd-social .kd-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kd-social .kd-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:18px;padding:26px 24px;transition:.25s ease}
+.kd-social .kd-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.04)}
+.kd-social .kd-ico{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;font-size:22px;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.22);margin-bottom:16px}
+.kd-social .kd-card h3{margin:0 0 8px;font-size:19px;font-weight:700}
+.kd-social .kd-card p{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.75}
+.kd-social .kd-card ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.kd-social .kd-card li{padding:5px 0;position:relative;padding-inline-start:20px}
+.kd-social .kd-card li::before{content:"\25B8";position:absolute;inset-inline-start:0;color:var(--accent);font-size:12px;transform:scaleX(1)}
+[dir="rtl"] .kd-social .kd-card li::before{transform:scaleX(-1)}
+.kd-social .kd-plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:56px}
+.kd-social .kd-plan{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:18px;padding:28px 24px;text-align:center}
+.kd-social .kd-plan.kd-best{border-color:rgba(0,229,255,.45);background:rgba(0,229,255,.05);position:relative}
+.kd-social .kd-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#04121a;font-size:12px;font-weight:800;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.kd-social .kd-plan h4{margin:0 0 14px;font-size:19px}
+.kd-social .kd-terms{display:flex;gap:8px;justify-content:center;margin:0 0 6px;flex-wrap:wrap}
+.kd-social .kd-term{font-size:14px;font-weight:700;color:var(--accent);background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.25);border-radius:999px;padding:7px 18px}
+.kd-social .kd-plan ul{list-style:none;margin:16px 0 0;padding:0;color:var(--muted);font-size:14px;text-align:start}
+.kd-social .kd-plan li{padding:7px 0;position:relative;padding-inline-start:20px;border-top:1px solid var(--border)}
+.kd-social .kd-plan li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--accent)}
+.kd-social .kd-cta{margin-top:56px;text-align:center;background:linear-gradient(180deg,rgba(0,229,255,.07),transparent);border:1px solid var(--border);border-radius:22px;padding:44px 24px}
+.kd-social .kd-cta h3{margin:0 0 10px;font-size:clamp(20px,3vw,28px)}
+.kd-social .kd-cta p{color:var(--muted);margin:0 0 24px}
+.kd-social .kd-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04121a;font-weight:800;text-decoration:none;padding:14px 30px;border-radius:12px;transition:.2s}
+.kd-social .kd-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.kd-social .kd-note{margin-top:18px;font-size:13px;color:var(--muted)}
+@media(max-width:600px){.kd-social{padding:70px 16px}}
+.kd-social .kd-lead{margin-inline:auto}
+.kd-hero{max-width:900px;margin:0 auto;padding:110px 20px 10px;text-align:center}
+.kd-hero h1{font-size:clamp(30px,5vw,52px);line-height:1.25;margin:14px 0 16px;font-weight:900}
+.kd-hero h1 span{color:var(--accent)}
+.kd-hero p{color:var(--muted);font-size:17px;line-height:1.85;max-width:660px;margin:0 auto 26px}
+
+.ac-mats{max-width:1140px;margin:38px auto 0;padding:0 20px;position:relative;z-index:1}
+.ac-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac-mg figure{margin:0;background:var(--card);border:1px solid var(--border2);border-radius:18px;overflow:hidden}
+.ac-mg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ac-mg figcaption{padding:12px 16px 14px;font-size:16px;font-weight:700;line-height:1.5}
+.ac-mats>p{color:var(--muted);font-size:13px;margin-top:12px}
+.ac-fee{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:center;margin-top:22px;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.4);border-radius:18px;padding:30px 32px}
+.ac-fee h3{font-size:clamp(20px,2.6vw,26px);margin-bottom:12px}
+.ac-fee ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;color:var(--muted);font-size:15px;line-height:1.7}
+.ac-fee li{position:relative;padding-inline-start:22px}
+.ac-fee li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--accent)}
+.ac-price{text-align:center}
+.ac-price b{display:block;font-size:clamp(40px,5.4vw,60px);line-height:1.1;font-weight:900;color:var(--accent)}
+.ac-price span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.7}
+@media(max-width:760px){.ac-fee{grid-template-columns:1fr;padding:24px 20px;gap:20px}.ac-fee ul{grid-template-columns:1fr}}
+@media(min-width:980px){.kd-social .ac-3{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.ac-mg{grid-template-columns:repeat(2,1fr);gap:12px}.ac-mg figcaption{padding:10px 12px 12px;font-size:14px}}
+.kd-social .kd-ico{font-weight:900;color:var(--accent)}
+</style>
+</head>
+<body class="lang-ar">
+<div class="grid-bg" aria-hidden="true"></div>
+
+<nav role="navigation" aria-label="Main navigation">
+  <a class="nav-brand" href="index.html" aria-label="Kodna home">
+    <div class="brand-icon" aria-hidden="true">ك</div>
+    <span class="brand-text">Kodna<span>.</span></span>
+  </a>
+  <ul class="nav-center" aria-label="Site sections">
+    <li><a href="index.html#services" data-i18n="ac_back">خدماتنا</a></li>
+    <li><a href="#services" data-i18n="ac_navsrv">شنو نشتغل</a></li>
+    <li><a href="#process" data-i18n="ac_navpro">مراحل العمل</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="lang-sw" id="langSw">
+      <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()" aria-label="Change language" aria-haspopup="true">
+        <span id="langFlag">🇮🇶</span><span id="langCode">AR</span>
+        <i class="fa-solid fa-chevron-down chev" id="langChev"></i>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu">
+        <button class="lang-item" onclick="setLang('ar')" data-lang="ar" role="menuitem">🇮🇶 العربية</button>
+        <button class="lang-item" onclick="setLang('en')" data-lang="en" role="menuitem">🇬🇧 English</button>
+        <button class="lang-item" onclick="setLang('ku')" data-lang="ku" role="menuitem">🏔️ کوردی</button>
+        <button class="lang-item" onclick="setLang('zh')" data-lang="zh" role="menuitem">🇨🇳 中文</button>
+        <button class="lang-item" onclick="setLang('es')" data-lang="es" role="menuitem">🇪🇸 Español</button>
+        <button class="lang-item" onclick="setLang('ru')" data-lang="ru" role="menuitem">🇷🇺 Русский</button>
+      </div>
+    </div>
+    <a class="btn-nav fill" href="https://wa.me/9647901300262?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D9%88%D8%AA%20%D9%85%D9%83%D8%A7%D9%86%20%D8%B9%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" data-i18n="nav_wa">💬 واتساب</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav" role="navigation">
+  <a href="index.html#services" onclick="toggleMenu()" data-i18n="ac_back">خدماتنا</a>
+  <a href="#services" onclick="toggleMenu()" data-i18n="ac_navsrv">شنو نشتغل</a>
+  <a href="#process" onclick="toggleMenu()" data-i18n="ac_navpro">مراحل العمل</a>
+  <div class="mob-lang-row">
+    <button class="mob-lang-btn" onclick="setLang('ar');toggleMenu()">🇮🇶 AR</button>
+    <button class="mob-lang-btn" onclick="setLang('en');toggleMenu()">🇬🇧 EN</button>
+    <button class="mob-lang-btn" onclick="setLang('ku');toggleMenu()">🏔️ KU</button>
+    <button class="mob-lang-btn" onclick="setLang('zh');toggleMenu()">🇨🇳 ZH</button>
+    <button class="mob-lang-btn" onclick="setLang('es');toggleMenu()">🇪🇸 ES</button>
+    <button class="mob-lang-btn" onclick="setLang('ru');toggleMenu()">🇷🇺 RU</button>
+  </div>
+</div>
+
+<header class="kd-hero">
+  <div class="hero-eyebrow" style="justify-content:center"><div class="eyebrow-dot" aria-hidden="true"></div><span data-i18n="ac_ey">خدمات الصوت من كودنا</span></div>
+  <h1 data-i18n-html="ac_title">تحسين صوت <span>القاعات والأماكن</span></h1>
+  <p data-i18n="ac_desc">إذا الكلام بقاعتك يختلط وما ينفهم، السبب غالباً الصدى. نقيسه، ونوزع ألواح ماصة للصوت على خريطة ثلاثية الأبعاد لمكانك، ونركبها.</p>
+  <div class="hero-cta" style="justify-content:center">
+    <a class="btn-hero-main" href="https://wa.me/9647901300262?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D9%88%D8%AA%20%D9%85%D9%83%D8%A7%D9%86%20%D8%B9%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" data-i18n="ac_wa">💬 احكيلنا عن مكانك عبر واتساب</a>
+  </div>
+</header>
+
+<div class="ac-mats">
+  <div class="ac-mg">
+    <figure><img src="acoustics/foam.jpg" width="1000" height="750" alt="فوم صوتي"><figcaption data-i18n="ac_m1">فوم صوتي</figcaption></figure>
+    <figure><img src="acoustics/fabric.jpg" width="1000" height="750" alt="ألواح قماش"><figcaption data-i18n="ac_m2">ألواح قماش</figcaption></figure>
+    <figure><img src="acoustics/felt.jpg" width="1000" height="750" alt="لباد ديكوري"><figcaption data-i18n="ac_m3">لباد ديكوري</figcaption></figure>
+    <figure><img src="acoustics/wood.jpg" width="1000" height="750" alt="خشب ديكوري" loading=lazy><figcaption data-i18n="ac_m4">خشب ديكوري</figcaption></figure>
+    <figure><img src="acoustics/curtain.jpg" width="1000" height="750" alt="بردات ثقيلة" loading=lazy><figcaption data-i18n="ac_m5">بردات ثقيلة</figcaption></figure>
+    <figure><img src="acoustics/carpet.jpg" width="1000" height="750" alt="كاربت وزوالي" loading=lazy><figcaption data-i18n="ac_m6">كاربت وزوالي</figcaption></figure>
+  </div>
+  <p data-i18n="ac_mn">الصور تصميم ثلاثي الأبعاد للتوضيح</p>
+</div>
+
+<section class="kd-social rev" id="services" aria-label="Acoustic services">
+  <div class="kd-wrap">
+    <span class="kd-eyebrow" data-i18n="ac_tag">شنو نشتغل</span>
+    <div class="kd-grid ac-3" style="margin-top:26px">
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">📏</div>
+        <h3 data-i18n="ac_c1t">قياس الصدى</h3>
+        <p data-i18n="ac_c1d">نقيس مدة الصدى بمكانك بالأرقام، قبل الشغل وبعده.</p>
+        <ul>
+          <li data-i18n="ac_c1a">تسجيل وتحليل داخل المكان</li>
+          <li data-i18n="ac_c1b">مدة الصدى بالثواني</li>
+          <li data-i18n="ac_c1c">مقارنة قبل وبعد</li>
+        </ul>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">🗺️</div>
+        <h3 data-i18n="ac_c2t">خريطة 3D للمكان</h3>
+        <p data-i18n="ac_c2d">نبني مجسم لمكانك ونحسب عليه عدد الألواح ومكان كل وحدة.</p>
+        <ul>
+          <li data-i18n="ac_c2a">قياسات السقف والجدران</li>
+          <li data-i18n="ac_c2b">توزيع محسوب للألواح</li>
+          <li data-i18n="ac_c2c">تسمع الفرق التقريبي قبل ما تقرر</li>
+        </ul>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">🔲</div>
+        <h3 data-i18n="ac_c3t">ألواح السقف المعلقة</h3>
+        <p data-i18n="ac_c3d">ألواح ماصة للصوت من الوجهين، تتعلق فوك وما تاخذ من مساحتك.</p>
+        <ul>
+          <li data-i18n="ac_c3a">توزيع ما يغطي الإنارة</li>
+          <li data-i18n="ac_c3b">تناسب السقوف العالية</li>
+          <li data-i18n="ac_c3c">حبل أمان لكل لوح</li>
+        </ul>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">🧱</div>
+        <h3 data-i18n="ac_c4t">ألواح الجدران</h3>
+        <p data-i18n="ac_c4d">أعمدة وألواح ماصة للصوت تنسجم ويه ديكور المكان.</p>
+        <ul>
+          <li data-i18n="ac_c4a">ألواح قماش بألوان تختارها</li>
+          <li data-i18n="ac_c4b">لباد ديكوري</li>
+          <li data-i18n="ac_c4c">خشب ديكوري</li>
+        </ul>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">🪟</div>
+        <h3 data-i18n="ac_c5t">بردات وأرضيات</h3>
+        <p data-i18n="ac_c5d">بردات ثقيلة وزوالي تكمل شغل الألواح.</p>
+        <ul>
+          <li data-i18n="ac_c5a">بردات ثقيلة بكسرات</li>
+          <li data-i18n="ac_c5b">زوالي للممرات</li>
+          <li data-i18n="ac_c5c">كاربت كامل</li>
+        </ul>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">🎚️</div>
+        <h3 data-i18n="ac_c6t">ضبط السماعات والمكسر</h3>
+        <p data-i18n="ac_c6d">نوجه السماعات على الناس مو على الجدران، ونضبط المكسر على وضوح الكلام.</p>
+        <ul>
+          <li data-i18n="ac_c6a">اتجاه السماعات</li>
+          <li data-i18n="ac_c6b">ضبط المكسر</li>
+          <li data-i18n="ac_c6c">تجربة المايك بالمكان</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="kd-social rev" id="process" aria-label="How we work">
+  <div class="kd-wrap">
+    <span class="kd-eyebrow" data-i18n="ac_secpro">مراحل العمل</span>
+    <h2 data-i18n="ac_proTitle">من القياس للتسليم</h2>
+    <div class="kd-grid" style="margin-top:26px">
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">1</div>
+        <h3 data-i18n="ac_s1t">معاينة وقياس</h3>
+        <p style="margin:0" data-i18n="ac_s1d">نزور المكان، ناخذ القياسات ونسجل الصدى.</p>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">2</div>
+        <h3 data-i18n="ac_s2t">تصميم وعرض سعر</h3>
+        <p style="margin:0" data-i18n="ac_s2d">تشوف الألواح على مجسم مكانك، ويه النتيجة المتوقعة والكلفة، وتوافق قبل ما نبدي.</p>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">3</div>
+        <h3 data-i18n="ac_s3t">تجهيز وتركيب</h3>
+        <p style="margin:0" data-i18n="ac_s3d">نجهز الألواح ونركبها بالتوزيع المتفق عليه.</p>
+      </div>
+      <div class="kd-card">
+        <div class="kd-ico" aria-hidden="true">4</div>
+        <h3 data-i18n="ac_s4t">قياس وتسليم</h3>
+        <p style="margin:0" data-i18n="ac_s4d">نعيد القياس بعد التركيب وننطيك الأرقام.</p>
+      </div>
+    </div>
+
+    <div class="ac-fee">
+      <div>
+        <h3 data-i18n="ac_ft">الفحص وبناء خريطة 3D</h3>
+        <ul>
+          <li data-i18n="ac_fa">زيارة المكان وقياس الصدى</li>
+          <li data-i18n="ac_fb">مجسم ثلاثي الأبعاد لمكانك</li>
+          <li data-i18n="ac_fc">عدد الألواح ومكان كل وحدة</li>
+          <li data-i18n="ac_fd">النتيجة المتوقعة وعرض سعر للتنفيذ</li>
+        </ul>
+      </div>
+      <div class="ac-price"><b dir="ltr">$300</b><span data-i18n="ac_fs">الأجرة للفحص والخريطة، والتنفيذ إله عرض سعر وحده</span></div>
+    </div>
+
+    <div class="kd-cta">
+      <h3 data-i18n="ac_ctat">مكانك بيه صدى؟</h3>
+      <p data-i18n="ac_ctad">دزلنا قياس المكان وكم صورة وفيديو قصير، ونرجعلك بالخطوة الجاية.</p>
+      <a class="kd-btn" href="https://wa.me/9647901300262?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D9%88%D8%AA%20%D9%85%D9%83%D8%A7%D9%86%20%D8%B9%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener" data-i18n="ac_wa">💬 احكيلنا عن مكانك عبر واتساب</a>
+      <div class="kd-note" data-i18n="ac_note">الشغل يقلل الصدى داخل المكان، وما يمنع الصوت يطلع لبره · كلفة التنفيذ ومدته حسب المساحة</div>
+    </div>
+  </div>
+</section>
+
+<footer class="uc-foot">
+  <div class="fb"><strong style="color:var(--text)">Kodna</strong></div>
+  <p data-i18n="foot_tag">برامج وأدوات رقمية عملية من كودنا.</p>
+  <div class="fl">
+    <a href="index.html#services" data-i18n="ac_back">خدماتنا</a>
+    <a href="social.html">Social</a>
+    <a href="https://wa.me/9647901300262?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%B5%D9%88%D8%AA%20%D9%85%D9%83%D8%A7%D9%86%20%D8%B9%D9%86%D8%AF%D9%8A" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p style="font-size:.8rem" data-i18n="foot_copy">© 2026 كودنا — تطوير ضياء دارم</p>
+</footer>
+
+<script>
+const T = {"ar": {"dir": "rtl", "flag": "🇮🇶", "code": "AR", "foot_tag": "برامج وأدوات رقمية عملية من كودنا.", "foot_copy": "© 2026 كودنا — تطوير ضياء دارم", "nav_wa": "💬 واتساب", "ac_ey": "خدمات الصوت من كودنا", "ac_title": "تحسين صوت <span>القاعات والأماكن</span>", "ac_desc": "إذا الكلام بقاعتك يختلط وما ينفهم، السبب غالباً الصدى. نقيسه، ونوزع ألواح ماصة للصوت على خريطة ثلاثية الأبعاد لمكانك، ونركبها.", "ac_wa": "💬 احكيلنا عن مكانك عبر واتساب", "ac_m1": "فوم صوتي", "ac_m2": "ألواح قماش", "ac_m3": "لباد ديكوري", "ac_m4": "خشب ديكوري", "ac_m5": "بردات ثقيلة", "ac_m6": "كاربت وزوالي", "ac_mn": "الصور تصميم ثلاثي الأبعاد للتوضيح", "ac_navsrv": "شنو نشتغل", "ac_navpro": "مراحل العمل", "ac_back": "خدماتنا", "ac_tag": "شنو نشتغل", "ac_c1t": "قياس الصدى", "ac_c1d": "نقيس مدة الصدى بمكانك بالأرقام، قبل الشغل وبعده.", "ac_c1a": "تسجيل وتحليل داخل المكان", "ac_c1b": "مدة الصدى بالثواني", "ac_c1c": "مقارنة قبل وبعد", "ac_c2t": "خريطة 3D للمكان", "ac_c2d": "نبني مجسم لمكانك ونحسب عليه عدد الألواح ومكان كل وحدة.", "ac_c2a": "قياسات السقف والجدران", "ac_c2b": "توزيع محسوب للألواح", "ac_c2c": "تسمع الفرق التقريبي قبل ما تقرر", "ac_c3t": "ألواح السقف المعلقة", "ac_c3d": "ألواح ماصة للصوت من الوجهين، تتعلق فوك وما تاخذ من مساحتك.", "ac_c3a": "توزيع ما يغطي الإنارة", "ac_c3b": "تناسب السقوف العالية", "ac_c3c": "حبل أمان لكل لوح", "ac_c4t": "ألواح الجدران", "ac_c4d": "أعمدة وألواح ماصة للصوت تنسجم ويه ديكور المكان.", "ac_c4a": "ألواح قماش بألوان تختارها", "ac_c4b": "لباد ديكوري", "ac_c4c": "خشب ديكوري", "ac_c5t": "بردات وأرضيات", "ac_c5d": "بردات ثقيلة وزوالي تكمل شغل الألواح.", "ac_c5a": "بردات ثقيلة بكسرات", "ac_c5b": "زوالي للممرات", "ac_c5c": "كاربت كامل", "ac_c6t": "ضبط السماعات والمكسر", "ac_c6d": "نوجه السماعات على الناس مو على الجدران، ونضبط المكسر على وضوح الكلام.", "ac_c6a": "اتجاه السماعات", "ac_c6b": "ضبط المكسر", "ac_c6c": "تجربة المايك بالمكان", "ac_secpro": "مراحل العمل", "ac_proTitle": "من القياس للتسليم", "ac_s1t": "معاينة وقياس", "ac_s1d": "نزور المكان، ناخذ القياسات ونسجل الصدى.", "ac_s2t": "تصميم وعرض سعر", "ac_s2d": "تشوف الألواح على مجسم مكانك، ويه النتيجة المتوقعة والكلفة، وتوافق قبل ما نبدي.", "ac_s3t": "تجهيز وتركيب", "ac_s3d": "نجهز الألواح ونركبها بالتوزيع المتفق عليه.", "ac_s4t": "قياس وتسليم", "ac_s4d": "نعيد القياس بعد التركيب وننطيك الأرقام.", "ac_ctat": "مكانك بيه صدى؟", "ac_ctad": "دزلنا قياس المكان وكم صورة وفيديو قصير، ونرجعلك بالخطوة الجاية.", "ac_note": "الشغل يقلل الصدى داخل المكان، وما يمنع الصوت يطلع لبره · كلفة التنفيذ ومدته حسب المساحة", "ac_ft": "الفحص وبناء خريطة 3D", "ac_fs": "الأجرة للفحص والخريطة، والتنفيذ إله عرض سعر وحده", "ac_fa": "زيارة المكان وقياس الصدى", "ac_fb": "مجسم ثلاثي الأبعاد لمكانك", "ac_fc": "عدد الألواح ومكان كل وحدة", "ac_fd": "النتيجة المتوقعة وعرض سعر للتنفيذ"}, "en": {"dir": "ltr", "flag": "🇬🇧", "code": "EN", "foot_tag": "Practical digital software and tools by Kodna.", "foot_copy": "© 2026 Kodna — by Dhia Darem", "nav_wa": "💬 WhatsApp", "ac_ey": "Sound services from Kodna", "ac_title": "Better sound for <span>halls and rooms</span>", "ac_desc": "If speech in your hall blurs together, the cause is usually echo. We measure it, place sound-absorbing panels on a 3D map of your space, and install them.", "ac_wa": "💬 Tell us about your space on WhatsApp", "ac_m1": "Acoustic foam", "ac_m2": "Fabric panels", "ac_m3": "Decorative felt", "ac_m4": "Decorative wood", "ac_m5": "Heavy curtains", "ac_m6": "Carpets and rugs", "ac_mn": "The images are 3D illustrations", "ac_navsrv": "What we do", "ac_navpro": "How we work", "ac_back": "Services", "ac_tag": "What we do", "ac_c1t": "Echo measurement", "ac_c1d": "We measure how long the echo lasts in your space, before and after the work.", "ac_c1a": "Recording and analysis on site", "ac_c1b": "Echo time in seconds", "ac_c1c": "Before and after comparison", "ac_c2t": "3D map of the space", "ac_c2d": "We model your space and calculate how many panels it needs and where each one goes.", "ac_c2a": "Ceiling and wall dimensions", "ac_c2b": "Calculated panel layout", "ac_c2c": "Hear the approximate difference before you decide", "ac_c3t": "Hanging ceiling panels", "ac_c3d": "Panels that absorb sound on both faces and hang overhead, so they take no floor space.", "ac_c3a": "A layout that keeps the lights clear", "ac_c3b": "Suits high ceilings", "ac_c3c": "A safety cable on every panel", "ac_c4t": "Wall panels", "ac_c4d": "Sound-absorbing columns and panels that suit your interior.", "ac_c4a": "Fabric panels in colours you choose", "ac_c4b": "Decorative felt", "ac_c4c": "Decorative wood", "ac_c5t": "Curtains and floors", "ac_c5d": "Heavy curtains and rugs that add to what the panels do.", "ac_c5a": "Heavy pleated curtains", "ac_c5b": "Aisle rugs", "ac_c5c": "Full carpet", "ac_c6t": "Speaker and mixer setup", "ac_c6d": "We aim the speakers at people instead of walls, and set the mixer for clear speech.", "ac_c6a": "Speaker direction", "ac_c6b": "Mixer settings", "ac_c6c": "Microphone test on site", "ac_secpro": "How we work", "ac_proTitle": "From measuring to handover", "ac_s1t": "Visit and measure", "ac_s1d": "We visit, take the dimensions and record the echo.", "ac_s2t": "Design and quote", "ac_s2d": "You see the panels on a model of your space, with the expected result and the cost, and approve before we start.", "ac_s3t": "Prepare and install", "ac_s3d": "We prepare the panels and install them in the agreed layout.", "ac_s4t": "Measure and hand over", "ac_s4d": "We measure again after installation and give you the numbers.", "ac_ctat": "Does your space echo?", "ac_ctad": "Send us its dimensions, a few photos and a short video, and we will reply with the next step.", "ac_note": "This work reduces echo inside the space. It does not stop sound from passing outside · Installation cost and time depend on the size", "ac_ft": "Inspection and 3D map", "ac_fs": "This covers the inspection and the map. Installation is quoted separately.", "ac_fa": "Site visit and echo measurement", "ac_fb": "A 3D model of your space", "ac_fc": "How many panels, and where each one goes", "ac_fd": "The expected result and an installation quote"}, "ku": {"dir": "rtl", "flag": "🏔️", "code": "KU", "foot_tag": "نەرمەکاڵا و ئامرازی دیجیتاڵی پراکتیکی لە کۆدنا.", "foot_copy": "© 2026 کۆدنا — ضیاء دارم", "nav_wa": "💬 واتساپ", "ac_ey": "خزمەتگوزارییەکانی دەنگ لە کۆدنا", "ac_title": "باشترکردنی دەنگی <span>هۆڵ و شوێنەکان</span>", "ac_desc": "ئەگەر قسە لە هۆڵەکەتدا تێکەڵ دەبێت و تێناگەیت، زۆرجار هۆکارەکەی دەنگدانەوەیە. دەیپێوین، پانێڵی دەنگمژ لەسەر نەخشەیەکی سێ ڕەهەندی شوێنەکەت دابەش دەکەین و دایاندەنێین.", "ac_wa": "💬 لە واتساپ باسی شوێنەکەتمان بۆ بکە", "ac_m1": "فۆمی دەنگی", "ac_m2": "پانێڵی قوماش", "ac_m3": "لبادی دیکۆری", "ac_m4": "تەختەی دیکۆری", "ac_m5": "پەردەی قورس", "ac_m6": "کارپێت و فەرش", "ac_mn": "وێنەکان دیزاینی سێ ڕەهەندین بۆ ڕوونکردنەوە", "ac_navsrv": "چی دەکەین", "ac_navpro": "قۆناغەکانی کار", "ac_back": "خزمەتگوزارییەکان", "ac_tag": "چی دەکەین", "ac_c1t": "پێوانی دەنگدانەوە", "ac_c1d": "ماوەی دەنگدانەوە لە شوێنەکەت دەپێوین، پێش کار و دوای کار.", "ac_c1a": "تۆمارکردن و شیکردنەوە لە شوێنەکە", "ac_c1b": "ماوەی دەنگدانەوە بە چرکە", "ac_c1c": "بەراوردی پێش و دوا", "ac_c2t": "نەخشەی سێ ڕەهەندی شوێنەکە", "ac_c2d": "مۆدێلی شوێنەکەت دروست دەکەین و ژمارەی پانێڵەکان و شوێنی هەر یەکەیان حیساب دەکەین.", "ac_c2a": "پێوانەی بنمیچ و دیوارەکان", "ac_c2b": "دابەشکردنی حیسابکراوی پانێڵەکان", "ac_c2c": "پێش بڕیاردان جیاوازییە نزیکەییەکە دەبیستیت", "ac_c3t": "پانێڵی هەڵواسراوی بنمیچ", "ac_c3d": "پانێڵ کە لە هەردوو ڕووەوە دەنگ دەمژن و لە سەرەوە هەڵدەواسرێن، شوێنت لێ ناگرن.", "ac_c3a": "دابەشکردنێک کە ڕووناکی داناپۆشێت", "ac_c3b": "گونجاو بۆ بنمیچی بەرز", "ac_c3c": "کێبڵی سەلامەتی بۆ هەر پانێڵێک", "ac_c4t": "پانێڵی دیوار", "ac_c4d": "ستوون و پانێڵی دەنگمژ کە لەگەڵ دیکۆری شوێنەکە دەگونجێن.", "ac_c4a": "پانێڵی قوماش بەو ڕەنگانەی هەڵیاندەبژێریت", "ac_c4b": "لبادی دیکۆری", "ac_c4c": "تەختەی دیکۆری", "ac_c5t": "پەردە و زەوی", "ac_c5d": "پەردەی قورس و فەرش کە کاری پانێڵەکان تەواو دەکەن.", "ac_c5a": "پەردەی قورسی چیندار", "ac_c5b": "فەرشی ڕێڕەوەکان", "ac_c5c": "کارپێتی تەواو", "ac_c6t": "ڕێکخستنی بڵندگۆ و میکسەر", "ac_c6d": "بڵندگۆکان ڕووەو خەڵک دەکەین نەک دیوار، و میکسەر بۆ ڕوونی قسە ڕێک دەخەین.", "ac_c6a": "ئاراستەی بڵندگۆکان", "ac_c6b": "ڕێکخستنی میکسەر", "ac_c6c": "تاقیکردنەوەی مایک لە شوێنەکە", "ac_secpro": "قۆناغەکانی کار", "ac_proTitle": "لە پێوانەوە تا ڕادەستکردن", "ac_s1t": "سەردان و پێوان", "ac_s1d": "سەردانی شوێنەکە دەکەین، پێوانەکان وەردەگرین و دەنگدانەوە تۆمار دەکەین.", "ac_s2t": "دیزاین و نرخ", "ac_s2d": "پانێڵەکان لەسەر مۆدێلی شوێنەکەت دەبینیت، لەگەڵ ئەنجامی چاوەڕوانکراو و تێچوو، و پێش دەستپێکردن ڕەزامەندی دەدەیت.", "ac_s3t": "ئامادەکردن و دانان", "ac_s3d": "پانێڵەکان ئامادە دەکەین و بە دابەشکردنی ڕێککەوتوو دایاندەنێین.", "ac_s4t": "پێوان و ڕادەستکردن", "ac_s4d": "دوای دانان دووبارە دەپێوین و ژمارەکانت پێ دەدەین.", "ac_ctat": "شوێنەکەت دەنگدانەوەی هەیە؟", "ac_ctad": "پێوانەی شوێنەکە و چەند وێنە و ڤیدیۆیەکی کورتمان بۆ بنێرە، و بە هەنگاوی داهاتوو وەڵامت دەدەینەوە.", "ac_note": "ئەم کارە دەنگدانەوە لە ناو شوێنەکە کەم دەکاتەوە، بەڵام ڕێگە لە دەرچوونی دەنگ ناگرێت · تێچوو و ماوەی جێبەجێکردن بەپێی قەبارەیە", "ac_ft": "پشکنین و نەخشەی 3D", "ac_fs": "ئەمە کرێی پشکنین و نەخشەکەیە، جێبەجێکردن نرخی جیای هەیە", "ac_fa": "سەردانی شوێنەکە و پێوانی دەنگدانەوە", "ac_fb": "مۆدێلی سێ ڕەهەندی شوێنەکەت", "ac_fc": "ژمارەی پانێڵەکان و شوێنی هەر یەکەیان", "ac_fd": "ئەنجامی چاوەڕوانکراو و نرخی جێبەجێکردن"}, "zh": {"dir": "ltr", "flag": "🇨🇳", "code": "ZH", "foot_tag": "Kodna 的实用数字软件与工具。", "foot_copy": "© 2026 Kodna — Dhia Darem", "nav_wa": "💬 WhatsApp", "ac_ey": "Kodna 声学服务", "ac_title": "改善<span>大厅与空间</span>的声音", "ac_desc": "如果大厅里的讲话含混不清，原因通常是回声。我们测量回声，在您空间的 3D 图上布置吸音板，并负责安装。", "ac_wa": "💬 通过 WhatsApp 介绍您的空间", "ac_m1": "吸音棉", "ac_m2": "布面板", "ac_m3": "装饰毛毡", "ac_m4": "装饰木板", "ac_m5": "厚窗帘", "ac_m6": "地毯", "ac_mn": "图片为 3D 示意图", "ac_navsrv": "服务内容", "ac_navpro": "工作流程", "ac_back": "服务", "ac_tag": "服务内容", "ac_c1t": "回声测量", "ac_c1d": "施工前后，我们都会测量您空间的回声时长。", "ac_c1a": "现场录音与分析", "ac_c1b": "以秒为单位的回声时长", "ac_c1c": "施工前后对比", "ac_c2t": "空间 3D 图", "ac_c2d": "我们为您的空间建模，计算所需吸音板的数量和每块的位置。", "ac_c2a": "天花板与墙面尺寸", "ac_c2b": "经过计算的吸音板布局", "ac_c2c": "决定之前先听到大致的差别", "ac_c3t": "悬挂式天花吸音板", "ac_c3d": "双面吸音，悬挂在上方，不占用地面空间。", "ac_c3a": "布局不遮挡灯具", "ac_c3b": "适合高天花板", "ac_c3c": "每块板配一条安全缆", "ac_c4t": "墙面吸音板", "ac_c4d": "与室内装饰相协调的吸音柱和吸音板。", "ac_c4a": "布面板，颜色任选", "ac_c4b": "装饰毛毡", "ac_c4c": "装饰木板", "ac_c5t": "窗帘与地面", "ac_c5d": "厚窗帘和地毯可进一步增强吸音板的效果。", "ac_c5a": "带褶厚窗帘", "ac_c5b": "过道地毯", "ac_c5c": "满铺地毯", "ac_c6t": "音箱与调音台调试", "ac_c6d": "让音箱朝向听众而不是墙面，并把调音台调到讲话清晰的状态。", "ac_c6a": "音箱朝向", "ac_c6b": "调音台设置", "ac_c6c": "现场麦克风测试", "ac_secpro": "工作流程", "ac_proTitle": "从测量到交付", "ac_s1t": "上门测量", "ac_s1d": "我们到现场量取尺寸并录制回声。", "ac_s2t": "设计与报价", "ac_s2d": "您可以在空间模型上看到吸音板、预期效果和费用，确认后我们再开工。", "ac_s3t": "制作与安装", "ac_s3d": "我们制作吸音板，并按约定的布局安装。", "ac_s4t": "复测与交付", "ac_s4d": "安装后再次测量，并把数据交给您。", "ac_ctat": "您的空间有回声吗？", "ac_ctad": "请发来空间尺寸、几张照片和一段短视频，我们会回复下一步安排。", "ac_note": "本服务减少室内回声，不能阻止声音传到室外 · 施工费用和工期取决于面积", "ac_ft": "现场检测与 3D 图", "ac_fs": "此费用包含检测和 3D 图，施工另行报价", "ac_fa": "上门测量回声", "ac_fb": "您空间的 3D 模型", "ac_fc": "吸音板的数量和每块的位置", "ac_fd": "预期效果和施工报价"}, "es": {"dir": "ltr", "flag": "🇪🇸", "code": "ES", "foot_tag": "Software y herramientas digitales prácticas de Kodna.", "foot_copy": "© 2026 Kodna — por Dhia Darem", "nav_wa": "💬 WhatsApp", "ac_ey": "Servicios de sonido de Kodna", "ac_title": "Mejor sonido para <span>salones y espacios</span>", "ac_desc": "Si en tu salón las palabras se mezclan y no se entienden, la causa suele ser el eco. Lo medimos, distribuimos paneles absorbentes sobre un mapa 3D de tu espacio y los instalamos.", "ac_wa": "💬 Cuéntanos sobre tu espacio por WhatsApp", "ac_m1": "Espuma acústica", "ac_m2": "Paneles de tela", "ac_m3": "Fieltro decorativo", "ac_m4": "Madera decorativa", "ac_m5": "Cortinas gruesas", "ac_m6": "Moquetas y alfombras", "ac_mn": "Las imágenes son ilustraciones 3D", "ac_navsrv": "Qué hacemos", "ac_navpro": "Cómo trabajamos", "ac_back": "Servicios", "ac_tag": "Qué hacemos", "ac_c1t": "Medición del eco", "ac_c1d": "Medimos cuánto dura el eco en tu espacio, antes y después del trabajo.", "ac_c1a": "Grabación y análisis en el lugar", "ac_c1b": "Duración del eco en segundos", "ac_c1c": "Comparación antes y después", "ac_c2t": "Mapa 3D del espacio", "ac_c2d": "Modelamos tu espacio y calculamos cuántos paneles necesita y dónde va cada uno.", "ac_c2a": "Medidas del techo y las paredes", "ac_c2b": "Distribución calculada de los paneles", "ac_c2c": "Escuchas la diferencia aproximada antes de decidir", "ac_c3t": "Paneles colgantes de techo", "ac_c3d": "Absorben el sonido por las dos caras y cuelgan arriba, así que no ocupan espacio.", "ac_c3a": "Distribución que no tapa las luces", "ac_c3b": "Adecuados para techos altos", "ac_c3c": "Un cable de seguridad en cada panel", "ac_c4t": "Paneles de pared", "ac_c4d": "Columnas y paneles absorbentes que combinan con tu decoración.", "ac_c4a": "Paneles de tela en los colores que elijas", "ac_c4b": "Fieltro decorativo", "ac_c4c": "Madera decorativa", "ac_c5t": "Cortinas y suelos", "ac_c5d": "Cortinas gruesas y alfombras que complementan los paneles.", "ac_c5a": "Cortinas gruesas plisadas", "ac_c5b": "Alfombras para pasillos", "ac_c5c": "Moqueta completa", "ac_c6t": "Ajuste de altavoces y mezclador", "ac_c6d": "Orientamos los altavoces hacia la gente y no hacia las paredes, y ajustamos el mezclador para que se entienda la voz.", "ac_c6a": "Orientación de los altavoces", "ac_c6b": "Ajuste del mezclador", "ac_c6c": "Prueba de micrófono en el lugar", "ac_secpro": "Cómo trabajamos", "ac_proTitle": "De la medición a la entrega", "ac_s1t": "Visita y medición", "ac_s1d": "Visitamos el lugar, tomamos las medidas y grabamos el eco.", "ac_s2t": "Diseño y presupuesto", "ac_s2d": "Ves los paneles sobre un modelo de tu espacio, con el resultado esperado y el coste, y das el visto bueno antes de empezar.", "ac_s3t": "Preparación e instalación", "ac_s3d": "Preparamos los paneles y los instalamos según la distribución acordada.", "ac_s4t": "Medición y entrega", "ac_s4d": "Volvemos a medir después de instalar y te damos los números.", "ac_ctat": "¿Tu espacio tiene eco?", "ac_ctad": "Envíanos las medidas, unas fotos y un vídeo corto, y te respondemos con el siguiente paso.", "ac_note": "Este trabajo reduce el eco dentro del espacio, pero no evita que el sonido salga fuera · El coste y el plazo de instalación dependen del tamaño", "ac_ft": "Inspección y mapa 3D", "ac_fs": "Incluye la inspección y el mapa. La instalación se presupuesta aparte.", "ac_fa": "Visita y medición del eco", "ac_fb": "Un modelo 3D de tu espacio", "ac_fc": "Cuántos paneles y dónde va cada uno", "ac_fd": "El resultado esperado y un presupuesto de instalación"}, "ru": {"dir": "ltr", "flag": "🇷🇺", "code": "RU", "foot_tag": "Практичные цифровые программы и инструменты от Kodna.", "foot_copy": "© 2026 Kodna — Dhia Darem", "nav_wa": "💬 WhatsApp", "ac_ey": "Работа со звуком от Kodna", "ac_title": "Лучший звук для <span>залов и помещений</span>", "ac_desc": "Если речь в вашем зале сливается и её трудно разобрать, причина обычно в эхе. Мы измеряем его, размещаем звукопоглощающие панели на 3D-карте помещения и устанавливаем их.", "ac_wa": "💬 Расскажите о помещении в WhatsApp", "ac_m1": "Акустический поролон", "ac_m2": "Панели из ткани", "ac_m3": "Декоративный войлок", "ac_m4": "Декоративное дерево", "ac_m5": "Плотные шторы", "ac_m6": "Ковролин и ковры", "ac_mn": "Изображения — 3D-иллюстрации", "ac_navsrv": "Что мы делаем", "ac_navpro": "Этапы работы", "ac_back": "Услуги", "ac_tag": "Что мы делаем", "ac_c1t": "Измерение эха", "ac_c1d": "Измеряем, сколько длится эхо в вашем помещении, до и после работы.", "ac_c1a": "Запись и анализ на месте", "ac_c1b": "Длительность эха в секундах", "ac_c1c": "Сравнение до и после", "ac_c2t": "3D-карта помещения", "ac_c2d": "Строим модель помещения и рассчитываем, сколько нужно панелей и где будет каждая.", "ac_c2a": "Размеры потолка и стен", "ac_c2b": "Рассчитанное размещение панелей", "ac_c2c": "Примерную разницу можно услышать до решения", "ac_c3t": "Подвесные потолочные панели", "ac_c3d": "Поглощают звук с двух сторон и висят наверху, не занимая места.", "ac_c3a": "Размещение, не закрывающее свет", "ac_c3b": "Подходят для высоких потолков", "ac_c3c": "Страховочный трос на каждой панели", "ac_c4t": "Стеновые панели", "ac_c4d": "Звукопоглощающие колонны и панели, которые подходят к интерьеру.", "ac_c4a": "Панели из ткани в цветах на ваш выбор", "ac_c4b": "Декоративный войлок", "ac_c4c": "Декоративное дерево", "ac_c5t": "Шторы и полы", "ac_c5d": "Плотные шторы и ковры дополняют работу панелей.", "ac_c5a": "Плотные шторы со складками", "ac_c5b": "Ковровые дорожки", "ac_c5c": "Сплошной ковролин", "ac_c6t": "Настройка колонок и микшера", "ac_c6d": "Направляем колонки на людей, а не на стены, и настраиваем микшер так, чтобы речь была разборчивой.", "ac_c6a": "Направление колонок", "ac_c6b": "Настройка микшера", "ac_c6c": "Проверка микрофона на месте", "ac_secpro": "Этапы работы", "ac_proTitle": "От измерения до сдачи", "ac_s1t": "Выезд и измерение", "ac_s1d": "Приезжаем, снимаем размеры и записываем эхо.", "ac_s2t": "Проект и смета", "ac_s2d": "Вы видите панели на модели помещения, ожидаемый результат и стоимость и подтверждаете до начала работы.", "ac_s3t": "Подготовка и установка", "ac_s3d": "Готовим панели и устанавливаем их по согласованной схеме.", "ac_s4t": "Измерение и сдача", "ac_s4d": "После установки измеряем снова и передаём вам цифры.", "ac_ctat": "В вашем помещении есть эхо?", "ac_ctad": "Пришлите размеры, несколько фото и короткое видео, и мы ответим, что делать дальше.", "ac_note": "Работа уменьшает эхо внутри помещения, но не мешает звуку выходить наружу · Стоимость и срок установки зависят от площади", "ac_ft": "Осмотр и 3D-карта", "ac_fs": "В цену входят осмотр и карта. Установка оценивается отдельно.", "ac_fa": "Выезд и измерение эха", "ac_fb": "3D-модель вашего помещения", "ac_fc": "Сколько нужно панелей и где будет каждая", "ac_fd": "Ожидаемый результат и смета на установку"}};
+const KEY='kodna_lang';
+function detectLang(){
+  const sv=localStorage.getItem(KEY);
+  if(sv&&T[sv])return sv;
+  const bl=(navigator.language||navigator.userLanguage||'ar').toLowerCase();
+  if(bl.startsWith('ar'))return 'ar';
+  if(bl.startsWith('ku')||bl.startsWith('ckb'))return 'ku';
+  if(bl.startsWith('zh'))return 'zh';
+  if(bl.startsWith('es'))return 'es';
+  if(bl.startsWith('ru'))return 'ru';
+  if(bl.startsWith('en'))return 'en';
+  return 'ar';
+}
+function applyLang(lang){
+  if(!T[lang])lang='ar';
+  localStorage.setItem(KEY,lang);
+  const t=T[lang], root=document.getElementById('htmlRoot');
+  root.setAttribute('lang',lang); root.setAttribute('dir',t.dir);
+  document.body.className='lang-'+lang;
+  const fl=document.getElementById('langFlag'), cd=document.getElementById('langCode');
+  if(fl)fl.textContent=t.flag; if(cd)cd.textContent=t.code;
+  document.querySelectorAll('.lang-item').forEach(el=>el.classList.toggle('active',el.dataset.lang===lang));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(t[k]!==undefined) el.textContent=t[k];});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml; if(t[k]!==undefined) el.innerHTML=t[k];});
+}
+function setLang(lang){applyLang(lang);closeLangMenu();}
+function toggleLangMenu(){const m=document.getElementById('langMenu'),b=document.getElementById('langBtn');const o=m.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}
+function closeLangMenu(){document.getElementById('langMenu')?.classList.remove('open');document.getElementById('langBtn')?.classList.remove('open');}
+document.addEventListener('click',e=>{if(!document.getElementById('langSw')?.contains(e.target))closeLangMenu();});
+function toggleMenu(){const h=document.getElementById('hamburger'),n=document.getElementById('mobileNav');const o=h.classList.toggle('open');n.classList.toggle('open',o);h.setAttribute('aria-expanded',o);}
+window.addEventListener('scroll',()=>{document.getElementById('hamburger')?.classList.remove('open');document.getElementById('mobileNav')?.classList.remove('open');},{passive:true});
+document.addEventListener('DOMContentLoaded',()=>{
+  applyLang(detectLang());
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.07});
+  document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+});
+</script>
+</body>
+</html>
